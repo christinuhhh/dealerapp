@@ -52,7 +52,7 @@
       <span id="toast-msg">Saved</span>
     </div>
 
-    <!-- Header with Switcher Buttons to Customer App & RLG Dashboard -->
+    <!-- Header -->
     <header class="bg-gradient-to-br from-[#B11116] to-[#8A0D11] text-white px-5 pt-5 pb-4 rounded-b-3xl shadow-md space-y-2.5">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5">
@@ -73,6 +73,9 @@
           </a>
         </div>
       </div>
+      <p class="text-[10px] text-rose-100/90 leading-snug">
+        <strong class="text-[#FDE68A]">Demo Note:</strong> Customer App &amp; Dashboard links are for prototype navigation only; in production, all apps are separated. Selecting a borrower here sets the active Customer App view.
+      </p>
     </header>
 
     <!-- TAB 1: LOAN CALCULATOR -->
@@ -82,10 +85,10 @@
         <!-- Repeat Client Search Box -->
         <div class="relative">
           <div class="flex items-center justify-between mb-1">
-            <label for="repeat-search" class="text-[10px] font-bold uppercase tracking-wider text-[#B11116]">Repeat Client? Search 100+ Borrowers</label>
-            <span id="search-match-pill" class="text-[10px] font-bold text-slate-400">Type name or LN ID</span>
+            <label for="repeat-search" class="text-[10px] font-bold uppercase tracking-wider text-[#B11116]">Repeat Client? Search Borrowers</label>
+            <span id="search-match-pill" class="text-[10px] font-bold text-slate-400">Sets Customer View</span>
           </div>
-          <input id="repeat-search" type="text" oninput="searchRepeatClient()" onfocus="searchRepeatClient()" placeholder="Search repeat borrower (e.g. Carlo, Santos, 9041)..." class="w-full rounded-xl border border-slate-300 bg-[#F6F5F3] px-3 py-2 text-xs font-semibold text-[#232B2E] focus:outline-none focus:border-[#B11116]" />
+          <input id="repeat-search" type="text" oninput="searchRepeatClient()" onfocus="searchRepeatClient()" placeholder="Search borrower (e.g. James Harden, Carlo, 9041)..." class="w-full rounded-xl border border-slate-300 bg-[#F6F5F3] px-3 py-2 text-xs font-semibold text-[#232B2E] focus:outline-none focus:border-[#B11116]" />
           <div id="repeat-results" class="hidden absolute left-0 right-0 mt-1 bg-white rounded-xl border border-slate-300 shadow-xl z-50 max-h-52 overflow-y-auto divide-y divide-slate-100"></div>
         </div>
 
@@ -100,7 +103,7 @@
         </div>
 
         <div id="repeat-lock-banner" class="hidden p-2.5 rounded-xl bg-slate-100 border border-slate-200 text-[11px] text-slate-600 flex items-center justify-between gap-2">
-          <span>&#128274; <strong>Contract Locked:</strong> Loan unit, downpayment, and term are already set. Proceed to payment below.</span>
+          <span>&#128274; <strong>Contract Locked:</strong> Loan terms are already set. Proceed to payment below.</span>
         </div>
 
         <div class="space-y-3">
@@ -215,7 +218,7 @@
     <!-- TAB 2: CUSTOMER JOURNEY + LOG PAYMENT -->
     <main id="view-journey" class="hidden px-5 pt-4 space-y-4">
       <div class="bpi-card p-3 space-y-1.5 relative">
-        <label for="journey-search" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Switch Borrower (Search Repeat Client)</label>
+        <label for="journey-search" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Switch Borrower (Also Updates Customer App)</label>
         <input id="journey-search" type="text" oninput="searchJourneyClient()" onfocus="searchJourneyClient()" placeholder="Search borrower name or ID..." class="w-full rounded-xl border border-slate-300 bg-[#F6F5F3] px-3 py-2 text-xs font-semibold text-[#232B2E]" />
         <div id="journey-results" class="hidden absolute left-3 right-3 mt-1 bg-white rounded-xl border border-slate-300 shadow-xl z-50 max-h-48 overflow-y-auto divide-y divide-slate-100"></div>
       </div>
@@ -248,7 +251,7 @@
         <div>
           <p class="text-[10px] font-bold uppercase tracking-wider text-amber-800">Paid Through Dealer</p>
           <h3 class="text-sm font-bold text-[#232B2E]">Record Payment for <span id="pay-target-name" class="text-[#B11116]">Carlo Mendoza</span></h3>
-          <p class="text-[11px] text-slate-500">Tap a due option or type the exact amount paid. Syncs straight to Customer App &amp; RLG Dashboard.</p>
+          <p class="text-[11px] text-slate-500">Automatically reflects in Customer App Journey &amp; RLG Dashboard.</p>
         </div>
 
         <div id="payment-options-grid" class="grid grid-cols-3 gap-2">
@@ -307,6 +310,7 @@
   <script>
     const STORAGE_KEY = 'bpi_rlg_shared_borrowers_v2';
     const LOGS_KEY = 'bpi_rlg_shared_payments_v2';
+    const ACTIVE_CUSTOMER_KEY = 'bpi_rlg_active_customer_id';
 
     function generateInitial100Borrowers() {
       const firstNames = ['Carlo', 'Bianca', 'Rodelio', 'Jessa', 'Marco', 'Angela', 'Paulo', 'Kristine', 'Jerome', 'Camille', 'Rafael', 'Katrina', 'Miguel', 'Clarissa', 'Derrick', 'Alyssa', 'Francis', 'Danica', 'Vincent', 'Hazel'];
@@ -385,6 +389,10 @@
       return JSON.parse(localStorage.getItem(LOGS_KEY) || '[]');
     }
 
+    function setActiveCustomerForCustomerApp(id) {
+      localStorage.setItem(ACTIVE_CUSTOMER_KEY, id);
+    }
+
     let selectedBorrowerId = null;
     let isRepeatCustomerLocked = false;
     let termMonths = 24;
@@ -432,7 +440,7 @@
       const badge = document.getElementById('client-status-badge');
       badge.textContent = 'New Borrower Application';
       badge.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200';
-      document.getElementById('btn-save-proceed').innerHTML = 'Add New Borrower to Dashboard &amp; Pay &rarr;';
+      document.getElementById('btn-save-proceed').innerHTML = 'Add Borrower &amp; Sync Customer App &rarr;';
       document.getElementById('buyer-name').focus();
       showToast('Unlocked fields for a new motorcycle loan application.');
     }
@@ -467,7 +475,7 @@
       document.getElementById('search-match-pill').textContent = q ? `${matches.length} found` : `Showing top 8 of ${all.length}`;
 
       if (matches.length === 0) {
-        box.innerHTML = `<div class="p-3 text-xs text-slate-500">No existing borrower named "<strong>${q}</strong>". Click <strong>+ New Loan</strong> below to register a new applicant.</div>`;
+        box.innerHTML = `<div class="p-3 text-xs text-slate-500">No existing borrower named "<strong>${q}</strong>". Click <strong>+ New Loan</strong> below to register them.</div>`;
       } else {
         box.innerHTML = matches.slice(0, 15).map(b => `
           <button type="button" onclick="selectExistingBorrower('${b.id}')" class="w-full text-left px-3 py-2.5 hover:bg-rose-50/70 flex items-center justify-between gap-2">
@@ -518,6 +526,8 @@
       if (!b) return;
 
       selectedBorrowerId = b.id;
+      setActiveCustomerForCustomerApp(b.id);
+
       document.getElementById('repeat-results').classList.add('hidden');
       document.getElementById('repeat-search').value = '';
       document.getElementById('buyer-name').value = b.name;
@@ -538,12 +548,12 @@
       setTerm(b.termMonths || 24);
 
       const badge = document.getElementById('client-status-badge');
-      badge.textContent = `Repeat Client (${b.id}) • Locked`;
+      badge.textContent = `Active: ${b.name} (${b.id}) • Synced to Customer App`;
       badge.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
       document.getElementById('btn-save-proceed').innerHTML = `Proceed to ${b.name}'s Loan Payment &rarr;`;
 
       setLoanFieldsLocked(true);
-      showToast(`Repeat client ${b.name} loaded — loan terms locked.`);
+      showToast(`${b.name} selected — now active in Customer App!`);
     }
 
     function onBuyerNameTyped() {
@@ -559,7 +569,7 @@
         selectedBorrowerId = null;
         badge.textContent = 'New Borrower Application';
         badge.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200';
-        document.getElementById('btn-save-proceed').innerHTML = `Add "${typed || 'New Borrower'}" to Dashboard &amp; Pay &rarr;`;
+        document.getElementById('btn-save-proceed').innerHTML = `Add "${typed || 'New Borrower'}" &amp; Sync Customer App &rarr;`;
       }
     }
 
@@ -616,7 +626,10 @@
 
       if (selectedBorrowerId) {
         const existing = list.find(b => b.id === selectedBorrowerId);
-        if (existing) return existing;
+        if (existing) {
+          setActiveCustomerForCustomerApp(existing.id);
+          return existing;
+        }
       }
 
       if (!typedName) return list[0];
@@ -624,6 +637,7 @@
       const byName = list.find(b => b.name.toLowerCase() === typedName.toLowerCase());
       if (byName) {
         selectedBorrowerId = byName.id;
+        setActiveCustomerForCustomerApp(byName.id);
         return byName;
       }
 
@@ -668,7 +682,7 @@
       const wasNew = !selectedBorrowerId && !getSharedBorrowers().some(b => b.name.toLowerCase() === typedName.toLowerCase());
       const b = ensureCurrentBorrowerSaved();
       if (wasNew) {
-        showToast(`Added ${b.name} (${b.id}) to RLG Dashboard!`);
+        showToast(`Added ${b.name} (${b.id}) — now active in Customer App & Dashboard!`);
       }
       switchTab('journey');
     }
@@ -730,7 +744,7 @@
       localStorage.setItem(LOGS_KEY, JSON.stringify(logs));
 
       renderJourney();
-      showToast(`Recorded ${php(amt)} for ${b.name} (${b.id}) — Synced!`);
+      showToast(`Recorded ${php(amt)} for ${b.name} — Synced to Customer App!`);
     }
 
     function renderJourney() {
@@ -813,7 +827,8 @@
 
     getSharedBorrowers();
     updateHeaderCounts();
-    selectExistingBorrower('LN-2026-9001');
+    const initialActive = localStorage.getItem(ACTIVE_CUSTOMER_KEY) || 'LN-2026-9001';
+    selectExistingBorrower(initialActive);
   </script>
 </body>
 </html>

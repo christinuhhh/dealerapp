@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>BPI MyMoto Customer Portal</title>
+  <title>BPI App — Accounts &amp; Loans</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,7 +14,15 @@
         extend: {
           fontFamily: { sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'] },
           colors: {
-            bpi: { red: '#B11116', dark: '#8A0D11', gold: '#D99B26', charcoal: '#232B2E', bg: '#F6F5F3' }
+            bpi: {
+              red: '#C8102E',
+              dark: '#1D292A',
+              muted: '#5F6D6E',
+              teal: '#0E7C7B',
+              blue: '#1E88E5',
+              bg: '#F4F6F6',
+              pill: '#324143'
+            }
           }
         }
       }
@@ -26,281 +34,548 @@
       max-width: 430px;
       min-height: 100vh;
       margin: 0 auto;
-      background: #F6F5F3;
+      background: #F4F6F6;
       position: relative;
-      padding-bottom: 84px;
+      padding-bottom: 96px;
       box-shadow: 0 25px 60px rgba(0,0,0,0.55);
     }
-    .bpi-card {
+    .bpi-surface {
       background: #FFFFFF;
       border-radius: 16px;
-      box-shadow: 0 2px 10px rgba(35, 43, 46, 0.05);
-      border: 1px solid rgba(226, 232, 240, 0.85);
+      box-shadow: 0 2px 12px rgba(29, 41, 42, 0.05);
+      border: 1px solid rgba(226, 232, 240, 0.7);
     }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="font-sans text-[#232B2E] antialiased">
+<body class="font-sans text-[#1D292A] antialiased">
 
   <div class="device-shell overflow-x-hidden">
     <!-- Toast Notification -->
-    <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[90] hidden max-w-[380px] w-[90%] bg-[#232B2E] text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2">
-      <span id="toast-dot" class="w-2 h-2 rounded-full bg-[#D99B26] shrink-0"></span>
+    <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[90] hidden max-w-[380px] w-[90%] bg-[#1D292A] text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2">
+      <span id="toast-dot" class="w-2 h-2 rounded-full bg-[#C8102E] shrink-0"></span>
       <span id="toast-msg">Updated</span>
     </div>
 
-    <!-- Top Customer Header + App Switchers + Hypothetical Network Toggle -->
-    <header class="bg-gradient-to-br from-[#B11116] to-[#8A0D11] text-white px-5 pt-5 pb-4 rounded-b-3xl shadow-md space-y-3">
+    <!-- DEMO DISCLAIMER & HYPOTHETICAL NETWORK BAR (FOR PROTOTYPE TESTING ONLY) -->
+    <div class="bg-[#1D292A] text-white px-4 py-2.5 border-b border-slate-700 space-y-2">
       <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-white text-[#B11116] font-extrabold text-sm flex items-center justify-center tracking-tighter shrink-0">
-            BPI
-          </div>
-          <div>
-            <p class="text-[10px] font-bold uppercase tracking-wider text-[#FDE68A]">Customer Portal</p>
-            <h1 class="text-sm font-bold leading-tight">My Motorcycle Loan</h1>
-          </div>
-        </div>
-
-        <!-- Hypothetical Connectivity Switch -->
-        <button type="button" onclick="toggleNetworkState()" id="net-toggle-btn" class="px-3 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-300/60 text-white text-[11px] font-extrabold flex items-center gap-1.5 transition-colors">
-          <span id="net-dot" class="w-2 h-2 rounded-full bg-emerald-300"></span>
+        <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Demo Switcher &amp; Offline Simulator</span>
+        <button type="button" onclick="toggleNetworkState()" id="net-toggle-btn" class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-[10px] font-extrabold flex items-center gap-1.5">
+          <span id="net-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
           <span id="net-label">Online</span>
         </button>
       </div>
-
-      <!-- Quick Switcher Bar to Dealer App & RLG Dashboard -->
-      <div class="grid grid-cols-2 gap-2">
-        <a href="dealer.html" class="py-1.5 px-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-center text-[11px] font-bold text-white transition-colors">
-          &larr; Dealer App
+      <div class="grid grid-cols-2 gap-1.5">
+        <a href="dealer.html" class="py-1.5 px-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-center text-[10px] font-bold text-white transition-colors">
+          &larr; Dealer App (Demo)
         </a>
-        <a href="dashboard.html" class="py-1.5 px-3 rounded-xl bg-[#D99B26] hover:bg-amber-400 text-center text-[11px] font-extrabold text-[#232B2E] transition-colors">
-          RLG Dashboard &rarr;
+        <a href="dashboard.html" class="py-1.5 px-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-center text-[10px] font-bold text-white transition-colors">
+          RLG Dashboard (Demo) &rarr;
         </a>
       </div>
-
-      <!-- Offline / Online Status Strip -->
-      <div id="net-status-strip" class="px-3 py-2 rounded-xl bg-white/10 text-[11px] flex items-center justify-between gap-2">
-        <span id="net-strip-text">Connected — Live balance &amp; online payments active.</span>
-        <button type="button" onclick="toggleNetworkState()" class="underline font-bold text-[#FDE68A] shrink-0">Switch</button>
-      </div>
-    </header>
+      <p class="text-[10px] text-slate-300 leading-snug">
+        <strong class="text-amber-300">Disclaimer:</strong> The Dealer App &amp; RLG Dashboard buttons above are included strictly for demo purposes and will not appear in the actual production app, where all apps are separated.
+      </p>
+    </div>
 
     <!-- =================================================================== -->
-    <!-- TAB 1: MY LOAN & CUSTOMER JOURNEY (OFFLINE READY + DEALER AUTO-SYNC)-->
+    <!-- SCREEN A: BPI ACCOUNTS HOME (GREETING + PILLS + LOAN OVERVIEW)      -->
     <!-- =================================================================== -->
-    <main id="view-myloan" class="px-5 pt-4 space-y-4">
-
-      <!-- Borrower Account Switcher -->
-      <div class="bpi-card p-3 space-y-1.5 relative">
-        <div class="flex items-center justify-between">
-          <label for="cust-search" class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Logged-In Borrower Account</label>
-          <span class="text-[10px] font-semibold text-slate-400">Cached Offline</span>
-        </div>
-        <input id="cust-search" type="text" oninput="searchCustomerAccount()" onfocus="searchCustomerAccount()" placeholder="Switch borrower name or LN ID..." class="w-full rounded-xl border border-slate-300 bg-[#F6F5F3] px-3 py-2 text-xs font-semibold text-[#232B2E]" />
-        <div id="cust-results" class="hidden absolute left-3 right-3 mt-1 bg-white rounded-xl border border-slate-300 shadow-xl z-50 max-h-48 overflow-y-auto divide-y divide-slate-100"></div>
-      </div>
-
-      <!-- Loan Summary Card -->
-      <div class="rounded-2xl bg-[#232B2E] text-white p-5 space-y-4 shadow-md">
-        <div class="flex items-start justify-between gap-2">
-          <div>
-            <span id="c-loan-id" class="px-2 py-0.5 rounded-md bg-white/10 font-mono text-[10px] font-bold text-[#FDE68A]">LN-2026-9001</span>
-            <h2 id="c-name" class="text-base font-extrabold mt-1">Carlo Mendoza</h2>
-            <p id="c-unit" class="text-xs text-slate-300">Yamaha NMAX 155 ABS &bull; Motortrade Makati</p>
-          </div>
-          <span id="c-status-pill" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-            Current
-          </span>
-        </div>
-
-        <div class="p-3.5 rounded-xl bg-white/10 flex items-center justify-between">
-          <div>
-            <p class="text-[10px] uppercase tracking-wider text-slate-300">Remaining Loan Balance</p>
-            <p id="c-balance" class="text-2xl font-extrabold text-white mt-0.5">₱108,810.00</p>
-          </div>
-          <div class="text-right">
-            <p class="text-[10px] uppercase tracking-wider text-[#FDE68A]">Next Cutoff Due</p>
-            <p id="c-semidue" class="text-base font-extrabold text-[#FDE68A] mt-0.5">₱3,040.00</p>
-            <p class="text-[10px] text-slate-300">15th / 30th</p>
-          </div>
-        </div>
-
+    <div id="screen-accounts" class="space-y-4">
+      <!-- BPI Greeting Header -->
+      <header class="px-5 pt-5 pb-1 flex items-start justify-between">
         <div>
-          <div class="flex justify-between text-[11px] font-semibold mb-1.5">
-            <span class="text-slate-300">Paid: <strong id="c-paid" class="text-emerald-300">₱37,110.00</strong></span>
-            <span id="c-pct-text" class="text-[#FDE68A]">25% Complete</span>
-          </div>
-          <div class="w-full h-2.5 bg-white/15 rounded-full overflow-hidden">
-            <div id="c-progress-bar" class="h-full bg-[#D99B26] rounded-full transition-all duration-300" style="width: 25%;"></div>
-          </div>
+          <p class="text-sm text-[#5F6D6E] font-medium">Good afternoon,</p>
+          <h1 id="bpi-greeting-name" class="text-xl font-extrabold text-[#1D292A] mt-0.5">Carlo</h1>
         </div>
+        <button type="button" onclick="openLoanDetailScreen()" class="relative p-2 text-[#5F6D6E] hover:text-[#1D292A]" title="Messages">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#C8102E]"></span>
+        </button>
+      </header>
 
-        <button type="button" onclick="switchTab('pay')" class="w-full py-3 rounded-xl bg-[#B11116] hover:bg-[#8A0D11] text-white font-bold text-xs shadow-xs transition-colors">
-          Pay Online via GCash, BPI App or Bills Pay &rarr;
+      <!-- Daily Updates / Advisory Carousel (Matches BPI Screenshot) -->
+      <div class="px-5 flex items-center gap-3">
+        <div class="shrink-0 w-24">
+          <p class="text-sm font-extrabold text-[#1D292A] leading-tight">Your daily<br/>updates</p>
+          <button type="button" onclick="openLoanDetailScreen()" class="text-xs font-bold text-[#0E7C7B] mt-1">View all</button>
+        </div>
+        <div onclick="openLoanDetailScreen()" class="bpi-surface flex-1 p-3.5 cursor-pointer hover:border-slate-300 transition-colors">
+          <span class="inline-block px-2 py-0.5 rounded bg-rose-50 text-[#C8102E] text-[10px] font-bold">Loan Sync</span>
+          <p class="text-xs font-extrabold text-[#1D292A] mt-1 leading-snug">Motorcycle Loan Account Linked</p>
+          <p id="bpi-advisory-sub" class="text-[11px] text-[#5F6D6E] mt-0.5">View offline schedule &amp; payoff progress</p>
+        </div>
+      </div>
+
+      <!-- Horizontal Category Pills (Deposits | Investments | Cards | Loans) -->
+      <div class="px-5 flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
+        <button type="button" onclick="toggleBalanceMask()" class="w-9 h-9 rounded-full bg-white border border-slate-200 flex items-center justify-center text-[#5F6D6E] shrink-0" title="Show/Hide Balances">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+        </button>
+        <div class="h-5 w-px bg-slate-300 shrink-0"></div>
+
+        <button type="button" onclick="switchAccountPill('deposits')" id="pill-deposits" class="px-4 py-2 rounded-full text-xs font-bold bg-white text-[#324143] border border-slate-200/80 shrink-0">
+          Deposits
+        </button>
+        <button type="button" onclick="switchAccountPill('loans')" id="pill-loans" class="px-4 py-2 rounded-full text-xs font-bold bg-[#324143] text-white shrink-0">
+          Loans
+        </button>
+        <button type="button" onclick="switchAccountPill('cards')" id="pill-cards" class="px-4 py-2 rounded-full text-xs font-bold bg-white text-[#324143] border border-slate-200/80 shrink-0">
+          Cards
+        </button>
+        <button type="button" onclick="openLoanDetailScreen()" class="px-4 py-2 rounded-full text-xs font-bold bg-white text-[#324143] border border-slate-200/80 shrink-0">
+          Track &amp; Plan
         </button>
       </div>
 
-      <!-- ENCOURAGEMENT & MILESTONE MOTIVATION CARD -->
-      <div id="encouragement-card" class="rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200/90 p-4 space-y-2 shadow-xs">
-        <div class="flex items-start gap-3">
-          <div class="w-9 h-9 rounded-xl bg-[#D99B26] text-white font-extrabold text-base flex items-center justify-center shrink-0 shadow-xs">
-            &#9733;
-          </div>
+      <!-- Deposits Sub-View -->
+      <div id="subview-deposits" class="hidden px-5 space-y-3">
+        <h2 class="text-base font-extrabold text-[#1D292A]">Deposits</h2>
+        <div class="bpi-surface p-4 flex items-center justify-between">
           <div>
-            <p id="encourage-badge" class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800">Keep Riding Forward!</p>
-            <h3 id="encourage-title" class="text-sm font-extrabold text-[#232B2E] mt-0.5">Great momentum on your Yamaha NMAX 155 ABS!</h3>
-            <p id="encourage-body" class="text-xs text-slate-700 mt-1 leading-relaxed">
-              Every cutoff brings you closer to full ownership and your original OR/CR release. Keep up the great habit!
+            <p class="text-xs font-extrabold uppercase tracking-wide text-[#1D292A]">SAVINGS ACCOUNT</p>
+            <p class="text-xs text-[#5F6D6E] mt-0.5">4019022138</p>
+          </div>
+          <div class="text-right">
+            <p class="text-sm font-extrabold text-[#1D292A]" data-maskable="PHP 18,450.00">PHP 18,450.00</p>
+            <p class="text-[11px] text-[#5F6D6E]">Available balance</p>
+          </div>
+        </div>
+        <div onclick="openLoanDetailScreen()" class="bpi-surface p-4 flex items-center justify-between cursor-pointer border-l-4 border-l-[#C8102E]">
+          <div>
+            <p class="text-xs font-extrabold text-[#1D292A]">Active Motorcycle Loan</p>
+            <p id="dep-loan-sub" class="text-[11px] text-[#5F6D6E]">Tap to view loan &amp; journey &rarr;</p>
+          </div>
+          <span class="text-xs font-bold text-[#0E7C7B]">Open</span>
+        </div>
+      </div>
+
+      <!-- Cards Sub-View -->
+      <div id="subview-cards" class="hidden px-5 space-y-3">
+        <h2 class="text-base font-extrabold text-[#1D292A]">Cards</h2>
+        <div class="bpi-surface p-4 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-wide text-[#1D292A]">BPI REWARDS CARD</p>
+            <p class="text-xs text-[#5F6D6E] mt-0.5">•••• •••• •••• 8841</p>
+          </div>
+          <div class="text-right">
+            <p class="text-sm font-extrabold text-[#1D292A]">PHP 45,000.00</p>
+            <p class="text-[11px] text-[#5F6D6E]">Available credit</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loans Sub-View (Default Active Pill — Leads Directly to Full Loan View) -->
+      <div id="subview-loans" class="px-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-extrabold text-[#1D292A]">Loans</h2>
+          <span class="text-[11px] font-semibold text-[#0E7C7B]">Offline Cached</span>
+        </div>
+
+        <!-- Primary BPI Loan Card (Click anywhere to open full BPI Loans Details & Journey) -->
+        <div onclick="openLoanDetailScreen()" class="bpi-surface p-4 space-y-3 cursor-pointer hover:border-slate-300 transition-all">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="text-sm font-extrabold text-[#1D292A]">Motorcycle Loan</p>
+              <p id="card-acct-num" class="text-xs font-mono text-[#5F6D6E] mt-0.5">00000016449001</p>
+            </div>
+            <div class="text-right">
+              <p id="card-outstanding" class="text-base font-extrabold text-[#1D292A]" data-maskable="PHP 108,810.00">PHP 108,810.00</p>
+              <p class="text-[11px] text-[#5F6D6E]">Outstanding balance</p>
+            </div>
+          </div>
+
+          <!-- BPI Blue Callout Strip (Exact style from Screenshot 3) -->
+          <div class="rounded-xl bg-[#EBF5FF] overflow-hidden flex items-center">
+            <div class="bg-[#1E88E5] text-white w-9 h-9 flex items-center justify-center shrink-0 font-bold text-xs">
+              i
+            </div>
+            <p id="card-next-due-banner" class="px-3 text-xs font-medium text-[#1D292A]">
+              Next amount due: PHP 3,040.00 on Dec 15 2026
             </p>
           </div>
-        </div>
-      </div>
 
-      <!-- CUSTOMER JOURNEY (AUTO-REFLECTS DEALER & ONLINE PAYMENTS) -->
-      <div class="bpi-card p-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <div>
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Your Ownership Journey</h3>
-            <p class="text-[11px] text-slate-400">Payments made at your dealer or online update here automatically</p>
+          <div class="pt-1 flex items-center justify-between text-xs">
+            <span id="card-unit-label" class="text-[#5F6D6E] font-medium">Yamaha NMAX 155 ABS</span>
+            <span class="font-bold text-[#0E7C7B]">View loan &amp; journey &rarr;</span>
           </div>
-          <span id="journey-pct-pill" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">25%</span>
         </div>
 
-        <div id="c-journey-steps" class="space-y-2"></div>
-      </div>
-
-      <!-- Offline-Accessible Contract Details -->
-      <div class="bpi-card p-4 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Contract &amp; Amortization Info</h3>
-          <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">Available Offline</span>
-        </div>
-        <div class="grid grid-cols-2 gap-2.5 text-xs">
-          <div class="p-2.5 rounded-xl bg-[#F6F5F3]">
-            <span class="block text-[10px] text-slate-500">Total Financed Amount</span>
-            <strong id="c-total-loan" class="font-extrabold text-[#232B2E]">₱145,920.00</strong>
+        <!-- Encouragement Card on Home Loans Tab -->
+        <div onclick="openLoanDetailScreen()" class="bpi-surface p-4 bg-gradient-to-r from-teal-50/70 to-emerald-50/60 border-teal-200/80 cursor-pointer space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span id="home-enc-badge" class="text-[10px] font-extrabold uppercase tracking-wider text-[#0E7C7B]">Ownership Progress</span>
+            <span id="home-enc-pct" class="text-xs font-extrabold text-[#0E7C7B]">25% Paid</span>
           </div>
-          <div class="p-2.5 rounded-xl bg-[#F6F5F3]">
-            <span class="block text-[10px] text-slate-500">Monthly Equivalent</span>
-            <strong id="c-monthly" class="font-extrabold text-[#232B2E]">₱6,080.00</strong>
-          </div>
-          <div class="p-2.5 rounded-xl bg-[#F6F5F3]">
-            <span class="block text-[10px] text-slate-500">Servicing Dealer</span>
-            <strong id="c-dealer" class="font-extrabold text-[#232B2E]">Motortrade</strong>
-          </div>
-          <div class="p-2.5 rounded-xl bg-[#F6F5F3]">
-            <span class="block text-[10px] text-slate-500">Late Fee Policy</span>
-            <strong class="font-extrabold text-[#B11116]">+3% / 30 days</strong>
-          </div>
+          <p id="home-enc-msg" class="text-xs font-semibold text-[#1D292A] leading-relaxed">
+            Keep going! Every cutoff brings your original OR/CR closer.
+          </p>
         </div>
       </div>
-
-      <!-- Cached Payment Receipts (Includes Dealer Payments + Digital Channels) -->
-      <div class="bpi-card p-4 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Synced Payment Receipts</h3>
-          <span class="text-[10px] font-semibold text-slate-400">Dealer &amp; Online</span>
-        </div>
-        <div id="c-history-list" class="space-y-2 text-xs">
-          <p class="text-slate-400 text-[11px]">No recent payments recorded yet.</p>
-        </div>
-      </div>
-    </main>
+    </div>
 
     <!-- =================================================================== -->
-    <!-- TAB 2: PAY LOAN (DIGITAL CHANNELS ONLY — REQUIRES INTERNET)         -->
+    <!-- SCREEN B: FULL BPI "LOANS" DETAIL & JOURNEY SCREEN (SCREENSHOTS 3-5)-->
     <!-- =================================================================== -->
-    <main id="view-pay" class="hidden px-5 pt-4 space-y-4">
+    <div id="screen-loandetail" class="hidden space-y-4">
+      <!-- Top Bar with Back Arrow & Centered "Loans" Title (Exact Screenshot 3-5) -->
+      <div class="bg-white px-4 pt-4 pb-3 border-b border-slate-200/80 space-y-3">
+        <div class="flex items-center justify-between">
+          <button type="button" onclick="navigateBottom('accounts')" class="p-1.5 text-[#1D292A] hover:bg-slate-100 rounded-full">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+          </button>
+          <h1 class="text-base font-extrabold text-[#1D292A]">Loans</h1>
+          <span class="w-8"></span>
+        </div>
 
-      <!-- Offline Blocker Banner -->
-      <div id="offline-blocker-card" class="hidden rounded-2xl bg-amber-50 border-2 border-amber-400 p-4 space-y-3 shadow-xs">
-        <div class="flex items-start gap-2.5">
-          <span class="w-8 h-8 rounded-xl bg-amber-500 text-white font-extrabold text-sm flex items-center justify-center shrink-0">!</span>
+        <!-- Loan Header Row (Matches Screenshot 3 & 4) -->
+        <div class="flex items-start justify-between pt-1">
           <div>
-            <h2 class="text-sm font-extrabold text-amber-950">No Internet Connection</h2>
-            <p class="text-xs text-amber-900 mt-0.5 leading-relaxed">
-              You can view your loan journey offline, but paying via <strong>GCash, BPI App, or Bills Payment</strong> requires an active internet connection to verify and post your payment.
+            <p class="text-sm font-extrabold text-[#1D292A]">Motorcycle Loan</p>
+            <p id="det-acct-num" class="text-xs font-mono text-[#5F6D6E] mt-0.5">00000016449001</p>
+            <p id="det-borrower-name" class="text-[11px] font-bold text-[#0E7C7B] mt-0.5">Borrower: Carlo Mendoza</p>
+          </div>
+          <div class="text-right">
+            <p id="det-outstanding" class="text-base font-extrabold text-[#1D292A]">PHP 108,810.00</p>
+            <p class="text-[11px] text-[#5F6D6E]">Outstanding balance</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-5 space-y-3.5">
+        <!-- BPI Info Box Card (Screenshot 3) -->
+        <div class="bpi-surface p-3.5 space-y-3">
+          <div class="rounded-xl bg-[#EBF5FF] overflow-hidden flex items-center">
+            <div class="bg-[#1E88E5] text-white w-10 h-10 flex items-center justify-center shrink-0 font-bold text-sm">
+              i
+            </div>
+            <p id="det-due-notice" class="px-3 text-xs font-medium text-[#1D292A]">
+              Next amount due on Dec 15 2026
             </p>
           </div>
+
+          <div class="flex items-center justify-between pt-0.5">
+            <button type="button" onclick="openPayChannelsModal()" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0E7C7B] hover:underline">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              Pay amortization / Request loan services
+            </button>
+            <span id="det-status-tag" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700">Current</span>
+          </div>
         </div>
-        <button type="button" onclick="toggleNetworkState(true)" class="w-full py-2.5 rounded-xl bg-[#232B2E] hover:bg-slate-800 text-white text-xs font-bold shadow-xs">
+
+        <!-- ENCOURAGEMENT & OWNERSHIP JOURNEY ACCORDION CARD -->
+        <div class="bpi-surface p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold text-[#1D292A]">Ownership journey &amp; milestones</h2>
+            <span id="det-pct-pill" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-teal-50 text-[#0E7C7B]">25% Paid</span>
+          </div>
+
+          <!-- Progress Bar -->
+          <div>
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div id="det-progress-bar" class="h-full bg-[#0E7C7B] rounded-full transition-all duration-300" style="width: 25%;"></div>
+            </div>
+            <div class="flex justify-between text-[11px] text-[#5F6D6E] mt-1 font-medium">
+              <span>Paid: <strong id="det-paid-amt" class="text-[#1D292A]">PHP 37,110.00</strong></span>
+              <span>Goal: <strong id="det-goal-amt" class="text-[#1D292A]">PHP 145,920.00</strong></span>
+            </div>
+          </div>
+
+          <!-- Encouragement Box -->
+          <div class="p-3 rounded-xl bg-[#F4F9F9] border border-teal-200/70 space-y-1">
+            <p id="enc-headline" class="text-xs font-extrabold text-[#0E7C7B]">Keep riding forward, Carlo!</p>
+            <p id="enc-description" class="text-xs text-[#1D292A] leading-relaxed">
+              You're making steady progress toward full ownership. Payments made at your dealer or online reflect here automatically.
+            </p>
+          </div>
+
+          <!-- Journey Steps (Auto-Reflects Dealer Payments & Online Payments) -->
+          <div id="det-journey-list" class="space-y-2 pt-1"></div>
+        </div>
+
+        <!-- BPI "Loan details" Accordion Card (Matches Screenshot 10) -->
+        <div class="bpi-surface p-4 space-y-3">
+          <button type="button" onclick="toggleAccordion('acc-loandetails', 'chev-loandetails')" class="w-full flex items-center justify-between text-left">
+            <span class="text-sm font-extrabold text-[#1D292A]">Loan details</span>
+            <svg id="chev-loandetails" class="w-4 h-4 text-[#5F6D6E] transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+            </svg>
+          </button>
+
+          <div id="acc-loandetails" class="space-y-3 pt-1 border-t border-slate-100 text-xs">
+            <div>
+              <p class="text-[#5F6D6E]">Loan amount</p>
+              <p id="ld-total" class="text-sm font-extrabold text-[#1D292A] mt-0.5">PHP 145,920.00</p>
+            </div>
+            <div>
+              <p class="text-[#5F6D6E]">Date of loan</p>
+              <p class="text-sm font-extrabold text-[#1D292A] mt-0.5 flex items-center gap-1.5">
+                <span>&#128197;</span> Jun 15 2026
+              </p>
+            </div>
+            <div>
+              <p class="text-[#5F6D6E]">Term (Semi-monthly cutoffs)</p>
+              <p id="ld-term" class="text-sm font-extrabold text-[#1D292A] mt-0.5">48</p>
+            </div>
+            <div>
+              <p class="text-[#5F6D6E]">Semi-Monthly installment</p>
+              <p id="ld-semi" class="text-sm font-extrabold text-[#1D292A] mt-0.5">PHP 3,040.00</p>
+            </div>
+            <div>
+              <p class="text-[#5F6D6E]">Payoff amount</p>
+              <p id="ld-payoff" class="text-sm font-extrabold text-[#1D292A] mt-0.5">PHP 108,810.00</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- BPI "Collateral details" Accordion Card (Matches Screenshot 4) -->
+        <div class="bpi-surface p-4 space-y-2.5">
+          <button type="button" onclick="toggleAccordion('acc-collateral', 'chev-collateral')" class="w-full flex items-center justify-between text-left">
+            <span class="text-sm font-extrabold text-[#1D292A]">Collateral details</span>
+            <svg id="chev-collateral" class="w-4 h-4 text-[#5F6D6E] transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+            </svg>
+          </button>
+          <div id="acc-collateral" class="pt-1 border-t border-slate-100">
+            <p id="col-chassis" class="text-xs font-extrabold text-[#1D292A]">MHY2026NMAX9001</p>
+            <p id="col-unit" class="text-xs text-[#5F6D6E] mt-0.5">2026 YAMAHA NMAX 155 ABS</p>
+            <p id="col-dealer" class="text-[11px] text-[#5F6D6E] mt-0.5">Servicing Dealer: Motortrade (Makati)</p>
+          </div>
+        </div>
+
+        <!-- BPI "Insurance details" Accordion Card (Matches Screenshot 3 & 4) -->
+        <div class="bpi-surface p-4 space-y-2.5">
+          <button type="button" onclick="toggleAccordion('acc-insurance', 'chev-insurance')" class="w-full flex items-center justify-between text-left">
+            <span class="text-sm font-extrabold text-[#1D292A]">Insurance details</span>
+            <svg id="chev-insurance" class="w-4 h-4 text-[#5F6D6E] rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+            </svg>
+          </button>
+          <div id="acc-insurance" class="hidden pt-1 border-t border-slate-100 space-y-2 text-xs">
+            <div>
+              <p class="text-[#5F6D6E]">Policy number</p>
+              <p class="font-extrabold text-[#1D292A]">PC856828</p>
+            </div>
+            <div>
+              <p class="text-[#5F6D6E]">Insurance company</p>
+              <p class="font-extrabold text-[#1D292A]">BPI MS Insurance (0024)</p>
+            </div>
+            <div>
+              <p class="text-[#5F6D6E]">Expiry date</p>
+              <p class="font-extrabold text-[#1D292A]">&#128197; Jun 15 2027</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Synced Receipts Card (Auto-reflects Dealer App + Online Payments) -->
+        <div class="bpi-surface p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-extrabold text-[#1D292A]">Synced payment history</span>
+            <span class="text-[10px] font-bold text-[#0E7C7B]">Dealer &amp; Online</span>
+          </div>
+          <div id="det-receipts-list" class="space-y-2 text-xs">
+            <p class="text-[#5F6D6E] text-[11px]">No recent payments synced yet.</p>
+          </div>
+        </div>
+
+        <!-- BPI Notice Footer (Exact Wording from Screenshots 3, 4, 5) -->
+        <div class="px-1 pt-1 pb-4 space-y-1">
+          <h3 class="text-sm font-extrabold text-[#1D292A]">Notice</h3>
+          <p class="text-xs text-[#5F6D6E] leading-relaxed">
+            Fund your deposit account enrolled to the auto debit arrangement on or a day before your loan account's due date.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- SCREEN C: BPI "MOVE MONEY" & DIGITAL PAYMENT CHANNELS (SCREENSHOT 1)-->
+    <!-- =================================================================== -->
+    <div id="screen-movemoney" class="hidden px-5 pt-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h1 class="text-xl font-extrabold text-[#1D292A]">Move money</h1>
+        <button type="button" onclick="openLoanDetailScreen()" class="text-xs font-bold text-[#0E7C7B]">My Loan &rarr;</button>
+      </div>
+
+      <!-- Offline Blocker Alert (Shown when Offline) -->
+      <div id="offline-blocker-card" class="hidden rounded-2xl bg-amber-50 border border-amber-300 p-4 space-y-2.5">
+        <p class="text-xs font-extrabold text-amber-950">Internet Connection Required to Pay</p>
+        <p class="text-xs text-amber-900 leading-relaxed">
+          You can view your Motorcycle Loan details offline, but paying via <strong>GCash, BPI App, or Bills Payment</strong> requires an active internet connection.
+        </p>
+        <button type="button" onclick="toggleNetworkState(true)" class="w-full py-2 rounded-xl bg-[#1D292A] text-white text-xs font-bold">
           Reconnect to Internet Now
         </button>
       </div>
 
-      <!-- Digital Payment Channel Selector (3 Channels Only — No Dealer OTC) -->
-      <div id="payment-form-card" class="bpi-card p-4 space-y-4">
-        <div>
-          <p class="text-[10px] font-bold uppercase tracking-wider text-[#B11116]">Step 1 &bull; Choose Digital Channel</p>
-          <h2 class="text-sm font-extrabold text-[#232B2E]">How would you like to pay online?</h2>
-        </div>
-
-        <div class="grid grid-cols-1 gap-2.5">
-          <button type="button" onclick="selectChannel('GCash')" id="ch-GCash" class="ch-btn p-3.5 rounded-xl border-2 border-[#B11116] bg-rose-50/50 flex items-center justify-between text-left transition-all">
-            <div>
-              <span class="block text-xs font-extrabold text-[#007DFE]">GCash</span>
-              <span class="block text-[10px] text-slate-500 mt-0.5">Instant e-Wallet Amortization Payment</span>
-            </div>
-            <span class="text-[10px] font-bold text-[#007DFE] bg-blue-50 px-2 py-0.5 rounded-full">e-Wallet</span>
-          </button>
-
-          <button type="button" onclick="selectChannel('BPI App')" id="ch-BPI App" class="ch-btn p-3.5 rounded-xl border border-slate-200 bg-[#F6F5F3] flex items-center justify-between text-left transition-all">
-            <div>
-              <span class="block text-xs font-extrabold text-[#B11116]">BPI App</span>
-              <span class="block text-[10px] text-slate-500 mt-0.5">Direct Savings / Checking Account Transfer</span>
-            </div>
-            <span class="text-[10px] font-bold text-[#B11116] bg-rose-50 px-2 py-0.5 rounded-full">Bank App</span>
-          </button>
-
-          <button type="button" onclick="selectChannel('Bills Payment')" id="ch-Bills Payment" class="ch-btn p-3.5 rounded-xl border border-slate-200 bg-[#F6F5F3] flex items-center justify-between text-left transition-all">
-            <div>
-              <span class="block text-xs font-extrabold text-[#232B2E]">Bills Payment</span>
-              <span class="block text-[10px] text-slate-500 mt-0.5">Bayad Center / ECPay / BancNet Online</span>
-            </div>
-            <span class="text-[10px] font-bold text-slate-600 bg-slate-200/70 px-2 py-0.5 rounded-full">Biller</span>
-          </button>
-        </div>
-
-        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-[11px] text-slate-600">
-          <strong>Paying in person at your dealer?</strong> No need to submit here — payments recorded at your dealer branch automatically appear in your <strong>My Loan &amp; Journey</strong> tab.
-        </div>
-
-        <!-- Amount Selection -->
-        <div class="pt-2 border-t border-slate-100 space-y-2.5">
-          <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Step 2 &bull; Payment Amount for <span id="pay-for-name" class="text-[#B11116]">Carlo Mendoza</span></p>
-
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="setPayAmount('semi')" id="amt-btn-semi" class="p-2.5 rounded-xl border border-[#B11116] bg-rose-50/50 text-left">
-              <span class="block text-[10px] font-bold text-[#B11116]">1 Cutoff Due</span>
-              <strong id="pay-semi-label" class="text-xs font-extrabold text-[#232B2E]">₱3,040.00</strong>
-            </button>
-            <button type="button" onclick="setPayAmount('monthly')" id="amt-btn-monthly" class="p-2.5 rounded-xl border border-slate-200 bg-[#F6F5F3] text-left">
-              <span class="block text-[10px] font-bold text-slate-500">Full Month (2 Cutoffs)</span>
-              <strong id="pay-monthly-label" class="text-xs font-extrabold text-[#232B2E]">₱6,080.00</strong>
-            </button>
+      <!-- BPI Move Money Action Cards (Matching Screenshot 1 Aesthetic) -->
+      <div class="space-y-3">
+        <!-- BPI App Transfer -->
+        <button type="button" onclick="selectChannel('BPI App')" id="ch-BPI App" class="ch-card w-full bpi-surface p-4 flex items-center gap-3.5 text-left border-2 border-[#C8102E] transition-all">
+          <div class="w-10 h-10 rounded-xl bg-rose-50 text-[#C8102E] flex items-center justify-center font-extrabold text-sm shrink-0">
+            &#8644;
           </div>
-
-          <div class="relative">
-            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-extrabold text-slate-400">₱</span>
-            <input id="cust-pay-amount" type="number" step="0.01" value="3040.00" class="w-full rounded-xl border border-slate-300 pl-7 pr-3 py-2.5 text-sm font-extrabold text-[#232B2E]" />
+          <div class="flex-1">
+            <p class="text-sm font-extrabold text-[#1D292A]">Pay via BPI App</p>
+            <p class="text-xs text-[#5F6D6E]">Transfer from BPI Savings / Payroll Account</p>
           </div>
-        </div>
+        </button>
 
-        <button type="button" onclick="submitCustomerPayment()" id="btn-submit-pay" class="w-full py-3 rounded-xl bg-[#B11116] hover:bg-[#8A0D11] text-white font-bold text-xs shadow-xs transition-colors">
-          Pay Now via GCash
+        <!-- Pay Bills -->
+        <button type="button" onclick="selectChannel('Bills Payment')" id="ch-Bills Payment" class="ch-card w-full bpi-surface p-4 flex items-center gap-3.5 text-left border border-slate-200/80 transition-all">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-[#0E7C7B] flex items-center justify-center font-extrabold text-sm shrink-0">
+            &#8369;
+          </div>
+          <div class="flex-1">
+            <p class="text-sm font-extrabold text-[#1D292A]">Pay bills</p>
+            <p class="text-xs text-[#5F6D6E]">BPI Motorcycle Loans, Bayad, ECPay &amp; BancNet</p>
+          </div>
+        </button>
+
+        <!-- GCash / e-Wallet -->
+        <button type="button" onclick="selectChannel('GCash')" id="ch-GCash" class="ch-card w-full bpi-surface p-4 flex items-center gap-3.5 text-left border border-slate-200/80 transition-all">
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-extrabold text-sm shrink-0">
+            G
+          </div>
+          <div class="flex-1">
+            <p class="text-sm font-extrabold text-[#1D292A]">Pay via GCash e-Wallet</p>
+            <p class="text-xs text-[#5F6D6E]">Instant GCash Biller &amp; QRPh Settlement</p>
+          </div>
         </button>
       </div>
-    </main>
 
-    <!-- Bottom Navigation -->
-    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white border-t border-slate-200 px-4 py-2.5 flex justify-around items-center z-40">
-      <button type="button" onclick="switchTab('myloan')" id="nav-myloan" class="flex-1 flex flex-col items-center gap-1 text-[#B11116] font-bold text-xs">
-        <span>1. My Loan &amp; Journey (Offline)</span>
-        <span class="nav-line w-16 h-0.5 bg-[#B11116] rounded-full"></span>
+      <!-- Payment Amount Form -->
+      <div class="bpi-surface p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <p class="text-xs font-extrabold text-[#1D292A]">Loan Payment for <span id="mm-borrower-name" class="text-[#C8102E]">Carlo Mendoza</span></p>
+          <span id="mm-channel-pill" class="px-2 py-0.5 rounded bg-rose-50 text-[#C8102E] text-[10px] font-bold">BPI App</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="setPayAmount('semi')" id="amt-btn-semi" class="p-2.5 rounded-xl border border-[#C8102E] bg-rose-50/40 text-left">
+            <span class="block text-[10px] font-bold text-[#C8102E]">1 Cutoff Due</span>
+            <strong id="pay-semi-label" class="text-xs font-extrabold text-[#1D292A]">PHP 3,040.00</strong>
+          </button>
+          <button type="button" onclick="setPayAmount('monthly')" id="amt-btn-monthly" class="p-2.5 rounded-xl border border-slate-200 bg-[#F4F6F6] text-left">
+            <span class="block text-[10px] font-bold text-[#5F6D6E]">Full Month</span>
+            <strong id="pay-monthly-label" class="text-xs font-extrabold text-[#1D292A]">PHP 6,080.00</strong>
+          </button>
+        </div>
+
+        <div class="relative">
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-extrabold text-[#5F6D6E]">PHP</span>
+          <input id="cust-pay-amount" type="number" step="0.01" value="3040.00" class="w-full rounded-xl border border-slate-300 pl-11 pr-3 py-2.5 text-sm font-extrabold text-[#1D292A]" />
+        </div>
+
+        <button type="button" onclick="submitCustomerPayment()" id="btn-submit-pay" class="w-full py-3 rounded-xl bg-[#C8102E] hover:bg-red-800 text-white font-bold text-xs shadow-xs transition-colors">
+          Confirm Payment via BPI App
+        </button>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- SCREEN D: BPI "PRODUCTS" TAB (MATCHING SCREENSHOT 2 — ALL LOANS LINK)-->
+    <!-- =================================================================== -->
+    <div id="screen-products" class="hidden px-5 pt-5 space-y-4">
+      <h1 class="text-xl font-extrabold text-[#1D292A]">Products</h1>
+
+      <div class="space-y-3">
+        <div onclick="openLoanDetailScreen()" class="bpi-surface p-4 flex items-center gap-3.5 cursor-pointer border-l-4 border-l-[#C8102E]">
+          <div class="w-10 h-10 rounded-xl bg-rose-50 text-[#C8102E] flex items-center justify-center font-extrabold text-sm shrink-0">
+            &#127949;
+          </div>
+          <div>
+            <p class="text-sm font-extrabold text-[#1D292A]">My Motorcycle Loan</p>
+            <p class="text-xs text-[#5F6D6E]">View active loan balance, journey &amp; schedule &rarr;</p>
+          </div>
+        </div>
+
+        <div onclick="openLoanDetailScreen()" class="bpi-surface p-4 flex items-center gap-3.5 cursor-pointer">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-[#0E7C7B] flex items-center justify-center font-extrabold text-sm shrink-0">
+            &#128663;
+          </div>
+          <div>
+            <p class="text-sm font-extrabold text-[#1D292A]">Apply for an auto / motorcycle loan</p>
+            <p class="text-xs text-[#5F6D6E]">Go to customer loan portal &rarr;</p>
+          </div>
+        </div>
+
+        <div onclick="openLoanDetailScreen()" class="bpi-surface p-4 flex items-center gap-3.5 cursor-pointer">
+          <div class="w-10 h-10 rounded-xl bg-rose-50 text-[#C8102E] flex items-center justify-center font-extrabold text-sm shrink-0">
+            &#127968;
+          </div>
+          <div>
+            <p class="text-sm font-extrabold text-[#1D292A]">Apply for a housing loan</p>
+            <p class="text-xs text-[#5F6D6E]">View BPI loan accounts &rarr;</p>
+          </div>
+        </div>
+
+        <div onclick="navigateBottom('accounts')" class="bpi-surface p-4 flex items-center gap-3.5 cursor-pointer">
+          <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center font-extrabold text-sm shrink-0">
+            &#128737;
+          </div>
+          <div>
+            <p class="text-sm font-extrabold text-[#1D292A]">Apply for health &amp; life insurance</p>
+            <p class="text-xs text-[#5F6D6E]">BPI AIA &amp; BPI MS protection</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- BPI MOBILE BOTTOM NAVIGATION BAR WITH FLOATING QR BUTTON            -->
+    <!-- =================================================================== -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white border-t border-slate-200 px-3 pt-2 pb-3 flex items-end justify-around z-40">
+      <button type="button" onclick="navigateBottom('accounts')" id="bnav-accounts" class="flex-1 flex flex-col items-center gap-1 text-[#C8102E] font-bold text-[11px]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+        </svg>
+        <span>Accounts</span>
+        <span class="bnav-bar w-12 h-0.5 bg-[#C8102E] rounded-full"></span>
       </button>
-      <button type="button" onclick="switchTab('pay')" id="nav-pay" class="flex-1 flex flex-col items-center gap-1 text-slate-500 font-medium text-xs">
-        <span>2. Online Pay (Internet)</span>
-        <span class="nav-line hidden w-16 h-0.5 bg-[#B11116] rounded-full"></span>
+
+      <button type="button" onclick="navigateBottom('movemoney')" id="bnav-movemoney" class="flex-1 flex flex-col items-center gap-1 text-[#5F6D6E] font-medium text-[11px]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+        </svg>
+        <span>Move money</span>
+        <span class="bnav-bar hidden w-12 h-0.5 bg-[#C8102E] rounded-full"></span>
+      </button>
+
+      <!-- Floating Crimson QR Center Button (Matches BPI App Screenshots 1, 2, 6, 7) -->
+      <div class="px-2 -mt-6 flex flex-col items-center">
+        <button type="button" onclick="openPayChannelsModal()" class="w-14 h-14 rounded-full bg-[#C8102E] hover:bg-red-800 text-white shadow-lg flex items-center justify-center border-4 border-[#F4F6F6]">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+          </svg>
+        </button>
+      </div>
+
+      <button type="button" onclick="navigateBottom('products')" id="bnav-products" class="flex-1 flex flex-col items-center gap-1 text-[#5F6D6E] font-medium text-[11px]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+        </svg>
+        <span>Products</span>
+        <span class="bnav-bar hidden w-12 h-0.5 bg-[#C8102E] rounded-full"></span>
+      </button>
+
+      <button type="button" onclick="openLoanDetailScreen()" id="bnav-more" class="flex-1 flex flex-col items-center gap-1 text-[#5F6D6E] font-medium text-[11px]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <span>More</span>
+        <span class="bnav-bar hidden w-12 h-0.5 bg-[#C8102E] rounded-full"></span>
       </button>
     </nav>
   </div>
@@ -308,6 +583,7 @@
   <script>
     const STORAGE_KEY = 'bpi_rlg_shared_borrowers_v2';
     const LOGS_KEY = 'bpi_rlg_shared_payments_v2';
+    const ACTIVE_CUSTOMER_KEY = 'bpi_rlg_active_customer_id';
 
     function generateInitial100Borrowers() {
       const firstNames = ['Carlo', 'Bianca', 'Rodelio', 'Jessa', 'Marco', 'Angela', 'Paulo', 'Kristine', 'Jerome', 'Camille', 'Rafael', 'Katrina', 'Miguel', 'Clarissa', 'Derrick', 'Alyssa', 'Francis', 'Danica', 'Vincent', 'Hazel'];
@@ -385,16 +661,23 @@
       return JSON.parse(localStorage.getItem(LOGS_KEY) || '[]');
     }
 
-    let isOnline = navigator.onLine !== false;
-    let activeBorrowerId = 'LN-2026-9001';
-    let selectedChannel = 'GCash';
+    // Customer view is strictly controlled by whatever borrower was selected/added in dealer.html
+    function getDealerSelectedBorrower() {
+      const list = getSharedBorrowers();
+      const activeId = localStorage.getItem(ACTIVE_CUSTOMER_KEY) || 'LN-2026-9001';
+      return list.find(b => b.id === activeId) || list[0];
+    }
 
-    const php = (n) => '₱' + Number(n).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    let isOnline = navigator.onLine !== false;
+    let selectedChannel = 'BPI App';
+    let balancesMasked = false;
+
+    const phpPlain = (n) => 'PHP ' + Number(n).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
     function showToast(msg, isError = false) {
       const t = document.getElementById('toast');
       document.getElementById('toast-msg').textContent = msg;
-      document.getElementById('toast-dot').className = `w-2 h-2 rounded-full shrink-0 ${isError ? 'bg-rose-500' : 'bg-[#D99B26]'}`;
+      document.getElementById('toast-dot').className = `w-2 h-2 rounded-full shrink-0 ${isError ? 'bg-amber-400' : 'bg-emerald-400'}`;
       t.classList.remove('hidden');
       setTimeout(() => t.classList.add('hidden'), 3500);
     }
@@ -404,8 +687,8 @@
       updateNetworkUI();
       showToast(
         isOnline
-          ? 'Connected to Internet — Digital payment channels enabled.'
-          : 'Offline Mode — You can still view your cached loan journey.',
+          ? 'Connected to Internet — Digital payments enabled.'
+          : 'Offline Mode — Viewing cached BPI Loan details.',
         !isOnline
       );
     }
@@ -414,23 +697,20 @@
       const btn = document.getElementById('net-toggle-btn');
       const dot = document.getElementById('net-dot');
       const lbl = document.getElementById('net-label');
-      const strip = document.getElementById('net-status-strip');
       const blocker = document.getElementById('offline-blocker-card');
       const payBtn = document.getElementById('btn-submit-pay');
 
       if (isOnline) {
-        btn.className = 'px-3 py-1.5 rounded-full bg-emerald-500/25 border border-emerald-300/60 text-white text-[11px] font-extrabold flex items-center gap-1.5';
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-300';
+        btn.className = 'px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-[10px] font-extrabold flex items-center gap-1.5';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
         lbl.textContent = 'Online';
-        strip.textContent = 'Connected — Live balance & online payments active.';
         blocker.classList.add('hidden');
         payBtn.disabled = false;
         payBtn.classList.remove('opacity-50', 'cursor-not-allowed');
       } else {
-        btn.className = 'px-3 py-1.5 rounded-full bg-amber-500/30 border border-amber-300 text-amber-100 text-[11px] font-extrabold flex items-center gap-1.5';
-        dot.className = 'w-2 h-2 rounded-full bg-amber-300';
+        btn.className = 'px-2.5 py-1 rounded-full bg-amber-500/25 border border-amber-400/60 text-amber-200 text-[10px] font-extrabold flex items-center gap-1.5';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400';
         lbl.textContent = 'Offline';
-        strip.textContent = 'Offline Mode — Viewing cached loan journey. Connect to pay online.';
         blocker.classList.remove('hidden');
         payBtn.disabled = true;
         payBtn.classList.add('opacity-50', 'cursor-not-allowed');
@@ -440,83 +720,98 @@
     window.addEventListener('online', () => toggleNetworkState(true));
     window.addEventListener('offline', () => toggleNetworkState(false));
 
-    function switchTab(tab) {
-      document.getElementById('view-myloan').classList.toggle('hidden', tab !== 'myloan');
-      document.getElementById('view-pay').classList.toggle('hidden', tab !== 'pay');
+    function hideAllScreens() {
+      ['screen-accounts', 'screen-loandetail', 'screen-movemoney', 'screen-products'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+    }
 
-      ['myloan', 'pay'].forEach(id => {
-        const btn = document.getElementById('nav-' + id);
-        const line = btn.querySelector('.nav-line');
+    function setBottomNavActive(tab) {
+      ['accounts', 'movemoney', 'products', 'more'].forEach(id => {
+        const el = document.getElementById('bnav-' + id);
+        const bar = el.querySelector('.bnav-bar');
         if (id === tab) {
-          btn.className = 'flex-1 flex flex-col items-center gap-1 text-[#B11116] font-bold text-xs';
-          line.classList.remove('hidden');
+          el.className = 'flex-1 flex flex-col items-center gap-1 text-[#C8102E] font-bold text-[11px]';
+          bar.classList.remove('hidden');
         } else {
-          btn.className = 'flex-1 flex flex-col items-center gap-1 text-slate-500 font-medium text-xs';
-          line.classList.add('hidden');
+          el.className = 'flex-1 flex flex-col items-center gap-1 text-[#5F6D6E] font-medium text-[11px]';
+          bar.classList.add('hidden');
         }
       });
-
-      renderCustomerView();
     }
 
-    function searchCustomerAccount() {
-      const q = document.getElementById('cust-search').value.trim().toLowerCase();
-      const box = document.getElementById('cust-results');
-      const all = getSharedBorrowers();
-      const matches = q
-        ? all.filter(b => b.name.toLowerCase().includes(q) || b.id.toLowerCase().includes(q))
-        : all.slice(0, 8);
-
-      box.innerHTML = matches.slice(0, 15).map(b => `
-        <button type="button" onclick="selectCustomerAccount('${b.id}')" class="w-full text-left px-3 py-2.5 hover:bg-rose-50/70 flex items-center justify-between text-xs">
-          <div>
-            <strong class="text-[#232B2E]">${b.name}</strong>
-            <span class="font-mono text-[10px] text-slate-400 ml-1">${b.id}</span>
-            <span class="block text-[10px] text-slate-500">${b.unit}</span>
-          </div>
-          <span class="font-bold text-[#B11116]">${php(b.outstanding)}</span>
-        </button>
-      `).join('');
-      box.classList.remove('hidden');
+    function navigateBottom(tab) {
+      hideAllScreens();
+      setBottomNavActive(tab);
+      if (tab === 'accounts') {
+        document.getElementById('screen-accounts').classList.remove('hidden');
+      } else if (tab === 'movemoney') {
+        document.getElementById('screen-movemoney').classList.remove('hidden');
+      } else if (tab === 'products') {
+        document.getElementById('screen-products').classList.remove('hidden');
+      }
+      renderCustomerApp();
     }
 
-    function selectCustomerAccount(id) {
-      activeBorrowerId = id;
-      document.getElementById('cust-results').classList.add('hidden');
-      document.getElementById('cust-search').value = '';
-      renderCustomerView();
+    function openLoanDetailScreen() {
+      hideAllScreens();
+      setBottomNavActive('accounts');
+      document.getElementById('screen-loandetail').classList.remove('hidden');
+      renderCustomerApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openPayChannelsModal() {
+      navigateBottom('movemoney');
+    }
+
+    function switchAccountPill(pill) {
+      ['deposits', 'loans', 'cards'].forEach(p => {
+        document.getElementById('subview-' + p).classList.toggle('hidden', p !== pill);
+        document.getElementById('pill-' + p).className = (p === pill)
+          ? 'px-4 py-2 rounded-full text-xs font-bold bg-[#324143] text-white shrink-0'
+          : 'px-4 py-2 rounded-full text-xs font-bold bg-white text-[#324143] border border-slate-200/80 shrink-0';
+      });
+    }
+
+    function toggleBalanceMask() {
+      balancesMasked = !balancesMasked;
+      renderCustomerApp();
+    }
+
+    function toggleAccordion(bodyId, chevId) {
+      const body = document.getElementById(bodyId);
+      const chev = document.getElementById(chevId);
+      body.classList.toggle('hidden');
+      chev.classList.toggle('rotate-180');
     }
 
     function selectChannel(ch) {
       selectedChannel = ch;
-      document.querySelectorAll('.ch-btn').forEach(btn => {
-        btn.className = 'ch-btn p-3.5 rounded-xl border border-slate-200 bg-[#F6F5F3] flex items-center justify-between text-left transition-all';
+      document.querySelectorAll('.ch-card').forEach(card => {
+        card.className = 'ch-card w-full bpi-surface p-4 flex items-center gap-3.5 text-left border border-slate-200/80 transition-all';
       });
-      document.getElementById('ch-' + ch).className = 'ch-btn p-3.5 rounded-xl border-2 border-[#B11116] bg-rose-50/50 flex items-center justify-between text-left transition-all';
-      document.getElementById('btn-submit-pay').textContent = `Pay Now via ${ch}`;
+      document.getElementById('ch-' + ch).className = 'ch-card w-full bpi-surface p-4 flex items-center gap-3.5 text-left border-2 border-[#C8102E] transition-all';
+      document.getElementById('mm-channel-pill').textContent = ch;
+      document.getElementById('btn-submit-pay').textContent = `Confirm Payment via ${ch}`;
     }
 
     function setPayAmount(type) {
-      const b = getActiveBorrower();
+      const b = getDealerSelectedBorrower();
       const input = document.getElementById('cust-pay-amount');
       document.getElementById('amt-btn-semi').className = type === 'semi'
-        ? 'p-2.5 rounded-xl border border-[#B11116] bg-rose-50/50 text-left'
-        : 'p-2.5 rounded-xl border border-slate-200 bg-[#F6F5F3] text-left';
+        ? 'p-2.5 rounded-xl border border-[#C8102E] bg-rose-50/40 text-left'
+        : 'p-2.5 rounded-xl border border-slate-200 bg-[#F4F6F6] text-left';
       document.getElementById('amt-btn-monthly').className = type === 'monthly'
-        ? 'p-2.5 rounded-xl border border-[#B11116] bg-rose-50/50 text-left'
-        : 'p-2.5 rounded-xl border border-slate-200 bg-[#F6F5F3] text-left';
+        ? 'p-2.5 rounded-xl border border-[#C8102E] bg-rose-50/40 text-left'
+        : 'p-2.5 rounded-xl border border-slate-200 bg-[#F4F6F6] text-left';
 
       input.value = type === 'semi' ? b.semiDue.toFixed(2) : (b.semiDue * 2).toFixed(2);
     }
 
-    function getActiveBorrower() {
-      const list = getSharedBorrowers();
-      return list.find(b => b.id === activeBorrowerId) || list[0];
-    }
-
     function submitCustomerPayment() {
       if (!isOnline) {
-        showToast('Connect to the internet first to pay via ' + selectedChannel + '.', true);
+        showToast('Internet connection required to pay via ' + selectedChannel + '.', true);
         return;
       }
 
@@ -527,13 +822,14 @@
       }
 
       const list = getSharedBorrowers();
-      const target = list.find(b => b.id === activeBorrowerId);
+      const active = getDealerSelectedBorrower();
+      const target = list.find(b => b.id === active.id);
       if (!target) return;
 
       const prefixMap = {
-        'GCash': 'GCASH-',
         'BPI App': 'BPIAPP-',
-        'Bills Payment': 'BILLS-'
+        'Bills Payment': 'BILLS-',
+        'GCash': 'GCASH-'
       };
       const ref = (prefixMap[selectedChannel] || 'BPI-') + Math.floor(10000 + Math.random() * 89999);
 
@@ -542,7 +838,7 @@
         target.daysLate = 0;
         target.risk = 'Low Risk';
       }
-      target.notes = `Paid ${php(amt)} via ${selectedChannel} (${ref})`;
+      target.notes = `Paid ${phpPlain(amt)} via ${selectedChannel} (${ref})`;
       saveSharedBorrowers(list);
 
       const logs = getSharedLogs();
@@ -558,173 +854,140 @@
       });
       localStorage.setItem(LOGS_KEY, JSON.stringify(logs));
 
-      showToast(`Paid ${php(amt)} via ${selectedChannel}! Ref: ${ref}`);
-      switchTab('myloan');
+      showToast(`Paid ${phpPlain(amt)} via ${selectedChannel}! Ref: ${ref}`);
+      openLoanDetailScreen();
     }
 
-    function renderEncouragement(b, pct, paidTotal) {
-      const badgeEl = document.getElementById('encourage-badge');
-      const titleEl = document.getElementById('encourage-title');
-      const bodyEl = document.getElementById('encourage-body');
+    function renderCustomerApp() {
+      const b = getDealerSelectedBorrower();
       const firstName = b.name.split(' ')[0];
-
-      if (pct >= 100 || b.outstanding <= 0) {
-        badgeEl.textContent = 'Congratulations • Loan Fully Paid!';
-        titleEl.textContent = `You did it, ${firstName}! Your ${b.unit} is 100% yours!`;
-        bodyEl.textContent = `Amazing discipline! Your original OR/CR and Chattel Mortgage Release are now ready for pickup at ${b.dealer} (${b.location}).`;
-      } else if (b.daysLate > 0) {
-        badgeEl.textContent = 'You’ve Got This • Get Back on Track';
-        titleEl.textContent = `${firstName}, you’ve already paid ${pct}% (${php(paidTotal)})!`;
-        bodyEl.textContent = `Don't lose the awesome progress you've built on your ${b.unit}. Settling ${php(b.semiDue)} today resets your streak and avoids extra +3% penalties!`;
-      } else if (pct >= 75) {
-        badgeEl.textContent = 'Final Stretch • Almost Paid Off!';
-        titleEl.textContent = `Incredible work, ${firstName}! You are ${pct}% of the way there!`;
-        bodyEl.textContent = `Only ${php(b.outstanding)} left until you own your ${b.unit} free and clear. Your consistent on-time payments put you in BPI’s top borrower tier!`;
-      } else if (pct >= 50) {
-        badgeEl.textContent = 'Halfway Milestone Reached!';
-        titleEl.textContent = `Over halfway there, ${firstName}! Keep that winning streak going!`;
-        bodyEl.textContent = `You’ve already cleared ${php(paidTotal)} of your ${b.unit}. Every on-time cutoff protects your credit standing and brings your OR/CR closer.`;
-      } else {
-        badgeEl.textContent = 'Strong Start • Building Great Habits';
-        titleEl.textContent = `Way to go, ${firstName}! You’re ${pct}% closer to owning your ride!`;
-        bodyEl.textContent = `Your ${b.unit} account is in good standing. Stay consistent on the 15th & 30th cutoffs—every payment builds your financial track record with BPI.`;
-      }
-    }
-
-    function renderCustomerView() {
-      const b = getActiveBorrower();
-      activeBorrowerId = b.id;
-
+      const acctNum = '0000001644' + b.id.replace(/\D/g, '').slice(-4);
       const paidTotal = Math.max(0, b.totalLoan - b.outstanding);
       const pct = b.totalLoan > 0 ? Math.min(100, Math.round((paidTotal / b.totalLoan) * 100)) : 0;
 
-      document.getElementById('c-loan-id').textContent = b.id;
-      document.getElementById('c-name').textContent = b.name;
-      document.getElementById('c-unit').textContent = `${b.unit} • ${b.dealer} ${b.location}`;
-      document.getElementById('c-balance').textContent = php(b.outstanding);
-      document.getElementById('c-semidue').textContent = php(b.semiDue);
-      document.getElementById('c-paid').textContent = php(paidTotal);
-      document.getElementById('c-pct-text').textContent = `${pct}% Complete`;
-      document.getElementById('c-progress-bar').style.width = `${pct}%`;
-      document.getElementById('journey-pct-pill').textContent = `${pct}% Paid`;
+      // Home Screen Greeting & Summary
+      document.getElementById('bpi-greeting-name').textContent = firstName;
+      document.getElementById('bpi-advisory-sub').textContent = `${b.unit} (${b.id}) • ${pct}% paid`;
+      document.getElementById('card-acct-num').textContent = acctNum;
+      document.getElementById('card-outstanding').textContent = balancesMasked ? 'PHP •••••••' : phpPlain(b.outstanding);
+      document.getElementById('card-next-due-banner').textContent = `Next amount due: ${phpPlain(b.semiDue)} on Dec 15 2026`;
+      document.getElementById('card-unit-label').textContent = `${b.unit} • ${b.dealer}`;
+      document.getElementById('home-enc-pct').textContent = `${pct}% Paid`;
 
-      document.getElementById('c-total-loan').textContent = php(b.totalLoan);
-      document.getElementById('c-monthly').textContent = php(b.semiDue * 2);
-      document.getElementById('c-dealer').textContent = `${b.dealer} (${b.location})`;
+      // Encouragement Copy
+      let encHead = `Keep riding forward, ${firstName}!`;
+      let encDesc = `You've paid ${phpPlain(paidTotal)} (${pct}%) toward owning your ${b.unit}. Every on-time cutoff builds your BPI credit track record!`;
+      if (pct >= 100 || b.outstanding <= 0) {
+        encHead = `Congratulations, ${firstName}! 100% Paid Off!`;
+        encDesc = `Your ${b.unit} is fully paid! Your original OR/CR and Chattel Mortgage Release are ready at ${b.dealer} (${b.location}).`;
+      } else if (b.daysLate > 0) {
+        encHead = `You've got this, ${firstName}! ${pct}% already completed`;
+        encDesc = `Don't lose your great progress on your ${b.unit}. Settling ${phpPlain(b.semiDue)} brings your account back to Current standing.`;
+      } else if (pct >= 50) {
+        encHead = `Over halfway there, ${firstName}! (${pct}% Paid)`;
+        encDesc = `Only ${phpPlain(b.outstanding)} left until full ownership of your ${b.unit}. Keep up the awesome consistency!`;
+      }
+      document.getElementById('home-enc-msg').textContent = encDesc;
 
-      const statusPill = document.getElementById('c-status-pill');
+      // Full Loan Detail Screen
+      document.getElementById('det-acct-num').textContent = acctNum;
+      document.getElementById('det-borrower-name').textContent = `Account Holder: ${b.name} (${b.id})`;
+      document.getElementById('det-outstanding').textContent = phpPlain(b.outstanding);
+      document.getElementById('det-due-notice').textContent = `Next amount due: ${phpPlain(b.semiDue)} on Dec 15 2026`;
+
+      const statusTag = document.getElementById('det-status-tag');
       if (b.daysLate === 0) {
-        statusPill.textContent = 'Current';
-        statusPill.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
+        statusTag.textContent = 'Current';
+        statusTag.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700';
       } else {
-        statusPill.textContent = `${b.daysLate}d Past Due`;
-        statusPill.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-500/25 text-rose-200 border border-rose-400/40';
+        statusTag.textContent = `${b.daysLate}d Past Due`;
+        statusTag.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-[#C8102E]';
       }
 
-      // Render Encouragement Card
-      renderEncouragement(b, pct, paidTotal);
+      document.getElementById('det-pct-pill').textContent = `${pct}% Paid`;
+      document.getElementById('det-progress-bar').style.width = `${pct}%`;
+      document.getElementById('det-paid-amt').textContent = phpPlain(paidTotal);
+      document.getElementById('det-goal-amt').textContent = phpPlain(b.totalLoan);
+      document.getElementById('enc-headline').textContent = encHead;
+      document.getElementById('enc-description').textContent = encDesc;
 
-      // Filter receipts for this borrower (includes payments made via dealer.html AND customer.html)
+      // Loan Details & Collateral Accordion Values
+      document.getElementById('ld-total').textContent = phpPlain(b.totalLoan);
+      document.getElementById('ld-term').textContent = `${(b.termMonths || 24) * 2}`;
+      document.getElementById('ld-semi').textContent = phpPlain(b.semiDue);
+      document.getElementById('ld-payoff').textContent = phpPlain(b.outstanding);
+      document.getElementById('col-chassis').textContent = `MHY2026${b.id.replace(/\D/g, '')}`;
+      document.getElementById('col-unit').textContent = `2026 ${b.unit.toUpperCase()}`;
+      document.getElementById('col-dealer').textContent = `Servicing Dealer: ${b.dealer} (${b.location})`;
+
+      // Move Money Tab Labels
+      document.getElementById('mm-borrower-name').textContent = b.name;
+      document.getElementById('pay-semi-label').textContent = phpPlain(b.semiDue);
+      document.getElementById('pay-monthly-label').textContent = phpPlain(b.semiDue * 2);
+      document.getElementById('cust-pay-amount').value = b.semiDue.toFixed(2);
+
+      // Synced Receipts (Dealer App + Digital Channels)
       const logs = getSharedLogs().filter(l => l.borrowerId === b.id || l.buyer.toLowerCase() === b.name.toLowerCase());
       const latestLog = logs.length > 0 ? logs[0] : null;
-      const stage3Done = paidTotal > 0;
       const stage4Done = pct >= 100 || b.outstanding <= 0;
 
-      const latestPaymentNote = latestLog
-        ? `Latest synced payment: ${php(latestLog.amount)} (${latestLog.ref.startsWith('BPI-OTC-') ? 'Paid at Dealer' : 'Paid Online'})`
-        : `${php(b.semiDue)} every 15th & 30th (${pct}% paid)`;
+      const latestNote = latestLog
+        ? `Latest synced payment: ${phpPlain(latestLog.amount)} (${latestLog.ref.startsWith('BPI-OTC-') ? 'Paid at Dealer' : 'Paid Online'})`
+        : `${phpPlain(b.semiDue)} due every 15th & 30th (${pct}% completed)`;
 
       const steps = [
-        {
-          title: '1. Loan Approved & Motorcycle Released',
-          desc: `${b.unit} released via ${b.dealer} (${b.location})`,
-          done: true,
-          active: false
-        },
-        {
-          title: '2. Active Amortization Repayments',
-          desc: latestPaymentNote,
-          done: stage4Done,
-          active: !stage4Done
-        },
-        {
-          title: '3. 50% Halfway Payoff Milestone',
-          desc: pct >= 50 ? 'Halfway milestone unlocked! Keep it up!' : `Reach ${php(b.totalLoan * 0.5)} total paid to unlock`,
-          done: pct >= 50,
-          active: false
-        },
-        {
-          title: '4. Full Ownership & Original OR/CR Release',
-          desc: stage4Done ? 'Ready for OR/CR & Chattel Mortgage release!' : `${php(b.outstanding)} remaining until full ownership`,
-          done: stage4Done,
-          active: false
-        }
+        { title: '1. Motorcycle Released', desc: `${b.unit} via ${b.dealer} (${b.location})`, done: true },
+        { title: '2. Active Amortization Payments', desc: latestNote, done: stage4Done, active: !stage4Done },
+        { title: '3. 50% Halfway Payoff Milestone', desc: pct >= 50 ? 'Halfway milestone achieved!' : `Reach ${phpPlain(b.totalLoan * 0.5)} paid to unlock`, done: pct >= 50 },
+        { title: '4. Full Ownership & OR/CR Release', desc: stage4Done ? 'Original OR/CR ready for pickup!' : `${phpPlain(b.outstanding)} left until full ownership`, done: stage4Done }
       ];
 
-      document.getElementById('c-journey-steps').innerHTML = steps.map(s => {
-        const style = s.done
-          ? 'bg-emerald-50/70 border-emerald-200'
-          : (s.active ? 'bg-rose-50/50 border-[#B11116]' : 'bg-[#F6F5F3] border-slate-200/80');
-        const tag = s.done
-          ? '<span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold shrink-0">Done</span>'
+      document.getElementById('det-journey-list').innerHTML = steps.map(s => {
+        const badge = s.done
+          ? `<span class="px-2 py-0.5 rounded-full bg-[#0E7C7B] text-white text-[10px] font-bold shrink-0">Done</span>`
           : (s.active
-            ? '<span class="px-2 py-0.5 rounded-full bg-[#B11116] text-white text-[10px] font-bold shrink-0">Active</span>'
-            : '<span class="px-2 py-0.5 rounded-full bg-white text-slate-400 border border-slate-200 text-[10px] font-bold shrink-0">Goal</span>');
-
-        return `<div class="p-3 rounded-xl border ${style} flex items-center justify-between gap-2">
+            ? `<span class="px-2 py-0.5 rounded-full bg-[#C8102E] text-white text-[10px] font-bold shrink-0">Active</span>`
+            : `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-[#5F6D6E] text-[10px] font-bold shrink-0">Goal</span>`);
+        return `<div class="p-2.5 rounded-xl bg-[#F4F6F6] flex items-center justify-between gap-2">
           <div>
-            <p class="text-xs font-bold text-[#232B2E]">${s.title}</p>
-            <p class="text-[11px] text-slate-600 mt-0.5">${s.desc}</p>
+            <p class="text-xs font-extrabold text-[#1D292A]">${s.title}</p>
+            <p class="text-[11px] text-[#5F6D6E]">${s.desc}</p>
           </div>
-          ${tag}
+          ${badge}
         </div>`;
       }).join('');
 
-      // Pay tab labels
-      document.getElementById('pay-for-name').textContent = b.name;
-      document.getElementById('pay-semi-label').textContent = php(b.semiDue);
-      document.getElementById('pay-monthly-label').textContent = php(b.semiDue * 2);
-      document.getElementById('cust-pay-amount').value = b.semiDue.toFixed(2);
-
-      // Synced Payment History (auto-reflects payments recorded in dealer.html)
-      const histEl = document.getElementById('c-history-list');
+      const receiptsEl = document.getElementById('det-receipts-list');
       if (logs.length === 0) {
-        histEl.innerHTML = `<p class="text-slate-400 text-[11px]">No recent payments recorded yet for ${b.name}. Payments logged in the Dealer App will appear here automatically.</p>`;
+        receiptsEl.innerHTML = `<p class="text-[#5F6D6E] text-[11px]">No recent channel or dealer payments logged yet for ${b.name}.</p>`;
       } else {
-        histEl.innerHTML = logs.map(item => {
-          const isDealerOtc = item.ref && item.ref.startsWith('BPI-OTC-');
-          const sourceLabel = isDealerOtc
+        receiptsEl.innerHTML = logs.map(item => {
+          const isDealer = item.ref && item.ref.startsWith('BPI-OTC-');
+          const tag = isDealer
             ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[9px] font-bold ml-1">Dealer Branch</span>`
-            : `<span class="px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 text-[9px] font-bold ml-1">Online Channel</span>`;
-
-          return `<div class="flex items-center justify-between p-2.5 rounded-xl bg-[#F6F5F3]">
+            : `<span class="px-1.5 py-0.5 rounded bg-teal-100 text-[#0E7C7B] text-[9px] font-bold ml-1">Digital Channel</span>`;
+          return `<div class="flex items-center justify-between p-2.5 rounded-xl bg-[#F4F6F6]">
             <div>
-              <p class="font-bold text-[#232B2E]">${item.dealer} ${sourceLabel}</p>
-              <p class="text-[10px] font-mono text-slate-400 mt-0.5">${item.ref} &bull; ${item.time}</p>
+              <p class="font-extrabold text-[#1D292A]">${item.dealer} ${tag}</p>
+              <p class="text-[10px] font-mono text-[#5F6D6E] mt-0.5">${item.ref} &bull; ${item.time}</p>
             </div>
-            <strong class="text-emerald-700">${php(item.amount)}</strong>
+            <strong class="text-[#0E7C7B]">${phpPlain(item.amount)}</strong>
           </div>`;
         }).join('');
       }
     }
 
-    // Live cross-tab sync: if dealer.html records a payment in another tab, update customer.html automatically
+    // Auto-refresh whenever dealer.html selects/adds a borrower (like James Harden) or logs a payment
     window.addEventListener('storage', (e) => {
-      if (e.key === STORAGE_KEY || e.key === LOGS_KEY) {
-        renderCustomerView();
-        showToast('New payment synced to your loan journey!');
-      }
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!e.target.closest('#cust-search') && !e.target.closest('#cust-results')) {
-        document.getElementById('cust-results').classList.add('hidden');
+      if (e.key === STORAGE_KEY || e.key === LOGS_KEY || e.key === ACTIVE_CUSTOMER_KEY) {
+        renderCustomerApp();
+        showToast('Synced active customer account from Dealer App!');
       }
     });
 
     getSharedBorrowers();
     updateNetworkUI();
-    renderCustomerView();
+    renderCustomerApp();
   </script>
 </body>
 </html>

@@ -24,8 +24,7 @@
 </head>
 <body class="font-sans bg-[#F6F5F3] text-[#232B2E] antialiased min-h-screen">
 
-  <!-- Top BPI RLG Header with Navigation Buttons to Dealer App & Customer App -->
-  <header class="bg-gradient-to-r from-[#232B2E] via-[#2E3B3E] to-[#232B2E] text-white border-b-4 border-[#B11116] sticky top-0 z-30 shadow-md">
+<header class="bg-gradient-to-r from-[#232B2E] via-[#2E3B3E] to-[#232B2E] text-white border-b-4 border-[#B11116] sticky top-0 z-30 shadow-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-[#B11116] text-white font-extrabold text-base flex items-center justify-center tracking-tighter shadow-xs">
@@ -42,13 +41,16 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <a href="customer.html" class="px-3.5 py-2 rounded-xl bg-[#D99B26] hover:bg-amber-400 text-[#232B2E] text-xs font-extrabold shadow-xs transition-colors">
-          Open Customer App
-        </a>
-        <a href="dealer.html" class="px-3.5 py-2 rounded-xl bg-[#B11116] hover:bg-[#8A0D11] text-white text-xs font-bold shadow-xs transition-colors">
-          Open Dealer App &rarr;
-        </a>
+      <div class="flex flex-col items-end gap-1">
+        <div class="flex items-center gap-2">
+          <a href="customer.html" class="px-3.5 py-2 rounded-xl bg-[#D99B26] hover:bg-amber-400 text-[#232B2E] text-xs font-extrabold shadow-xs transition-colors">
+            Customer App (Demo)
+          </a>
+          <a href="dealer.html" class="px-3.5 py-2 rounded-xl bg-[#B11116] hover:bg-[#8A0D11] text-white text-xs font-bold shadow-xs transition-colors">
+            Dealer App (Demo) &rarr;
+          </a>
+        </div>
+        <span class="text-[10px] text-slate-300">Disclaimer: Cross-app buttons are for demo only; in production, all apps are separated.</span>
       </div>
     </div>
   </header>
