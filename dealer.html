@@ -1,1 +1,345 @@
-cd ~/dealerapp && pbpaste > dealer.html && wc -l dealer.html
+cd ~/dealerapp && cat << 'EOF' > dealer.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BPI Motorcycle Dealer App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'] },
+          colors: {
+            bpi: { red: '#B11116', dark: '#8A0D11', gold: '#D99B26', charcoal: '#232B2E', bg: '#F6F5F3' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #18181b; margin: 0; -webkit-tap-highlight-color: transparent; }
+    .device-shell { max-width: 430px; min-height: 100vh; margin: 0 auto; background: #F6F5F3; position: relative; padding-bottom: 84px; box-shadow: 0 25px 60px rgba(0,0,0,0.55); }
+    .bpi-card { background: #FFFFFF; border-radius: 16px; box-shadow: 0 2px 10px rgba(35, 43, 46, 0.05); border: 1px solid rgba(226, 232, 240, 0.85); }
+  </style>
+</head>
+<body class="font-sans text-[#232B2E] antialiased">
+  <div class="device-shell overflow-x-hidden">
+    <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[90] hidden max-w-[380px] w-[90%] bg-[#232B2E] text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-[#D99B26] shrink-0"></span>
+      <span id="toast-msg">Saved</span>
+    </div>
+    <header class="bg-gradient-to-br from-[#B11116] to-[#8A0D11] text-white px-5 pt-5 pb-4 rounded-b-3xl shadow-md">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-white text-[#B11116] font-extrabold text-sm flex items-center justify-center tracking-tighter shrink-0">BPI</div>
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-wider text-[#FDE68A]">Dealer Portal</p>
+            <h1 class="text-sm font-bold leading-tight">Motorcycle Loan &amp; Pay</h1>
+          </div>
+        </div>
+        <a href="dashboard.html" class="px-3.5 py-2 rounded-xl bg-[#D99B26] hover:bg-amber-400 text-[#232B2E] text-[11px] font-extrabold shadow-sm shrink-0 transition-colors">
+          RLG Dashboard &rarr;
+        </a>
+      </div>
+    </header>
+    <main id="view-calc" class="px-5 pt-4 space-y-4">
+      <div class="bpi-card p-4 space-y-3.5">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="buyer-name" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Borrower Name</label>
+            <select id="buyer-name" onchange="loadSelectedBorrower()" class="w-full rounded-xl border border-slate-300 bg-[#F6F5F3] px-2.5 py-2 text-xs font-bold text-[#232B2E]">
+              <option value="Carlo Mendoza">Carlo Mendoza (LN-9041)</option>
+              <option value="Bianca Mercado">Bianca Mercado (LN-8850)</option>
+              <option value="Rodelio Navarro">Rodelio Navarro (LN-9029)</option>
+              <option value="Jessa Mae Lim">Jessa Mae Lim (LN-9038)</option>
+              <option value="Marco Reyes">Marco Reyes (LN-8712)</option>
+              <option value="Angela Santos">Angela Santos (LN-8640)</option>
+            </select>
+          </div>
+          <div>
+            <label for="dealer-branch" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Dealer Branch</label>
+            <select id="dealer-branch" class="w-full rounded-xl border border-slate-300 bg-[#F6F5F3] px-2.5 py-2 text-xs font-bold text-[#232B2E]">
+              <option value="Motortrade">Motortrade</option>
+              <option value="Wheeltek">Wheeltek</option>
+              <option value="Desmark">Desmark</option>
+              <option value="Motorcentral">Motorcentral</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="moto-model" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Motorcycle Model</label>
+          <select id="moto-model" onchange="selectUnit()" class="w-full rounded-xl border border-slate-300 bg-[#F6F5F3] px-3 py-2.5 text-xs font-bold text-[#232B2E]">
+            <option value="155000" data-name="Yamaha NMAX 155 ABS">Yamaha NMAX 155 ABS — ₱155,000</option>
+            <option value="133900" data-name="Honda PCX 160 ABS">Honda PCX 160 ABS — ₱133,900</option>
+            <option value="169000" data-name="Honda ADV 160">Honda ADV 160 — ₱169,000</option>
+            <option value="83900" data-name="Honda Click 125i">Honda Click 125i — ₱83,900</option>
+            <option value="329000" data-name="Kawasaki Ninja 400">Kawasaki Ninja 400 — ₱329,000</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="moto-srp" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Unit SRP (₱)</label>
+            <input id="moto-srp" type="number" value="155000" step="1000" oninput="recalc()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold text-[#232B2E]" />
+          </div>
+          <div>
+            <label for="dp-pct" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Downpayment</label>
+            <select id="dp-pct" onchange="recalc()" class="w-full rounded-xl border border-slate-300 bg-[#F6F5F3] px-3 py-2 text-xs font-bold text-[#232B2E]">
+              <option value="15">15% Down</option>
+              <option value="20" selected>20% Down (Std)</option>
+              <option value="30">30% Down</option>
+              <option value="40">40% Down</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <span class="block text-[10px] font-bold text-slate-500 uppercase mb-1.5">Loan Term</span>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="setTerm(12)" id="term-12" class="py-2 rounded-xl text-xs font-semibold bg-[#F6F5F3] text-[#232B2E] border border-slate-200">12 Mos</button>
+            <button type="button" onclick="setTerm(24)" id="term-24" class="py-2 rounded-xl text-xs font-bold bg-[#B11116] text-white">24 Mos</button>
+            <button type="button" onclick="setTerm(36)" id="term-36" class="py-2 rounded-xl text-xs font-semibold bg-[#F6F5F3] text-[#232B2E] border border-slate-200">36 Mos</button>
+          </div>
+        </div>
+        <div class="pt-2 border-t border-slate-100 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold text-slate-500 uppercase">Income Check (50% Cap)</span>
+            <span id="qual-pill" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Qualified</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="buyer-inc" class="block text-[10px] font-bold text-slate-500 mb-1">Buyer Income</label>
+              <input id="buyer-inc" type="number" value="28000" step="500" oninput="recalc()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold text-[#232B2E]" />
+            </div>
+            <div>
+              <label for="co-inc" class="block text-[10px] font-bold text-slate-500 mb-1">Co-Borrower (Opt.)</label>
+              <input id="co-inc" type="number" value="0" step="500" oninput="recalc()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold text-[#232B2E]" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="rounded-2xl bg-[#232B2E] text-white p-5 space-y-3.5 shadow-md">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-wider text-[#FDE68A]">BPI Loan Proposal</p>
+            <h2 id="out-unit" class="text-sm font-bold mt-0.5">Yamaha NMAX 155 ABS</h2>
+          </div>
+          <span id="out-dp" class="text-xs font-bold text-slate-300">DP: ₱31,000</span>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-3 rounded-xl bg-white/10">
+            <p class="text-[10px] text-slate-300">Semi-Monthly Due</p>
+            <p id="out-semi" class="text-lg font-extrabold text-white mt-0.5">₱3,022.50</p>
+            <p class="text-[10px] text-[#FDE68A]">15th &amp; 30th</p>
+          </div>
+          <div class="p-3 rounded-xl bg-white/10">
+            <p class="text-[10px] text-slate-300">Monthly Equivalent</p>
+            <p id="out-monthly" class="text-lg font-extrabold text-emerald-300 mt-0.5">₱6,045.00</p>
+            <p id="out-term-label" class="text-[10px] text-slate-300">24 Months (48 Cutoffs)</p>
+          </div>
+        </div>
+        <button onclick="switchTab('journey')" class="w-full py-3 rounded-xl bg-[#B11116] hover:bg-[#8A0D11] text-white font-bold text-xs shadow-xs transition-colors">
+          Customer Journey &amp; Record Payment &rarr;
+        </button>
+      </div>
+    </main>
+    <main id="view-journey" class="hidden px-5 pt-4 space-y-4">
+      <div class="bpi-card p-4 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-wider text-[#B11116]">Customer Journey</p>
+            <h2 id="j-buyer-title" class="text-base font-bold text-[#232B2E]">Carlo Mendoza</h2>
+          </div>
+          <span id="j-pct-badge" class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-extrabold">25% Paid</span>
+        </div>
+        <div>
+          <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+            <div id="j-progress-bar" class="h-full bg-[#B11116] rounded-full transition-all duration-300" style="width: 25%;"></div>
+          </div>
+          <div class="flex justify-between text-[11px] text-slate-600 mt-1.5 font-semibold">
+            <span>Total Paid: <strong id="j-total-paid" class="text-emerald-700">₱36,270.00</strong></span>
+            <span>Balance: <strong id="j-balance" class="text-[#232B2E]">₱108,810.00</strong></span>
+          </div>
+        </div>
+        <div id="j-steps-container" class="space-y-2 pt-1"></div>
+      </div>
+      <div class="bpi-card p-4 border-l-4 border-l-[#D99B26] space-y-3">
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-wider text-amber-800">Paid Through Dealer</p>
+          <h3 class="text-sm font-bold text-[#232B2E]">Record Borrower Payment</h3>
+          <p class="text-[11px] text-slate-500">Select a due option or type the exact amount paid. Updates RLG Dashboard live.</p>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="pickPaymentOption('semi')" id="opt-semi" class="pay-opt p-2.5 rounded-xl border border-[#B11116] bg-rose-50/60 text-left">
+            <span class="block text-[10px] font-bold text-[#B11116]">1 Cutoff Due</span>
+            <strong id="opt-semi-val" class="text-xs font-extrabold text-[#232B2E]">₱3,022.50</strong>
+          </button>
+          <button type="button" onclick="pickPaymentOption('monthly')" id="opt-monthly" class="pay-opt p-2.5 rounded-xl border border-slate-200 bg-[#F6F5F3] text-left">
+            <span class="block text-[10px] font-bold text-slate-500">Full Month</span>
+            <strong id="opt-monthly-val" class="text-xs font-extrabold text-[#232B2E]">₱6,045.00</strong>
+          </button>
+          <button type="button" onclick="pickPaymentOption('dp')" id="opt-dp" class="pay-opt p-2.5 rounded-xl border border-slate-200 bg-[#F6F5F3] text-left">
+            <span class="block text-[10px] font-bold text-slate-500">Downpayment</span>
+            <strong id="opt-dp-val" class="text-xs font-extrabold text-[#232B2E]">₱31,000</strong>
+          </button>
+        </div>
+        <div class="flex gap-2">
+          <div class="relative flex-1">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-extrabold text-slate-400">₱</span>
+            <input id="custom-pay-input" type="number" step="0.01" value="3022.50" oninput="clearOptionHighlight()" placeholder="Enter amount paid" class="w-full rounded-xl border border-slate-300 pl-7 pr-3 py-2.5 text-sm font-extrabold text-[#232B2E] focus:outline-none focus:border-[#B11116]" />
+          </div>
+          <button type="button" onclick="recordDealerPayment()" class="px-4 py-2.5 rounded-xl bg-[#B11116] hover:bg-[#8A0D11] text-white font-bold text-xs shrink-0 shadow-xs">
+            Record Paid
+          </button>
+        </div>
+        <div id="payment-log-box" class="hidden pt-2 border-t border-slate-100 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Synced to RLG Dashboard</p>
+            <a href="dashboard.html" class="text-[10px] font-bold text-[#B11116] underline">Open Dashboard &rarr;</a>
+          </div>
+          <div id="payment-log-list" class="space-y-1.5"></div>
+        </div>
+      </div>
+    </main>
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white border-t border-slate-200 px-4 py-2.5 flex justify-around items-center z-40">
+      <button onclick="switchTab('calc')" id="nav-calc" class="flex-1 flex flex-col items-center gap-1 text-[#B11116] font-bold text-xs">
+        <span>1. Loan Calculator</span>
+        <span class="nav-line w-14 h-0.5 bg-[#B11116] rounded-full"></span>
+      </button>
+      <button onclick="switchTab('journey')" id="nav-journey" class="flex-1 flex flex-col items-center gap-1 text-slate-500 font-medium text-xs">
+        <span>2. Customer Journey &amp; Pay</span>
+        <span class="nav-line hidden w-14 h-0.5 bg-[#B11116] rounded-full"></span>
+      </button>
+    </nav>
+  </div>
+  <script>
+    const STORAGE_KEY = 'bpi_rlg_shared_borrowers_v1';
+    const LOGS_KEY = 'bpi_rlg_shared_payments_v1';
+    const DEFAULT_BORROWERS = [
+      { id: 'LN-2025-9041', name: 'Carlo Mendoza', unit: 'Yamaha NMAX 155 ABS', dealer: 'Motortrade', location: 'Makati', income: 28000, semiDue: 3022.50, daysLate: 0, risk: 'Low Risk', outstanding: 108810, totalLoan: 145080, notes: 'Paying regularly via dealer OTC.' },
+      { id: 'LN-2025-8850', name: 'Bianca Mercado', unit: 'Honda ADV 160', dealer: 'Wheeltek', location: 'Quezon City', income: 42000, semiDue: 4350.00, daysLate: 14, risk: 'Medium Risk', outstanding: 156600, totalLoan: 208800, notes: '14 days past due; promised dealer OTC payment.' },
+      { id: 'LN-2025-9029', name: 'Rodelio Navarro', unit: 'Honda PCX 160 ABS', dealer: 'Desmark', location: 'Cebu', income: 34000, semiDue: 2611.00, daysLate: 0, risk: 'Low Risk', outstanding: 83552, totalLoan: 125328, notes: 'Up-to-date on semi-monthly cutoffs.' },
+      { id: 'LN-2025-9038', name: 'Jessa Mae Lim', unit: 'Honda Click 125i', dealer: 'Motorcentral', location: 'Davao', income: 22000, semiDue: 1890.00, daysLate: 35, risk: 'High Risk', outstanding: 79380, totalLoan: 90720, notes: '35 days past due (+6% penalty tier); follow-up call sent.' },
+      { id: 'LN-2025-8712', name: 'Marco Reyes', unit: 'Kawasaki Ninja 400', dealer: 'Wheeltek', location: 'Makati', income: 75000, semiDue: 6415.00, daysLate: 48, risk: 'High Risk', outstanding: 243770, totalLoan: 307920, notes: '48 days past due; candidate for BPI RLG Term Extension.' },
+      { id: 'LN-2025-8640', name: 'Angela Santos', unit: 'Yamaha NMAX 155 ABS', dealer: 'Motortrade', location: 'Quezon City', income: 36000, semiDue: 3022.50, daysLate: 8, risk: 'Medium Risk', outstanding: 114855, totalLoan: 145080, notes: '8 days past due (+3% tier).' }
+    ];
+    function getSharedBorrowers() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) { localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_BORROWERS)); return JSON.parse(JSON.stringify(DEFAULT_BORROWERS)); }
+      return JSON.parse(raw);
+    }
+    function saveSharedBorrowers(list) { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); }
+    function getSharedLogs() { return JSON.parse(localStorage.getItem(LOGS_KEY) || '[]'); }
+    let termMonths = 24, semiDue = 3022.50, monthlyDue = 6045.00, dpDue = 31000.00, dpPaid = false;
+    const php = (n) => '₱' + Number(n).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    function showToast(msg) { const t = document.getElementById('toast'); document.getElementById('toast-msg').textContent = msg; t.classList.remove('hidden'); setTimeout(() => t.classList.add('hidden'), 3200); }
+    function switchTab(tab) {
+      document.getElementById('view-calc').classList.toggle('hidden', tab !== 'calc');
+      document.getElementById('view-journey').classList.toggle('hidden', tab !== 'journey');
+      ['calc', 'journey'].forEach(id => {
+        const btn = document.getElementById('nav-' + id), line = btn.querySelector('.nav-line');
+        if (id === tab) { btn.className = 'flex-1 flex flex-col items-center gap-1 text-[#B11116] font-bold text-xs'; line.classList.remove('hidden'); }
+        else { btn.className = 'flex-1 flex flex-col items-center gap-1 text-slate-500 font-medium text-xs'; line.classList.add('hidden'); }
+      });
+      if (tab === 'journey') renderJourney();
+    }
+    function loadSelectedBorrower() {
+      const name = document.getElementById('buyer-name').value, list = getSharedBorrowers(), b = list.find(item => item.name === name);
+      if (b) {
+        document.getElementById('dealer-branch').value = b.dealer;
+        const unitSel = document.getElementById('moto-model');
+        for (let i = 0; i < unitSel.options.length; i++) {
+          if (unitSel.options[i].dataset.name === b.unit) { unitSel.selectedIndex = i; document.getElementById('moto-srp').value = unitSel.options[i].value; break; }
+        }
+        document.getElementById('buyer-inc').value = b.income;
+      }
+      recalc(); renderJourney();
+    }
+    function selectUnit() { document.getElementById('moto-srp').value = document.getElementById('moto-model').value; recalc(); }
+    function setTerm(m) {
+      termMonths = m;
+      [12, 24, 36].forEach(t => { document.getElementById('term-' + t).className = (t === m) ? 'py-2 rounded-xl text-xs font-bold bg-[#B11116] text-white' : 'py-2 rounded-xl text-xs font-semibold bg-[#F6F5F3] text-[#232B2E] border border-slate-200'; });
+      recalc();
+    }
+    function recalc() {
+      const srp = Math.max(10000, Number(document.getElementById('moto-srp').value) || 0), dpPct = Number(document.getElementById('dp-pct').value) || 20;
+      dpDue = srp * (dpPct / 100);
+      const principal = Math.max(0, srp - dpDue), cutoffs = termMonths * 2, totalInterest = principal * 0.085 * (termMonths / 12);
+      semiDue = ((principal + totalInterest) / cutoffs) + 250; monthlyDue = semiDue * 2;
+      const buyerInc = Math.max(1000, Number(document.getElementById('buyer-inc').value) || 0), coInc = Number(document.getElementById('co-inc').value) || 0, ratio = (monthlyDue / (buyerInc + coInc)) * 100;
+      const sel = document.getElementById('moto-model');
+      document.getElementById('out-unit').textContent = sel.options[sel.selectedIndex].dataset.name;
+      document.getElementById('out-dp').textContent = `DP: ${php(dpDue)}`;
+      document.getElementById('out-semi').textContent = php(semiDue);
+      document.getElementById('out-monthly').textContent = php(monthlyDue);
+      document.getElementById('out-term-label').textContent = `${termMonths} Months (${cutoffs} Cutoffs)`;
+      const pill = document.getElementById('qual-pill');
+      if (ratio <= 50) { pill.textContent = `Qualified (${ratio.toFixed(0)}% of Income)`; pill.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200'; }
+      else { pill.textContent = `Exceeds 50% Cap (${ratio.toFixed(0)}%)`; pill.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-[#B11116] border border-rose-200'; }
+      document.getElementById('opt-semi-val').textContent = php(semiDue);
+      document.getElementById('opt-monthly-val').textContent = php(monthlyDue);
+      document.getElementById('opt-dp-val').textContent = php(dpDue);
+      document.getElementById('custom-pay-input').value = semiDue.toFixed(2);
+    }
+    function pickPaymentOption(type) {
+      document.querySelectorAll('.pay-opt').forEach(el => { el.className = 'pay-opt p-2.5 rounded-xl border border-slate-200 bg-[#F6F5F3] text-left'; });
+      document.getElementById('opt-' + type).className = 'pay-opt p-2.5 rounded-xl border border-[#B11116] bg-rose-50/60 text-left';
+      const input = document.getElementById('custom-pay-input');
+      if (type === 'semi') input.value = semiDue.toFixed(2);
+      if (type === 'monthly') input.value = monthlyDue.toFixed(2);
+      if (type === 'dp') input.value = dpDue.toFixed(2);
+    }
+    function clearOptionHighlight() { document.querySelectorAll('.pay-opt').forEach(el => { el.className = 'pay-opt p-2.5 rounded-xl border border-slate-200 bg-[#F6F5F3] text-left'; }); }
+    function recordDealerPayment() {
+      const amt = Number(document.getElementById('custom-pay-input').value);
+      if (!amt || amt <= 0) { showToast('Please enter a valid payment amount.'); return; }
+      const buyerName = document.getElementById('buyer-name').value, list = getSharedBorrowers(), b = list.find(item => item.name === buyerName);
+      const isDp = Math.abs(amt - dpDue) < 1 && !dpPaid, ref = 'BPI-OTC-' + Math.floor(10000 + Math.random() * 89999);
+      if (isDp) { dpPaid = true; }
+      else if (b) {
+        b.outstanding = Math.max(0, b.outstanding - amt);
+        if (amt >= b.semiDue * 0.9) { b.daysLate = 0; b.risk = 'Low Risk'; }
+        b.notes = `Paid ${php(amt)} via Dealer OTC (${ref})`;
+        saveSharedBorrowers(list);
+      }
+      const logs = getSharedLogs();
+      logs.unshift({ ref, buyer: buyerName, dealer: document.getElementById('dealer-branch').value, label: isDp ? 'Downpayment Paid' : 'Installment Paid', amount: amt, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
+      localStorage.setItem(LOGS_KEY, JSON.stringify(logs));
+      renderJourney();
+      showToast(`Recorded ${php(amt)} for ${buyerName} — Synced to RLG!`);
+    }
+    function renderJourney() {
+      const buyerName = document.getElementById('buyer-name').value, list = getSharedBorrowers(), b = list.find(item => item.name === buyerName) || list[0];
+      document.getElementById('j-buyer-title').textContent = b.name;
+      const paidTotal = Math.max(0, b.totalLoan - b.outstanding), pct = b.totalLoan > 0 ? Math.min(100, Math.round((paidTotal / b.totalLoan) * 100)) : 0;
+      document.getElementById('j-pct-badge').textContent = `${pct}% Paid`;
+      document.getElementById('j-progress-bar').style.width = `${pct}%`;
+      document.getElementById('j-total-paid').textContent = php(paidTotal);
+      document.getElementById('j-balance').textContent = php(b.outstanding);
+      const stage2Done = dpPaid || paidTotal > 0, stage3Done = paidTotal > 0, stage4Done = pct >= 100;
+      const steps = [
+        { title: '1. Loan Approved & Quote Set', desc: `${b.unit} (${b.dealer} — ${b.location})`, done: true, active: !stage2Done },
+        { title: '2. Downpayment & Unit Release', desc: `Cash out ${php(dpDue)} settled at dealer`, done: stage2Done, active: stage2Done && !stage3Done },
+        { title: '3. Active Cutoff Repayments', desc: `${php(b.semiDue)} every 15th & 30th (${pct}% completed)`, done: stage4Done, active: stage3Done && !stage4Done },
+        { title: '4. Full Payoff & OR/CR Release', desc: 'Original OR/CR & Chattel Mortgage release', done: stage4Done, active: false }
+      ];
+      document.getElementById('j-steps-container').innerHTML = steps.map(s => {
+        const style = s.done ? 'bg-emerald-50/60 border-emerald-200' : (s.active ? 'bg-rose-50/60 border-[#B11116]' : 'bg-[#F6F5F3] border-slate-200/80');
+        const tag = s.done ? '<span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold">Done</span>' : (s.active ? '<span class="px-2 py-0.5 rounded-full bg-[#B11116] text-white text-[10px] font-bold">In Progress</span>' : '<span class="px-2 py-0.5 rounded-full bg-white text-slate-400 border border-slate-200 text-[10px] font-bold">Next</span>');
+        return `<div class="p-3 rounded-xl border ${style} flex items-center justify-between gap-2"><div><p class="text-xs font-bold text-[#232B2E]">${s.title}</p><p class="text-[11px] text-slate-500 mt-0.5">${s.desc}</p></div>${tag}</div>`;
+      }).join('');
+      const logs = getSharedLogs(), logBox = document.getElementById('payment-log-box');
+      if (logs.length > 0) {
+        logBox.classList.remove('hidden');
+        document.getElementById('payment-log-list').innerHTML = logs.map(item => `<div class="flex items-center justify-between text-[11px] bg-[#F6F5F3] px-3 py-2 rounded-xl"><div><span class="font-bold text-[#232B2E]">${item.buyer}</span><span class="text-slate-400 ml-1">&bull; ${item.time}</span></div><div class="text-right"><strong class="text-emerald-700">${php(item.amount)}</strong><span class="block text-[9px] font-mono text-slate-400">${item.ref}</span></div></div>`).join('');
+      }
+    }
+    recalc();
+  </script>
+</body>
+</html>
+EOF
+grep -n "RLG Dashboard" dealer.html
