@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BPI Motorcycle Dealer Portal — Borrower Financing &amp; Journey</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'] },
+          colors: {
+            bpi: {
+              red: '#B11116',
+              crimson: '#C83232',
+              dark: '#8A0D11',
+              gold: '#D99B26',
+              charcoal: '#232B2E',
+              slate: '#2E3B3E',
+              bg: '#F6F5F3'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #18181b; margin: 0; -webkit-tap-highlight-color: transparent; }
+    .device-shell {
+      max-width: 440px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: #F6F5F3;
+      position: relative;
+      padding-bottom: 88px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.55);
+    }
+    .bpi-card {
+      background: #FFFFFF;
+      border-radius: 16px;
+      box-shadow: 0 2px 12px rgba(35, 43, 46, 0.05);
+      border: 1px solid rgba(226, 232, 240, 0.85);
+    }
+  </style>
+</head>
+<body class="font-sans text-[#232B2E] antialiased">
+
+  <div class="device-shell overflow-x-hidden">
+    <!-- Toast Notification -->
+    <div id="dealer-toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[90] hidden max-w-[390px] w-[90%] bg-[#232B2E] text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg border border-white/10 flex items-center gap-2.5">
+      <span class="w-2 h-2 rounded-full bg-[#D99B26] shrink-0"></span>
+      <span id="dealer-toast-msg">Notification</span>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- BPI DEALER HEADER (BPI RED & GOLD BRANDING)                         -->
+    <!-- =================================================================== -->
+    <header class="bg-gradient-to-br from-[#B11116] via-[#9E0F14] to-[#7D0B0E] text-white px-5 pt-5 pb-5 rounded-b-3xl shadow-md">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-white text-[#B11116] font-extrabold text-sm flex items-center justify-center shadow-xs tracking-tighter">
+            BPI
+          </div>
+          <div>
+            <span class="inline-block px-2 py-0.5 rounded-full bg-white/15 text-[#FDE68A] text-[10px] font-bold uppercase tracking-wider">
+              Accredited Dealer Tool
+            </span>
+            <h1 class="text-[16px] font-bold leading-tight mt-0.5">Motorcycle Loan Calculator</h1>
+          </div>
+        </div>
+
+        <button onclick="openDealerHelpSheet()" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-[11px] font-bold text-white flex items-center gap-1.5 transition-colors">
+          <span>BPI RLG Desk</span>
+        </button>
+      </div>
+
+      <!-- Dealer Branch & Agent Strip -->
+      <div class="mt-4 pt-3 border-t border-white/15 flex items-center justify-between text-xs">
+        <div>
+          <p class="text-[10px] uppercase tracking-wider text-rose-200 font-semibold">Dealership Branch</p>
+          <select id="dealer-branch-select" onchange="updatePresentation()" class="bg-transparent font-bold text-white text-xs focus:outline-none cursor-pointer">
+            <option value="Motortrade Makati - Pasong Tamo" class="text-[#232B2E]">Motortrade Makati — Pasong Tamo</option>
+            <option value="Wheeltek Quezon City - EDSA" class="text-[#232B2E]">Wheeltek Quezon City — EDSA</option>
+            <option value="Desmark Cebu - Mandaue" class="text-[#232B2E]">Desmark Cebu — Mandaue</option>
+            <option value="Motorcentral Davao - Bajada" class="text-[#232B2E]">Motorcentral Davao — Bajada</option>
+          </select>
+        </div>
+        <div class="text-right">
+          <p class="text-[10px] uppercase tracking-wider text-rose-200 font-semibold">Mode</p>
+          <span class="inline-flex items-center gap-1 font-bold text-[#FDE68A] text-[11px]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#D99B26]"></span>
+            Customer Presentation
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: MOTORCYCLE & INSTALLMENT SIMULATOR (DEALER SHOWROOM)        -->
+    <!-- =================================================================== -->
+    <main id="dealer-tab-quote" class="px-5 pt-4 space-y-4">
+
+      <!-- Step 1: Select Motorcycle Unit & Downpayment -->
+      <div class="bpi-card p-4 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#B11116]">1. Select Motorcycle Unit</span>
+          <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-bold">BPI Secured Auto/Moto</span>
+        </div>
+
+        <div>
+          <label for="moto-model" class="block text-xs font-bold text-slate-600 mb-1">Motorcycle Brand &amp; Model</label>
+          <select id="moto-model" onchange="applyPresetUnit()" class="w-full rounded-xl border border-slate-300 bg-[#F6F5F3] px-3 py-2.5 text-xs font-bold text-[#232B2E]">
+            <option value="155000" data-name="Yamaha NMAX 155 ABS">Yamaha NMAX 155 ABS — SRP ₱155,000.00</option>
+            <option value="133900" data-name="Honda PCX 160 ABS">Honda PCX 160 ABS — SRP ₱133,900.00</option>
+            <option value="169000" data-name="Honda ADV 160">Honda ADV 160 — SRP ₱169,000.00</option>
+            <option value="83900" data-name="Honda Click 125i">Honda Click 125i — SRP ₱83,900.00</option>
+            <option value="329000" data-name="Kawasaki Ninja 400 (Big Bike)">Kawasaki Ninja 400 — SRP ₱329,000.00</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="moto-srp" class="block text-[11px] font-bold text-slate-600 mb-1">Unit SRP (PHP)</label>
+            <input id="moto-srp" type="number" value="155000" step="1000" oninput="updatePresentation()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold text-[#232B2E]" />
+          </div>
+          <div>
+            <label for="moto-dp-pct" class="block text-[11px] font-bold text-slate-600 mb-1">Downpayment (%)</label>
+            <select id="moto-dp-pct" onchange="updatePresentation()" class="w-full rounded-xl border border-slate-300 bg-[#F6F5F3] px-3 py-2 text-xs font-bold text-[#232B2E]">
+              <option value="15">15% Downpayment</option>
+              <option value="20" selected>20% Downpayment (Std)</option>
+              <option value="30">30% Downpayment</option>
+              <option value="40">40% Downpayment</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-[#F6F5F3] border border-slate-200/80 flex items-center justify-between text-xs">
+          <div>
+            <span class="text-slate-500 block text-[10px] font-semibold">Cash Out / Downpayment</span>
+            <strong id="disp-dp-amt" class="text-[#232B2E] font-extrabold">₱31,000.00</strong>
+          </div>
+          <div class="text-right">
+            <span class="text-slate-500 block text-[10px] font-semibold">Amount to Finance</span>
+            <strong id="disp-loan-principal" class="text-[#B11116] font-extrabold text-sm">₱124,000.00</strong>
+          </div>
+        </div>
+
+        <!-- Term Selector -->
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 mb-1.5">Repayment Term</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="setDealerTerm(12)" id="dlr-term-12" class="dlr-term-btn py-2 rounded-xl text-xs font-medium bg-[#E9ECEF] text-[#232B2E]">12 Mos (24 Cutoffs)</button>
+            <button type="button" onclick="setDealerTerm(24)" id="dlr-term-24" class="dlr-term-btn py-2 rounded-xl text-xs font-bold bg-[#B11116] text-white">24 Mos (48 Cutoffs)</button>
+            <button type="button" onclick="setDealerTerm(36)" id="dlr-term-36" class="dlr-term-btn py-2 rounded-xl text-xs font-medium bg-[#E9ECEF] text-[#232B2E]">36 Mos (72 Cutoffs)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Borrower & Co-Borrower Income Qualification (50% Cap) -->
+      <div class="bpi-card p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#B11116]">2. Buyer Income Qualification</span>
+          <span id="qual-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Qualified (Within 50% Cap)</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="buyer-name" class="block text-[11px] font-bold text-slate-600 mb-1">Buyer Name</label>
+            <input id="buyer-name" type="text" value="Carlo Mendoza" oninput="updatePresentation()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold text-[#232B2E]" />
+          </div>
+          <div>
+            <label for="buyer-income" class="block text-[11px] font-bold text-slate-600 mb-1">Net Monthly Income</label>
+            <input id="buyer-income" type="number" value="28000" step="500" oninput="updatePresentation()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold text-[#232B2E]" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#F6F5F3] border border-slate-200/80">
+          <div>
+            <p class="text-xs font-bold text-[#232B2E]">Add Co-Borrower Income?</p>
+            <p class="text-[10px] text-slate-500">Boosts 50% allowable monthly capacity</p>
+          </div>
+          <div class="inline-flex rounded-full bg-slate-200 p-0.5">
+            <button type="button" onclick="toggleDealerCoBorrower(false)" id="dlr-co-no" class="px-3 py-1 rounded-full text-[11px] font-bold bg-[#232B2E] text-white">No</button>
+            <button type="button" onclick="toggleDealerCoBorrower(true)" id="dlr-co-yes" class="px-3 py-1 rounded-full text-[11px] font-medium text-[#232B2E]">Yes</button>
+          </div>
+        </div>
+
+        <div id="dlr-co-box" class="hidden grid grid-cols-2 gap-2.5 pt-1">
+          <div>
+            <label for="co-name" class="block text-[11px] font-bold text-slate-600 mb-1">Co-Borrower Name</label>
+            <input id="co-name" type="text" value="Elena Mendoza" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold text-[#232B2E]" />
+          </div>
+          <div>
+            <label for="co-income" class="block text-[11px] font-bold text-slate-600 mb-1">Co-Borrower Income</label>
+            <input id="co-income" type="number" value="18000" step="500" oninput="updatePresentation()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold text-[#232B2E]" />
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-[11px] font-bold mb-1">
+            <label for="buyer-other-bills" class="text-slate-600">Existing Monthly Bills / Loans (PHP)</label>
+            <span id="disp-ratio-text" class="text-emerald-700">Obligation Ratio: 36.1% / 50% Cap</span>
+          </div>
+          <input id="buyer-other-bills" type="number" value="4000" step="500" oninput="updatePresentation()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold text-[#232B2E]" />
+        </div>
+      </div>
+
+      <!-- Step 3: Borrower-Facing BPI Quote Summary Card -->
+      <div class="rounded-2xl bg-[#232B2E] text-white p-5 space-y-3.5 shadow-md border border-slate-700">
+        <div class="flex items-start justify-between">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#FDE68A]">BPI Motorcycle Loan Proposal</span>
+            <h2 id="summary-unit-title" class="text-sm font-bold text-white mt-0.5">Yamaha NMAX 155 ABS</h2>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-[#B11116] text-white text-[10px] font-bold">8.5% Add-on / yr</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <div class="p-3 rounded-xl bg-white/10">
+            <p class="text-[10px] text-slate-300">Semi-Monthly Payment</p>
+            <p id="summary-semi-amt" class="text-lg font-extrabold text-white mt-0.5">₱3,022.50</p>
+            <p class="text-[10px] text-[#FDE68A]">Every 15th &amp; 30th</p>
+          </div>
+          <div class="p-3 rounded-xl bg-white/10">
+            <p class="text-[10px] text-slate-300">Monthly Equivalent</p>
+            <p id="summary-monthly-amt" class="text-lg font-extrabold text-emerald-300 mt-0.5">₱6,045.00</p>
+            <p id="summary-term-text" class="text-[10px] text-slate-300">For 24 Months</p>
+          </div>
+        </div>
+
+        <div class="text-[11px] text-slate-300 space-y-1 pt-2 border-t border-white/15">
+          <div class="flex justify-between"><span>Financed Principal</span><strong id="summary-principal" class="text-white">₱124,000.00</strong></div>
+          <div class="flex justify-between"><span>Comprehensive Insurance &amp; Chattel</span><strong class="text-white">₱250.00 / cutoff</strong></div>
+          <div class="flex justify-between"><span>Late Payment Policy (if past due)</span><strong class="text-[#FDE68A]">+3% every 30 days</strong></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button onclick="switchDealerTab('roadmap')" class="py-3 px-3 rounded-xl bg-white text-[#232B2E] font-bold text-xs">
+            Show Payoff Roadmap
+          </button>
+          <button onclick="submitDealerApplication()" class="py-3 px-3 rounded-xl bg-[#B11116] hover:bg-[#8A0D11] text-white font-bold text-xs shadow-xs">
+            Submit to BPI RLG
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: BORROWER PAYOFF ROADMAP & REPAYMENT RULES (SHOWROOM DEMO)   -->
+    <!-- =================================================================== -->
+    <main id="dealer-tab-roadmap" class="hidden px-5 pt-4 space-y-4">
+      <div class="bpi-card p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#B11116]">Customer Walkthrough</span>
+            <h2 class="text-[16px] font-bold text-[#232B2E]">How Your BPI Loan Progresses</h2>
+          </div>
+          <span id="road-cutoffs-badge" class="px-2.5 py-1 rounded-full bg-rose-50 text-[#B11116] text-[11px] font-bold">48 Cutoffs</span>
+        </div>
+
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Show <strong id="road-buyer-name" class="text-[#232B2E]">Carlo Mendoza</strong> how consistent semi-monthly payments unlock ownership milestones and keep their BPI credit standing in Low Risk.
+        </p>
+
+        <!-- Interactive Cutoff Preview Slider -->
+        <div class="p-3.5 rounded-xl bg-[#F6F5F3] border border-slate-200/80 space-y-2">
+          <div class="flex justify-between text-xs font-bold">
+            <span class="text-slate-600">Preview Completed Cutoffs</span>
+            <span id="road-progress-label" class="text-[#B11116]">12 / 48 Cutoffs (25% Paid)</span>
+          </div>
+          <input id="road-slider" type="range" min="0" max="48" value="12" oninput="renderDealerRoadmap()" class="w-full accent-[#B11116]" />
+          <div class="flex justify-between text-[11px] text-slate-600 pt-1">
+            <span>Remaining Balance: <strong id="road-rem-bal" class="text-[#232B2E]">₱93,000.00</strong></span>
+            <span id="road-rank-badge" class="font-bold text-emerald-700">Quarter-Way Champ</span>
+          </div>
+        </div>
+
+        <!-- Milestone Cards -->
+        <div id="road-milestones-list" class="space-y-2"></div>
+      </div>
+
+      <!-- Transparent Late Fee & BPI Relief Education Card -->
+      <div class="bpi-card p-4 border-l-4 border-l-[#D99B26] space-y-2">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-[#232B2E]">BPI RLG Borrower Protection &amp; Fee Guide</h3>
+        <ul class="text-xs text-slate-600 space-y-1.5 leading-relaxed">
+          <li>&bull; <strong>Auto-Debit Arrangement (ADA):</strong> Hassle-free collection every 15th &amp; 30th via BPI Payroll or Savings.</li>
+          <li>&bull; <strong>Past-Due Penalty Rule:</strong> A <strong>3%</strong> late charge applies per 30-day cycle past due (Days 1–30 = 3%, Days 31–60 = 6%).</li>
+          <li>&bull; <strong>BPI Collections Support:</strong> Borrowers facing temporary hardship can request a Term Extension, Pay-Break, or Interest-Only plan via BPI RLG.</li>
+        </ul>
+      </div>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 3: DEALER APPLICATION PIPELINE (SUBMITTED TO BPI RLG)          -->
+    <!-- =================================================================== -->
+    <main id="dealer-tab-pipeline" class="hidden px-5 pt-4 space-y-3.5">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-[16px] font-bold text-[#232B2E]">Submitted BPI Loan Applications</h2>
+          <p class="text-[11px] text-slate-500">Real-time sync with BPI Secured Retail Lending (RLG)</p>
+        </div>
+        <span id="pipe-count" class="px-2.5 py-0.5 rounded-full bg-[#B11116] text-white text-[11px] font-bold">3</span>
+      </div>
+
+      <div id="dealer-pipeline-list" class="space-y-2.5"></div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white border-t border-slate-200 px-3 pt-2.5 pb-3 flex justify-around items-center z-40 shadow-[0_-4px_16px_rgba(0,0,0,0.05)]">
+      <button onclick="switchDealerTab('quote')" id="dlr-nav-quote" class="flex-1 flex flex-col items-center gap-1 text-[#B11116] font-bold text-[11px]">
+        <span>1. Loan Quote</span>
+        <span class="dlr-ind w-12 h-0.5 bg-[#B11116] rounded-full"></span>
+      </button>
+      <button onclick="switchDealerTab('roadmap')" id="dlr-nav-roadmap" class="flex-1 flex flex-col items-center gap-1 text-slate-500 font-medium text-[11px]">
+        <span>2. Payoff Demo</span>
+        <span class="dlr-ind hidden w-12 h-0.5 bg-[#B11116] rounded-full"></span>
+      </button>
+      <button onclick="switchDealerTab('pipeline')" id="dlr-nav-pipeline" class="flex-1 flex flex-col items-center gap-1 text-slate-500 font-medium text-[11px]">
+        <span>3. RLG Pipeline</span>
+        <span class="dlr-ind hidden w-12 h-0.5 bg-[#B11116] rounded-full"></span>
+      </button>
+    </nav>
+
+    <!-- BPI RLG Dealer Support Sheet -->
+    <div id="dealer-help-modal" class="fixed inset-0 z-[75] hidden bg-black/50 flex items-end justify-center" style="max-width:440px;margin:0 auto;">
+      <div class="w-full bg-white rounded-t-3xl p-5 space-y-4 shadow-2xl">
+        <div class="flex items-start justify-between">
+          <div>
+            <span class="px-2 py-0.5 rounded-md bg-rose-50 text-[#B11116] text-[10px] font-bold">BPI Secured Retail Lending (RLG)</span>
+            <h3 class="text-[17px] font-bold text-[#232B2E] mt-1">Dealer Accreditation &amp; Credit Desk</h3>
+          </div>
+          <button onclick="closeDealerHelpSheet()" class="w-8 h-8 rounded-full bg-slate-100 text-[#232B2E] font-bold">&times;</button>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[#F6F5F3] border border-slate-200 text-xs space-y-1.5">
+          <p class="font-bold text-[#232B2E]">Assigned RLG Account Officer: Paolo Villanueva</p>
+          <p class="text-slate-600">Direct Dealer Hotline: <strong>(02) 8891-0000 loc. 4412</strong></p>
+          <p class="text-slate-600">RLG Dealer Credit Desk: <strong>rlg-motodealers@bpi.com.ph</strong></p>
+        </div>
+        <button onclick="closeDealerHelpSheet()" class="w-full py-3 rounded-xl bg-[#B11116] text-white font-bold text-xs">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let dealerTerm = 24;
+    let dealerHasCo = false;
+    let dealerApplications = [
+      { id: 'RLG-MC-9041', buyer: 'Carlo Mendoza', unit: 'Yamaha NMAX 155 ABS', financed: 124000, semi: 3022.50, status: 'Pre-Qualified', branch: 'Motortrade Makati' },
+      { id: 'RLG-MC-9038', buyer: 'Jessa Mae Lim', unit: 'Honda PCX 160 ABS', financed: 107120, semi: 2611.05, status: 'For CI / Approval', branch: 'Motortrade Makati' },
+      { id: 'RLG-MC-9029', buyer: 'Rodelio Navarro', unit: 'Honda ADV 160', financed: 135200, semi: 3295.50, status: 'Approved — Release', branch: 'Motortrade Makati' }
+    ];
+
+    const php = (n) => '₱' + Number(n).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    function showDealerToast(msg) {
+      const t = document.getElementById('dealer-toast');
+      document.getElementById('dealer-toast-msg').textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 3500);
+    }
+
+    function switchDealerTab(tab) {
+      ['quote', 'roadmap', 'pipeline'].forEach(t => {
+        document.getElementById('dealer-tab-' + t).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById('dlr-nav-' + t);
+        const ind = btn.querySelector('.dlr-ind');
+        if (t === tab) {
+          btn.className = 'flex-1 flex flex-col items-center gap-1 text-[#B11116] font-bold text-[11px]';
+          ind.classList.remove('hidden');
+        } else {
+          btn.className = 'flex-1 flex flex-col items-center gap-1 text-slate-500 font-medium text-[11px]';
+          ind.classList.add('hidden');
+        }
+      });
+      if (tab === 'roadmap') renderDealerRoadmap();
+      if (tab === 'pipeline') renderDealerPipeline();
+    }
+
+    function applyPresetUnit() {
+      const sel = document.getElementById('moto-model');
+      document.getElementById('moto-srp').value = sel.value;
+      updatePresentation();
+    }
+
+    function setDealerTerm(m) {
+      dealerTerm = m;
+      [12, 24, 36].forEach(t => {
+        const b = document.getElementById('dlr-term-' + t);
+        b.className = (t === m)
+          ? 'dlr-term-btn py-2 rounded-xl text-xs font-bold bg-[#B11116] text-white'
+          : 'dlr-term-btn py-2 rounded-xl text-xs font-medium bg-[#E9ECEF] text-[#232B2E]';
+      });
+      updatePresentation();
+    }
+
+    function toggleDealerCoBorrower(flag) {
+      dealerHasCo = flag;
+      document.getElementById('dlr-co-yes').className = flag ? 'px-3 py-1 rounded-full text-[11px] font-bold bg-[#232B2E] text-white' : 'px-3 py-1 rounded-full text-[11px] font-medium text-[#232B2E]';
+      document.getElementById('dlr-co-no').className = !flag ? 'px-3 py-1 rounded-full text-[11px] font-bold bg-[#232B2E] text-white' : 'px-3 py-1 rounded-full text-[11px] font-medium text-[#232B2E]';
+      document.getElementById('dlr-co-box').classList.toggle('hidden', !flag);
+      updatePresentation();
+    }
+
+    function updatePresentation() {
+      const srp = Math.max(20000, Number(document.getElementById('moto-srp').value) || 0);
+      const dpPct = Number(document.getElementById('moto-dp-pct').value) || 20;
+      const dpAmt = srp * (dpPct / 100);
+      const principal = Math.max(0, srp - dpAmt);
+
+      const addOnRate = 0.085;
+      const totalInterest = principal * addOnRate * (dealerTerm / 12);
+      const cutoffs = dealerTerm * 2;
+      const semiInstallment = ((principal + totalInterest) / cutoffs) + 250; // +250 insurance
+      const monthlyEquiv = semiInstallment * 2;
+
+      const buyerInc = Math.max(1000, Number(document.getElementById('buyer-income').value) || 0);
+      const coInc = dealerHasCo ? (Number(document.getElementById('co-income').value) || 0) : 0;
+      const totalInc = buyerInc + coInc;
+      const otherBills = Number(document.getElementById('buyer-other-bills').value) || 0;
+      const ratio = ((monthlyEquiv + otherBills) / totalInc) * 100;
+
+      const sel = document.getElementById('moto-model');
+      const unitName = sel.options[sel.selectedIndex].dataset.name || 'Motorcycle Unit';
+
+      document.getElementById('disp-dp-amt').textContent = php(dpAmt);
+      document.getElementById('disp-loan-principal').textContent = php(principal);
+      document.getElementById('summary-unit-title').textContent = unitName;
+      document.getElementById('summary-semi-amt').textContent = php(semiInstallment);
+      document.getElementById('summary-monthly-amt').textContent = php(monthlyEquiv);
+      document.getElementById('summary-term-text').textContent = `For ${dealerTerm} Months (${cutoffs} Cutoffs)`;
+      document.getElementById('summary-principal').textContent = php(principal);
+      document.getElementById('disp-ratio-text').textContent = `Obligation Ratio: ${ratio.toFixed(1)}% / 50% Cap`;
+
+      const badge = document.getElementById('qual-badge');
+      if (ratio <= 50) {
+        badge.textContent = 'Qualified (Within 50% Cap)';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
+      } else {
+        badge.textContent = 'Needs Co-Borrower / Higher DP';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-[#B11116] border border-rose-200';
+      }
+    }
+
+    function renderDealerRoadmap() {
+      const srp = Math.max(20000, Number(document.getElementById('moto-srp').value) || 0);
+      const dpPct = Number(document.getElementById('moto-dp-pct').value) || 20;
+      const principal = Math.max(0, srp * (1 - dpPct / 100));
+      const cutoffs = dealerTerm * 2;
+
+      const slider = document.getElementById('road-slider');
+      slider.max = cutoffs;
+      if (Number(slider.value) > cutoffs) slider.value = Math.floor(cutoffs / 4);
+      const doneCutoffs = Number(slider.value);
+      const pct = Math.round((doneCutoffs / cutoffs) * 100);
+      const remBal = Math.max(0, principal * (1 - doneCutoffs / cutoffs));
+
+      document.getElementById('road-cutoffs-badge').textContent = `${cutoffs} Cutoffs`;
+      document.getElementById('road-buyer-name').textContent = document.getElementById('buyer-name').value || 'Customer';
+      document.getElementById('road-progress-label').textContent = `${doneCutoffs} / ${cutoffs} Cutoffs (${pct}% Paid)`;
+      document.getElementById('road-rem-bal').textContent = php(remBal);
+
+      let rank = 'Kickoff Rider';
+      if (pct >= 100) rank = 'Full Ownership (OR/CR Release)';
+      else if (pct >= 75) rank = 'Home Stretch Finisher';
+      else if (pct >= 50) rank = 'Halfway Hero';
+      else if (pct >= 25) rank = 'Quarter-Way Champ';
+      document.getElementById('road-rank-badge').textContent = rank;
+
+      const steps = [
+        { p: 25, title: '25% Milestone — Quarter-Way Champ', desc: 'Builds positive BPI credit history for future auto or housing upgrades.' },
+        { p: 50, title: '50% Milestone — Halfway Hero', desc: 'Half of motorcycle principal cleared; eligible for loyalty insurance perks.' },
+        { p: 75, title: '75% Milestone — Final Stretch', desc: 'Final quarter of installments remaining.' },
+        { p: 100, title: '100% Paid Off — Chattel Mortgage Release', desc: 'Original OR/CR and Cancellation of Chattel Mortgage issued by BPI RLG.' }
+      ];
+
+      document.getElementById('road-milestones-list').innerHTML = steps.map(s => {
+        const hit = pct >= s.p;
+        return `<div class="p-3 rounded-xl border ${hit ? 'bg-emerald-50/70 border-emerald-200' : 'bg-[#F6F5F3] border-slate-200/80'} flex items-center justify-between gap-2">
+          <div>
+            <p class="text-xs font-bold text-[#232B2E]">${s.title}</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">${s.desc}</p>
+          </div>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${hit ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-200 text-slate-400'}">${hit ? 'Unlocked' : s.p + '%'}</span>
+        </div>`;
+      }).join('');
+    }
+
+    function submitDealerApplication() {
+      const buyer = document.getElementById('buyer-name').value || 'Walk-in Buyer';
+      const sel = document.getElementById('moto-model');
+      const unit = sel.options[sel.selectedIndex].dataset.name;
+      const srp = Number(document.getElementById('moto-srp').value) || 0;
+      const dpPct = Number(document.getElementById('moto-dp-pct').value) || 20;
+      const principal = srp * (1 - dpPct / 100);
+      const semi = ((principal * (1 + 0.085 * (dealerTerm / 12))) / (dealerTerm * 2)) + 250;
+      const branch = document.getElementById('dealer-branch-select').value.split('—')[0].trim();
+
+      dealerApplications.unshift({
+        id: 'RLG-MC-' + Math.floor(9045 + Math.random() * 900),
+        buyer,
+        unit,
+        financed: principal,
+        semi,
+        status: 'Submitted to BPI RLG',
+        branch
+      });
+      showDealerToast(`Application for ${buyer} transmitted to BPI RLG Credit Desk!`);
+      switchDealerTab('pipeline');
+    }
+
+    function renderDealerPipeline() {
+      document.getElementById('pipe-count').textContent = dealerApplications.length;
+      document.getElementById('dealer-pipeline-list').innerHTML = dealerApplications.map(app => `
+        <div class="bpi-card p-4 border-l-4 border-l-[#B11116] space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-mono font-bold text-slate-500">${app.id} &bull; ${app.branch}</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">${app.status}</span>
+          </div>
+          <p class="text-sm font-bold text-[#232B2E]">${app.buyer} — ${app.unit}</p>
+          <div class="flex justify-between text-xs text-slate-600 pt-1">
+            <span>Financed: <strong class="text-[#232B2E]">${php(app.financed)}</strong></span>
+            <span>Semi-Monthly: <strong class="text-[#B11116]">${php(app.semi)}</strong></span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openDealerHelpSheet() { document.getElementById('dealer-help-modal').classList.remove('hidden'); }
+    function closeDealerHelpSheet() { document.getElementById('dealer-help-modal').classList.add('hidden'); }
+
+    updatePresentation();
+  </script>
+</body>
+</html>
