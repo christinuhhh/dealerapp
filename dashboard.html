@@ -24,7 +24,7 @@
 </head>
 <body class="font-sans bg-[#F6F5F3] text-[#232B2E] antialiased min-h-screen">
 
-  <!-- Top BPI RLG Header -->
+  <!-- Top BPI RLG Header with Navigation Buttons to Dealer App & Customer App -->
   <header class="bg-gradient-to-r from-[#232B2E] via-[#2E3B3E] to-[#232B2E] text-white border-b-4 border-[#B11116] sticky top-0 z-30 shadow-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
@@ -35,16 +35,19 @@
           <div class="flex items-center gap-2">
             <span class="px-2 py-0.5 rounded-md bg-[#D99B26]/20 text-[#FDE68A] text-[10px] font-bold uppercase tracking-wider">Retail Lending Group (RLG)</span>
             <span class="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-300">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Live Dealer Sync
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Live Sync
             </span>
           </div>
           <h1 class="text-base sm:text-lg font-extrabold tracking-tight">Secured Motorcycle Collections Dashboard</h1>
         </div>
       </div>
 
-      <div class="flex items-center gap-2.5">
+      <div class="flex items-center gap-2">
+        <a href="customer.html" class="px-3.5 py-2 rounded-xl bg-[#D99B26] hover:bg-amber-400 text-[#232B2E] text-xs font-extrabold shadow-xs transition-colors">
+          Open Customer App
+        </a>
         <a href="dealer.html" class="px-3.5 py-2 rounded-xl bg-[#B11116] hover:bg-[#8A0D11] text-white text-xs font-bold shadow-xs transition-colors">
-          &larr; Open Dealer App
+          Open Dealer App &rarr;
         </a>
       </div>
     </div>
@@ -52,14 +55,14 @@
 
   <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
 
-    <!-- Live Dealer OTC Remittance Feed (Shows every payment mapped to its borrower) -->
+    <!-- Live Payment Remittance Feed -->
     <section id="live-sync-panel" class="hidden bg-emerald-50/90 border border-emerald-200 rounded-2xl p-4 space-y-3 shadow-xs">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2.5">
           <span class="w-7 h-7 rounded-xl bg-emerald-600 text-white font-extrabold text-xs flex items-center justify-center">&#10003;</span>
           <div>
-            <h2 class="text-xs font-extrabold uppercase tracking-wider text-emerald-900">Dealer Over-the-Counter Payments Received (<span id="otc-feed-count">0</span>)</h2>
-            <p class="text-[11px] text-emerald-800">Every payment logged in the Dealer App automatically deducts from the respective borrower's balance below.</p>
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-emerald-900">Channel &amp; Dealer Payments Received (<span id="otc-feed-count">0</span>)</h2>
+            <p class="text-[11px] text-emerald-800">Every payment logged in the Customer App or Dealer App automatically deducts from the respective borrower's balance below.</p>
           </div>
         </div>
         <button onclick="resetDemoData()" class="px-3 py-1.5 rounded-xl bg-white border border-emerald-300 text-[11px] font-bold text-emerald-800 hover:bg-emerald-100">
@@ -84,15 +87,15 @@
       </div>
 
       <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Dealer OTC Collected</p>
+        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Channels &amp; OTC Collected</p>
         <p id="kpi-collected-k" class="text-2xl font-extrabold text-emerald-700 mt-1">₱0.0K</p>
-        <p id="kpi-collected-sub" class="text-[11px] text-slate-500 mt-1">Synced dealer cashier payments</p>
+        <p id="kpi-collected-sub" class="text-[11px] text-slate-500 mt-1">Synced GCash, BPI App, Bills &amp; Dealer</p>
       </div>
 
       <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs">
         <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">High-Risk Watchlist</p>
         <p id="kpi-highrisk" class="text-2xl font-extrabold text-amber-600 mt-1">0 Accounts</p>
-        <p class="text-[11px] text-slate-500 mt-1">31+ days late (+6%+ penalty tier)</p>
+        <p id="kpi-highrisk-sub" class="text-[11px] text-slate-500 mt-1">31+ days late (+6%+ penalty tier)</p>
       </div>
     </section>
 
@@ -133,7 +136,7 @@
       </div>
     </section>
 
-    <!-- BORROWER ACCOUNTS & COLLECTIONS WORKLIST WITH MULTI-FILTERS -->
+    <!-- BORROWER ACCOUNTS & COLLECTIONS WORKLIST -->
     <section class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
       <div class="p-5 border-b border-slate-100 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -146,7 +149,6 @@
           </button>
         </div>
 
-        <!-- Filter Controls Bar -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
           <div>
             <label for="filter-search" class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Search Borrower / ID</label>
@@ -201,7 +203,6 @@
         </div>
       </div>
 
-      <!-- Table -->
       <div class="overflow-x-auto max-h-[620px] overflow-y-auto">
         <table class="w-full text-left border-collapse">
           <thead class="sticky top-0 z-10">
@@ -209,7 +210,7 @@
               <th class="py-3 px-4">Borrower &amp; Unit</th>
               <th class="py-3 px-4">Location &amp; Dealer</th>
               <th class="py-3 px-4">Semi-Monthly Due</th>
-              <th class="py-3 px-4">Paid via Dealer</th>
+              <th class="py-3 px-4">Paid via Channels</th>
               <th class="py-3 px-4">Outstanding Bal</th>
               <th class="py-3 px-4">Past Due Status</th>
               <th class="py-3 px-4">Risk Status</th>
@@ -268,6 +269,8 @@
           name: `${fn} ${ln}`,
           unit: u.name,
           srp: u.srp,
+          termMonths: 24,
+          dpPct: 20,
           dealer,
           location,
           income,
@@ -351,7 +354,6 @@
       }
 
       tbody.innerHTML = list.map(b => {
-        // Sum all dealer OTC payments specifically for THIS borrower
         const borrowerLogs = logs.filter(l => l.borrowerId === b.id || l.buyer.toLowerCase() === b.name.toLowerCase());
         const dealerPaidSum = borrowerLogs.reduce((sum, l) => sum + Number(l.amount || 0), 0);
 
