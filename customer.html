@@ -80,10 +80,9 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- TAB 1: ACCOUNTS (EXACT BPI HOME SCREEN FROM SCREENSHOTS 14, 15, 16) -->
+    <!-- TAB 1: ACCOUNTS                                                     -->
     <!-- =================================================================== -->
     <div id="screen-accounts" class="space-y-4">
-      <!-- Greeting Header -->
       <header class="px-5 pt-5 pb-1 flex items-start justify-between">
         <div>
           <p class="text-sm text-[#5F6D6E] font-medium">Good afternoon,</p>
@@ -96,7 +95,7 @@
         </button>
       </header>
 
-      <!-- Your daily updates + Advisory Card (Matches Screenshots 14 & 15) -->
+      <!-- Daily Updates -->
       <div class="px-5 flex items-center gap-3">
         <div class="shrink-0 w-24">
           <p class="text-sm font-extrabold text-[#1D292A] leading-tight">Your daily<br/>updates</p>
@@ -109,7 +108,7 @@
         </div>
       </div>
 
-      <!-- Horizontal Pill Tabs: Eye Icon | Deposits | Investments | Cards | Loans | Track & Plan -->
+      <!-- Horizontal Pill Tabs -->
       <div class="px-5 flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
         <button type="button" onclick="toggleBalanceMask()" class="w-9 h-9 rounded-full bg-[#E8ECEC] flex items-center justify-center text-[#1D292A] shrink-0" title="Toggle Balance Privacy">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -136,7 +135,7 @@
         </button>
       </div>
 
-      <!-- PILL VIEW 1: DEPOSITS (Matches Screenshot 14) -->
+      <!-- DEPOSITS PILL VIEW -->
       <div id="subview-deposits" class="hidden px-5 space-y-3">
         <h2 class="text-base font-extrabold text-[#1D292A]">Deposits</h2>
         <div class="bpi-surface p-4 flex items-center justify-between">
@@ -145,7 +144,7 @@
             <p class="text-xs text-[#5F6D6E] mt-0.5">3729745668</p>
           </div>
           <div class="text-right">
-            <p class="text-sm font-extrabold text-[#1D292A] mask-val" data-raw="PHP 14,850.00">PHP 14,850.00</p>
+            <p id="dep-payroll-bal" class="text-sm font-extrabold text-[#1D292A] mask-val" data-raw="PHP 24,500.00">PHP 24,500.00</p>
             <p class="text-[11px] text-[#5F6D6E]">Available balance</p>
           </div>
         </div>
@@ -155,13 +154,13 @@
             <p class="text-xs text-[#5F6D6E] mt-0.5">4019022138</p>
           </div>
           <div class="text-right">
-            <p class="text-sm font-extrabold text-[#1D292A] mask-val" data-raw="PHP 6,240.00">PHP 6,240.00</p>
+            <p id="dep-savings-bal" class="text-sm font-extrabold text-[#1D292A] mask-val" data-raw="PHP 12,800.00">PHP 12,800.00</p>
             <p class="text-[11px] text-[#5F6D6E]">Available balance</p>
           </div>
         </div>
       </div>
 
-      <!-- PILL VIEW 2: INVESTMENTS -->
+      <!-- INVESTMENTS PILL VIEW -->
       <div id="subview-investments" class="hidden px-5 space-y-3">
         <h2 class="text-base font-extrabold text-[#1D292A]">Investments</h2>
         <div class="bpi-surface p-6 text-center space-y-2">
@@ -171,7 +170,7 @@
         </div>
       </div>
 
-      <!-- PILL VIEW 3: CARDS -->
+      <!-- CARDS PILL VIEW -->
       <div id="subview-cards" class="hidden px-5 space-y-3">
         <h2 class="text-base font-extrabold text-[#1D292A]">Cards</h2>
         <div class="bpi-surface p-4 flex items-center justify-between">
@@ -186,11 +185,10 @@
         </div>
       </div>
 
-      <!-- PILL VIEW 4: LOANS (EXACT CLEAN CARD LAYOUT FROM SCREENSHOT 16) -->
+      <!-- LOANS PILL VIEW -->
       <div id="subview-loans" class="px-5 space-y-3">
         <h2 class="text-base font-extrabold text-[#1D292A]">Loans</h2>
 
-        <!-- Clean BPI Loan Card (Tap to open Full Loan Details & Encouragement Journey) -->
         <div onclick="openLoanDetailScreen()" class="bpi-surface p-4 space-y-3 cursor-pointer hover:bg-slate-50/60 transition-colors">
           <div>
             <p class="text-sm font-extrabold text-[#1D292A]">Motorcycle Loan</p>
@@ -203,7 +201,7 @@
         </div>
       </div>
 
-      <!-- PILL VIEW 5: TRACK & PLAN (PERSONAL EXPENSE INSIGHTS ONLY — NO LOANS ACCESS) -->
+      <!-- TRACK & PLAN PILL VIEW (NO LOANS ACCESS) -->
       <div id="subview-trackplan" class="hidden px-5 space-y-3">
         <div class="flex items-center justify-between">
           <h2 class="text-base font-extrabold text-[#1D292A]">Track &amp; Plan</h2>
@@ -269,23 +267,23 @@
       </div>
 
       <div class="px-5 space-y-3.5">
-        <!-- BPI Info Banner -->
+        <!-- BPI Info Banner + Flexible Pay Action -->
         <div class="bpi-surface p-3.5 space-y-3">
           <div class="rounded-xl bg-[#EBF5FF] overflow-hidden flex items-center">
             <div class="bg-[#1E88E5] text-white w-10 h-10 flex items-center justify-center shrink-0 font-bold text-sm">
               i
             </div>
             <p id="det-due-notice" class="px-3 text-xs font-medium text-[#1D292A]">
-              Next amount due on Dec 15 2026
+              Next cutoff due: PHP 3,040.00 on Dec 15 2026 (Daily / partial payments accepted)
             </p>
           </div>
 
-          <div class="flex items-center justify-between pt-0.5">
-            <button type="button" onclick="openPayModal()" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0E7C7B] hover:underline">
+          <div class="flex items-center justify-between pt-0.5 gap-2">
+            <button type="button" onclick="openPayModal('BPI Savings Debit')" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0E7C7B] hover:underline">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
               </svg>
-              Pay loan / Request loan services
+              Make a daily / cutoff payment
             </button>
             <span id="det-status-tag" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700">Current</span>
           </div>
@@ -311,7 +309,7 @@
           <div class="p-3 rounded-xl bg-[#F4F9F9] border border-teal-200/70 space-y-1">
             <p id="enc-headline" class="text-xs font-extrabold text-[#0E7C7B]">Keep riding forward!</p>
             <p id="enc-description" class="text-xs text-[#1D292A] leading-relaxed">
-              Every cutoff brings your original OR/CR closer. Payments made at your dealer or online sync here automatically.
+              Every daily or cutoff payment brings your original OR/CR closer. Pay ₱250, ₱500, ₱1,000, or any amount you have today!
             </p>
           </div>
 
@@ -379,14 +377,14 @@
         <div class="px-1 pt-1 pb-4 space-y-1">
           <h3 class="text-sm font-extrabold text-[#1D292A]">Notice</h3>
           <p class="text-xs text-[#5F6D6E] leading-relaxed">
-            Fund your deposit account enrolled to the auto debit arrangement on or a day before your loan account's due date.
+            You may make flexible daily or partial payments anytime via your selected BPI Savings account, BPI BanKo, GCash, or Bills Payment. Ensure your full semi-monthly cutoff is covered on or before the due date.
           </p>
         </div>
       </div>
     </div>
 
     <!-- =================================================================== -->
-    <!-- TAB 2: MOVE MONEY (EXACT 6 ROWS FROM SCREENSHOT 11)                 -->
+    <!-- TAB 2: MOVE MONEY                                                   -->
     <!-- =================================================================== -->
     <div id="screen-movemoney" class="hidden px-5 pt-5 space-y-4">
       <div class="flex items-center justify-between">
@@ -395,11 +393,11 @@
       </div>
 
       <div class="space-y-3">
-        <button type="button" onclick="openPayModal('BPI App')" class="w-full bpi-surface p-4 flex items-center gap-3.5 text-left hover:bg-slate-50/70">
+        <button type="button" onclick="openPayModal('BPI Savings Debit')" class="w-full bpi-surface p-4 flex items-center gap-3.5 text-left hover:bg-slate-50/70">
           <div class="w-10 h-10 rounded-xl bg-rose-50 text-[#C8102E] flex items-center justify-center font-extrabold text-sm shrink-0">&#8644;</div>
           <div>
-            <p class="text-sm font-extrabold text-[#1D292A]">Transfer money</p>
-            <p class="text-xs text-[#5F6D6E]">Within BPI or to other banks</p>
+            <p class="text-sm font-extrabold text-[#1D292A]">Transfer money / BPI Savings Debit</p>
+            <p class="text-xs text-[#5F6D6E]">Debit selected BPI Savings account on demand</p>
           </div>
         </button>
 
@@ -407,15 +405,23 @@
           <div class="w-10 h-10 rounded-xl bg-emerald-50 text-[#0E7C7B] flex items-center justify-center font-extrabold text-sm shrink-0">&#8369;</div>
           <div>
             <p class="text-sm font-extrabold text-[#1D292A]">Pay bills</p>
-            <p class="text-xs text-[#5F6D6E]">Utilities, loans, credit cards, and more</p>
+            <p class="text-xs text-[#5F6D6E]">BPI Auto/Motorcycle Loan bills payment instructions</p>
           </div>
         </button>
 
         <button type="button" onclick="openPayModal('GCash')" class="w-full bpi-surface p-4 flex items-center gap-3.5 text-left hover:bg-slate-50/70">
           <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-extrabold text-sm shrink-0">&#8593;</div>
           <div>
-            <p class="text-sm font-extrabold text-[#1D292A]">Load e-wallet</p>
-            <p class="text-xs text-[#5F6D6E]">VYBE, GCash, Easytrip, AutoSweep RFID</p>
+            <p class="text-sm font-extrabold text-[#1D292A]">Load e-wallet / GCash</p>
+            <p class="text-xs text-[#5F6D6E]">Pay daily or cutoff amounts via GCash</p>
+          </div>
+        </button>
+
+        <button type="button" onclick="openPayModal('BPI BanKo')" class="w-full bpi-surface p-4 flex items-center gap-3.5 text-left hover:bg-slate-50/70">
+          <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-extrabold text-sm shrink-0">BK</div>
+          <div>
+            <p class="text-sm font-extrabold text-[#1D292A]">BPI BanKo Connection</p>
+            <p class="text-xs text-[#5F6D6E]">Pay via PondoKo / TODO Savings daily micro-repayment</p>
           </div>
         </button>
 
@@ -424,14 +430,6 @@
           <div>
             <p class="text-sm font-extrabold text-[#1D292A]">Load prepaid phone</p>
             <p class="text-xs text-[#5F6D6E]">Globe, Smart, DITO, and other networks</p>
-          </div>
-        </div>
-
-        <div class="bpi-surface p-4 flex items-center gap-3.5 opacity-85">
-          <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center font-extrabold text-sm shrink-0">&bull;&bull;&bull;</div>
-          <div>
-            <p class="text-sm font-extrabold text-[#1D292A]">Load other services</p>
-            <p class="text-xs text-[#5F6D6E]">Cignal Prepaid and Meralco Kuryente Load</p>
           </div>
         </div>
 
@@ -446,7 +444,7 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- TAB 3: PRODUCTS (EXACT 7 ROWS FROM SCREENSHOT 12 — LOANS ENTRY)     -->
+    <!-- TAB 3: PRODUCTS (LOANS ENTRY POINT)                                 -->
     <!-- =================================================================== -->
     <div id="screen-products" class="hidden px-5 pt-5 space-y-4">
       <h1 class="text-xl font-extrabold text-[#1D292A]">Products</h1>
@@ -472,13 +470,11 @@
           <p class="text-sm font-extrabold text-[#1D292A]">Apply for a credit card</p>
         </div>
 
-        <!-- Housing Loan -> Customer Loan Portal -->
         <div onclick="openLoanDetailScreen()" class="bpi-surface p-4 flex items-center gap-3.5 cursor-pointer hover:bg-slate-50/70">
           <div class="w-10 h-10 rounded-xl bg-rose-50 text-[#C8102E] flex items-center justify-center font-extrabold text-sm shrink-0">&#127968;</div>
           <p class="text-sm font-extrabold text-[#1D292A]">Apply for a housing loan</p>
         </div>
 
-        <!-- Auto / Motorcycle Loan -> Customer Loan Portal -->
         <div onclick="openLoanDetailScreen()" class="bpi-surface p-4 flex items-center gap-3.5 cursor-pointer hover:bg-slate-50/70">
           <div class="w-10 h-10 rounded-xl bg-emerald-50 text-[#0E7C7B] flex items-center justify-center font-extrabold text-sm shrink-0">&#128663;</div>
           <div>
@@ -495,7 +491,7 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- TAB 4: MORE (EXACT SECTIONS FROM SCREENSHOT 13 — TRACK & PLAN HERE) -->
+    <!-- TAB 4: MORE                                                         -->
     <!-- =================================================================== -->
     <div id="screen-more" class="hidden px-5 pt-5 space-y-5">
       <div class="flex items-center justify-between">
@@ -503,7 +499,6 @@
         <span class="text-xs font-bold text-[#0E7C7B]">Log out</span>
       </div>
 
-      <!-- Invest -->
       <div class="space-y-2.5">
         <h2 class="text-sm font-extrabold text-[#1D292A]">Invest</h2>
         <div class="grid grid-cols-4 gap-2.5 text-center">
@@ -526,7 +521,6 @@
         </div>
       </div>
 
-      <!-- Services (Track & Plan opens Track & Plan spending view, NOT loans) -->
       <div class="space-y-2.5">
         <h2 class="text-sm font-extrabold text-[#1D292A]">Services</h2>
         <div class="grid grid-cols-4 gap-2.5 text-center">
@@ -545,7 +539,6 @@
         </div>
       </div>
 
-      <!-- Transactions -->
       <div class="space-y-2.5">
         <h2 class="text-sm font-extrabold text-[#1D292A]">Transactions</h2>
         <div class="grid grid-cols-4 gap-2.5 text-center">
@@ -568,7 +561,6 @@
         </div>
       </div>
 
-      <!-- Card management -->
       <div class="space-y-2.5">
         <h2 class="text-sm font-extrabold text-[#1D292A]">Card management</h2>
         <div class="grid grid-cols-4 gap-2.5 text-center">
@@ -589,13 +581,13 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- DIGITAL PAYMENT MODAL (REQUIRES ONLINE CONNECTION)                  -->
+    <!-- FLEXIBLE DAILY & CUTOFF PAYMENT MODAL (4 BPI CHANNELS)              -->
     <!-- =================================================================== -->
-    <div id="pay-modal" class="hidden fixed inset-0 z-[80] bg-black/50 flex items-end justify-center">
-      <div class="w-full max-w-[430px] bg-white rounded-t-3xl p-5 space-y-4 shadow-2xl">
+    <div id="pay-modal" class="hidden fixed inset-0 z-[80] bg-black/55 flex items-end justify-center">
+      <div class="w-full max-w-[430px] max-h-[90vh] overflow-y-auto bg-white rounded-t-3xl p-5 space-y-4 shadow-2xl">
         <div class="flex items-center justify-between">
           <div>
-            <p class="text-[10px] font-bold uppercase tracking-wider text-[#0E7C7B]">Loan Payment Channel</p>
+            <p class="text-[10px] font-bold uppercase tracking-wider text-[#0E7C7B]">Flexible Daily / Cutoff Payment</p>
             <h3 class="text-base font-extrabold text-[#1D292A]">Pay Motorcycle Loan</h3>
           </div>
           <button type="button" onclick="closePayModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold text-sm">&times;</button>
@@ -605,43 +597,119 @@
         <div id="modal-offline-alert" class="hidden p-3.5 rounded-2xl bg-amber-50 border border-amber-300 space-y-2">
           <p class="text-xs font-extrabold text-amber-950">Internet Connection Required</p>
           <p class="text-xs text-amber-900 leading-relaxed">
-            Viewing your BPI loan works offline, but paying via <strong>GCash, BPI App, or Bills Payment</strong> requires an active internet connection.
+            Viewing your BPI loan works offline, but submitting a payment requires an active internet connection.
           </p>
           <button type="button" onclick="toggleNetworkState(true)" class="w-full py-2 rounded-xl bg-[#1D292A] text-white text-xs font-bold">
             Reconnect to Internet
           </button>
         </div>
 
-        <!-- Channel Selector -->
-        <div class="grid grid-cols-3 gap-2">
-          <button type="button" onclick="selectChannel('BPI App')" id="ch-BPI App" class="ch-btn p-2.5 rounded-xl border-2 border-[#C8102E] bg-rose-50/40 text-center">
-            <span class="block text-xs font-extrabold text-[#C8102E]">BPI App</span>
-            <span class="text-[10px] text-[#5F6D6E]">Auto-Debit</span>
-          </button>
-          <button type="button" onclick="selectChannel('GCash')" id="ch-GCash" class="ch-btn p-2.5 rounded-xl border border-slate-200 bg-[#F4F6F6] text-center">
-            <span class="block text-xs font-extrabold text-indigo-600">GCash</span>
-            <span class="text-[10px] text-[#5F6D6E]">e-Wallet</span>
-          </button>
-          <button type="button" onclick="selectChannel('Bills Payment')" id="ch-Bills Payment" class="ch-btn p-2.5 rounded-xl border border-slate-200 bg-[#F4F6F6] text-center">
-            <span class="block text-xs font-extrabold text-[#0E7C7B]">Bills Pay</span>
-            <span class="text-[10px] text-[#5F6D6E]">Bayad/ECPay</span>
-          </button>
+        <!-- 4 Channel Selector Tabs -->
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-wider text-[#5F6D6E] mb-1.5">1. Select Payment Method</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="selectChannel('BPI Savings Debit')" id="ch-BPI Savings Debit" class="ch-btn p-2.5 rounded-xl border-2 border-[#C8102E] bg-rose-50/40 text-left">
+              <span class="block text-xs font-extrabold text-[#C8102E]">BPI Savings Debit</span>
+              <span class="text-[10px] text-[#5F6D6E]">Select BPI account to debit</span>
+            </button>
+
+            <button type="button" onclick="selectChannel('GCash')" id="ch-GCash" class="ch-btn p-2.5 rounded-xl border border-slate-200 bg-[#F4F6F6] text-left">
+              <span class="block text-xs font-extrabold text-indigo-600">GCash</span>
+              <span class="text-[10px] text-[#5F6D6E]">Instant e-Wallet / QRPh</span>
+            </button>
+
+            <button type="button" onclick="selectChannel('BPI BanKo')" id="ch-BPI BanKo" class="ch-btn p-2.5 rounded-xl border border-slate-200 bg-[#F4F6F6] text-left">
+              <span class="block text-xs font-extrabold text-amber-700">BPI BanKo</span>
+              <span class="text-[10px] text-[#5F6D6E]">PondoKo / TODO Savings</span>
+            </button>
+
+            <button type="button" onclick="selectChannel('Bills Payment')" id="ch-Bills Payment" class="ch-btn p-2.5 rounded-xl border border-slate-200 bg-[#F4F6F6] text-left">
+              <span class="block text-xs font-extrabold text-[#0E7C7B]">Bills Payment</span>
+              <span class="text-[10px] text-[#5F6D6E]">Instructions &amp; Biller Info</span>
+            </button>
+          </div>
         </div>
 
-        <!-- Amount Input -->
+        <!-- CHANNEL-SPECIFIC PANEL A: BPI SAVINGS ACCOUNT SELECTOR (ON-DEMAND DEBIT) -->
+        <div id="panel-BPI Savings Debit" class="channel-panel p-3.5 rounded-2xl bg-[#F4F6F6] border border-slate-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <label for="bpi-source-acct" class="text-[11px] font-extrabold text-[#1D292A]">Select BPI Account to Debit Now</label>
+            <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[9px] font-bold">On-Demand Debit</span>
+          </div>
+          <select id="bpi-source-acct" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs font-bold text-[#1D292A]">
+            <option value="payroll">PAYROLL ACCOUNT (3729745668) — PHP 24,500.00</option>
+            <option value="savings">SAVINGS ACCOUNT (4019022138) — PHP 12,800.00</option>
+          </select>
+          <p class="text-[11px] text-[#5F6D6E] leading-snug">
+            Not locked to a schedule—guaranteed to debit the exact amount below from your selected BPI account only when you tap confirm.
+          </p>
+        </div>
+
+        <!-- CHANNEL-SPECIFIC PANEL B: GCASH -->
+        <div id="panel-GCash" class="channel-panel hidden p-3.5 rounded-2xl bg-indigo-50/60 border border-indigo-200 space-y-1.5">
+          <p class="text-xs font-extrabold text-indigo-950">GCash Biller: BPI Motorcycle / Auto Loans</p>
+          <p class="text-[11px] text-indigo-900">
+            Reference Number: <strong id="gcash-ref-acct" class="font-mono">00000016449001</strong>. Supports flexible daily top-ups (₱250+) with instant posting.
+          </p>
+        </div>
+
+        <!-- CHANNEL-SPECIFIC PANEL C: BPI BANKO CONNECTION -->
+        <div id="panel-BPI BanKo" class="channel-panel hidden p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-extrabold text-amber-950">BPI Direct BanKo Connected</p>
+            <span class="px-2 py-0.5 rounded bg-amber-200/70 text-amber-950 text-[9px] font-bold">Linked</span>
+          </div>
+          <p class="text-[11px] text-amber-900 leading-snug">
+            Connected to <strong>BanKo PondoKo Savings (•8912)</strong>. Ideal for daily boundary/income riders paying ₱250–₱1,000 per day.
+          </p>
+        </div>
+
+        <!-- CHANNEL-SPECIFIC PANEL D: BILLS PAYMENT INSTRUCTIONS -->
+        <div id="panel-Bills Payment" class="channel-panel hidden p-3.5 rounded-2xl bg-teal-50/60 border border-teal-200 space-y-2 text-xs">
+          <p class="font-extrabold text-[#1D292A]">Bills Payment Instructions (BPI App / BEA / ECPay)</p>
+          <ol class="list-decimal pl-4 space-y-1 text-[11px] text-[#1D292A]">
+            <li>Open <strong>Pay Bills</strong> in BPI Online, BPI Express Assist (BEA), or ECPay (7-Eleven / Palawan).</li>
+            <li>Select Merchant / Biller: <strong>BPI Auto / Motorcycle Loan (FBAUTO)</strong>.</li>
+            <li>Enter your 14-digit Reference Number: <strong id="bills-ref-acct" class="font-mono text-[#0E7C7B]">00000016449001</strong>.</li>
+            <li>Enter any daily or cutoff amount and save your e-receipt.</li>
+          </ol>
+        </div>
+
+        <!-- 2. FLEXIBLE DAILY PRESETS + CUSTOM AMOUNT INPUT -->
         <div class="space-y-2">
-          <div class="flex items-center justify-between text-xs">
-            <span class="text-[#5F6D6E]">Account: <strong id="modal-borrower-name" class="text-[#1D292A]">Carlo Mendoza</strong></span>
-            <button type="button" onclick="setModalHalfDue()" class="text-[11px] font-bold text-[#0E7C7B]">Use 1 Cutoff Due</button>
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#5F6D6E]">2. Choose Daily Preset or Any Amount</span>
+            <span class="text-[10px] font-semibold text-[#0E7C7B]">Not locked daily</span>
           </div>
-          <div class="relative">
-            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-extrabold text-[#5F6D6E]">PHP</span>
-            <input id="cust-pay-amount" type="number" step="0.01" value="3040.00" class="w-full rounded-xl border border-slate-300 pl-12 pr-3 py-3 text-sm font-extrabold text-[#1D292A]" />
+
+          <div class="grid grid-cols-4 gap-1.5">
+            <button type="button" onclick="pickCustomerPreset(250, 'preset-250')" id="preset-250" class="preset-btn py-2 px-1 rounded-xl border border-slate-200 bg-[#F4F6F6] text-center">
+              <span class="block text-[9px] text-[#5F6D6E] font-bold">Daily</span>
+              <strong class="text-xs font-extrabold text-[#1D292A]">₱250</strong>
+            </button>
+            <button type="button" onclick="pickCustomerPreset(500, 'preset-500')" id="preset-500" class="preset-btn py-2 px-1 rounded-xl border-2 border-[#C8102E] bg-rose-50/40 text-center">
+              <span class="block text-[9px] text-[#C8102E] font-bold">Daily</span>
+              <strong class="text-xs font-extrabold text-[#1D292A]">₱500</strong>
+            </button>
+            <button type="button" onclick="pickCustomerPreset(1000, 'preset-1000')" id="preset-1000" class="preset-btn py-2 px-1 rounded-xl border border-slate-200 bg-[#F4F6F6] text-center">
+              <span class="block text-[9px] text-[#5F6D6E] font-bold">Daily</span>
+              <strong class="text-xs font-extrabold text-[#1D292A]">₱1,000</strong>
+            </button>
+            <button type="button" onclick="pickCustomerCutoff()" id="preset-cutoff" class="preset-btn py-2 px-1 rounded-xl border border-slate-200 bg-[#F4F6F6] text-center">
+              <span class="block text-[9px] text-[#0E7C7B] font-bold">1 Cutoff</span>
+              <strong id="preset-cutoff-val" class="text-xs font-extrabold text-[#1D292A]">₱3,040</strong>
+            </button>
           </div>
+
+          <div class="relative pt-1">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-extrabold text-[#5F6D6E] pt-1">PHP</span>
+            <input id="cust-pay-amount" type="number" step="0.01" value="500.00" oninput="clearPresetHighlights()" placeholder="Type any amount..." class="w-full rounded-xl border border-slate-300 pl-12 pr-3 py-3 text-sm font-extrabold text-[#1D292A]" />
+          </div>
+          <p class="text-[11px] text-[#5F6D6E]">Account: <strong id="modal-borrower-name" class="text-[#1D292A]">Carlo Mendoza</strong></p>
         </div>
 
         <button type="button" onclick="submitCustomerPayment()" id="btn-submit-pay" class="w-full py-3.5 rounded-xl bg-[#C8102E] hover:bg-red-800 text-white font-bold text-xs shadow-sm transition-colors">
-          Confirm Payment via BPI App
+          Debit Selected BPI Account (PHP 500.00)
         </button>
       </div>
     </div>
@@ -666,7 +734,6 @@
         <span class="bnav-bar hidden w-12 h-0.5 bg-[#C8102E] rounded-full"></span>
       </button>
 
-      <!-- Floating Crimson QR Center Button -->
       <div class="px-2 -mt-6 flex flex-col items-center">
         <button type="button" onclick="openPayModal('GCash')" class="w-14 h-14 rounded-full bg-[#C8102E] hover:bg-red-800 text-white shadow-lg flex items-center justify-center border-4 border-[#F4F6F6]" title="QR Pay">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -697,6 +764,11 @@
     const STORAGE_KEY = 'bpi_rlg_shared_borrowers_v2';
     const LOGS_KEY = 'bpi_rlg_shared_payments_v2';
     const ACTIVE_CUSTOMER_KEY = 'bpi_rlg_active_customer_id';
+
+    let depositBalances = {
+      payroll: 24500.00,
+      savings: 12800.00
+    };
 
     function generateInitial100Borrowers() {
       const firstNames = ['Carlo', 'Bianca', 'Rodelio', 'Jessa', 'Marco', 'Angela', 'Paulo', 'Kristine', 'Jerome', 'Camille', 'Rafael', 'Katrina', 'Miguel', 'Clarissa', 'Derrick', 'Alyssa', 'Francis', 'Danica', 'Vincent', 'Hazel'];
@@ -774,7 +846,6 @@
       return JSON.parse(localStorage.getItem(LOGS_KEY) || '[]');
     }
 
-    // Controlled strictly by Dealer App selection
     function getDealerSelectedBorrower() {
       const list = getSharedBorrowers();
       const activeId = localStorage.getItem(ACTIVE_CUSTOMER_KEY) || 'LN-2026-9001';
@@ -782,7 +853,7 @@
     }
 
     let isOnline = navigator.onLine !== false;
-    let selectedChannel = 'BPI App';
+    let selectedChannel = 'BPI Savings Debit';
     let balancesMasked = false;
 
     const phpPlain = (n) => 'PHP ' + Number(n).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -792,7 +863,7 @@
       document.getElementById('toast-msg').textContent = msg;
       document.getElementById('toast-dot').className = `w-2 h-2 rounded-full shrink-0 ${isError ? 'bg-amber-400' : 'bg-emerald-400'}`;
       t.classList.remove('hidden');
-      setTimeout(() => t.classList.add('hidden'), 3200);
+      setTimeout(() => t.classList.add('hidden'), 3400);
     }
 
     function toggleNetworkState(forceState) {
@@ -887,11 +958,31 @@
       document.getElementById(chevId).classList.toggle('rotate-180');
     }
 
+    function updateDepositDropdown() {
+      const sel = document.getElementById('bpi-source-acct');
+      sel.options[0].text = `PAYROLL ACCOUNT (3729745668) — ${phpPlain(depositBalances.payroll)}`;
+      sel.options[1].text = `SAVINGS ACCOUNT (4019022138) — ${phpPlain(depositBalances.savings)}`;
+
+      const pEl = document.getElementById('dep-payroll-bal');
+      pEl.dataset.raw = phpPlain(depositBalances.payroll);
+      pEl.textContent = balancesMasked ? 'PHP •••••••' : phpPlain(depositBalances.payroll);
+
+      const sEl = document.getElementById('dep-savings-bal');
+      sEl.dataset.raw = phpPlain(depositBalances.savings);
+      sEl.textContent = balancesMasked ? 'PHP •••••••' : phpPlain(depositBalances.savings);
+    }
+
     function openPayModal(channel) {
-      if (channel) selectChannel(channel);
       const b = getDealerSelectedBorrower();
+      const acctNum = '0000001644' + b.id.replace(/\D/g, '').slice(-4);
       document.getElementById('modal-borrower-name').textContent = `${b.name} (${b.id})`;
-      document.getElementById('cust-pay-amount').value = b.semiDue.toFixed(2);
+      document.getElementById('gcash-ref-acct').textContent = acctNum;
+      document.getElementById('bills-ref-acct').textContent = acctNum;
+      document.getElementById('preset-cutoff-val').textContent = '₱' + Math.round(b.semiDue).toLocaleString();
+      updateDepositDropdown();
+
+      if (channel) selectChannel(channel);
+      pickCustomerPreset(500, 'preset-500');
       updateNetworkUI();
       document.getElementById('pay-modal').classList.remove('hidden');
     }
@@ -900,33 +991,79 @@
       document.getElementById('pay-modal').classList.add('hidden');
     }
 
-    function setModalHalfDue() {
-      const b = getDealerSelectedBorrower();
-      document.getElementById('cust-pay-amount').value = b.semiDue.toFixed(2);
+    function clearPresetHighlights() {
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.className = 'preset-btn py-2 px-1 rounded-xl border border-slate-200 bg-[#F4F6F6] text-center';
+      });
+      refreshConfirmBtnLabel();
     }
+
+    function pickCustomerPreset(amount, btnId) {
+      clearPresetHighlights();
+      const btn = document.getElementById(btnId);
+      if (btn) btn.className = 'preset-btn py-2 px-1 rounded-xl border-2 border-[#C8102E] bg-rose-50/40 text-center';
+      document.getElementById('cust-pay-amount').value = Number(amount).toFixed(2);
+      refreshConfirmBtnLabel();
+    }
+
+    function pickCustomerCutoff() {
+      const b = getDealerSelectedBorrower();
+      pickCustomerPreset(b.semiDue, 'preset-cutoff');
+    }
+
+    function refreshConfirmBtnLabel() {
+      const amt = Number(document.getElementById('cust-pay-amount').value) || 0;
+      const btn = document.getElementById('btn-submit-pay');
+      if (selectedChannel === 'BPI Savings Debit') {
+        btn.textContent = `Debit Selected BPI Account (${phpPlain(amt)})`;
+      } else if (selectedChannel === 'Bills Payment') {
+        btn.textContent = `Log Completed Bills Payment (${phpPlain(amt)})`;
+      } else {
+        btn.textContent = `Confirm ${selectedChannel} Payment (${phpPlain(amt)})`;
+      }
+    }
+
+    document.getElementById('cust-pay-amount').addEventListener('input', refreshConfirmBtnLabel);
 
     function selectChannel(ch) {
       selectedChannel = ch;
       document.querySelectorAll('.ch-btn').forEach(btn => {
-        btn.className = 'ch-btn p-2.5 rounded-xl border border-slate-200 bg-[#F4F6F6] text-center';
+        btn.className = 'ch-btn p-2.5 rounded-xl border border-slate-200 bg-[#F4F6F6] text-left';
       });
       const activeBtn = document.getElementById('ch-' + ch);
       if (activeBtn) {
-        activeBtn.className = 'ch-btn p-2.5 rounded-xl border-2 border-[#C8102E] bg-rose-50/40 text-center';
+        activeBtn.className = 'ch-btn p-2.5 rounded-xl border-2 border-[#C8102E] bg-rose-50/40 text-left';
       }
-      document.getElementById('btn-submit-pay').textContent = `Confirm Payment via ${ch}`;
+
+      document.querySelectorAll('.channel-panel').forEach(p => p.classList.add('hidden'));
+      const panel = document.getElementById('panel-' + ch);
+      if (panel) panel.classList.remove('hidden');
+
+      refreshConfirmBtnLabel();
     }
 
     function submitCustomerPayment() {
       if (!isOnline) {
-        showToast('Internet connection required to pay via ' + selectedChannel + '.', true);
+        showToast('Internet connection required to submit payment.', true);
         return;
       }
 
       const amt = Number(document.getElementById('cust-pay-amount').value);
       if (!amt || amt <= 0) {
-        showToast('Enter a valid payment amount.', true);
+        showToast('Please enter a valid payment amount.', true);
         return;
+      }
+
+      let channelLabel = selectedChannel;
+      if (selectedChannel === 'BPI Savings Debit') {
+        const acctType = document.getElementById('bpi-source-acct').value;
+        if (depositBalances[acctType] < amt) {
+          showToast('Insufficient balance in selected BPI deposit account.', true);
+          return;
+        }
+        depositBalances[acctType] = Math.round((depositBalances[acctType] - amt) * 100) / 100;
+        updateDepositDropdown();
+        channelLabel = acctType === 'payroll' ? 'BPI Debit (Payroll •5668)' : 'BPI Debit (Savings •2138)';
       }
 
       const list = getSharedBorrowers();
@@ -934,7 +1071,12 @@
       const target = list.find(b => b.id === active.id);
       if (!target) return;
 
-      const prefixMap = { 'BPI App': 'BPIAPP-', 'Bills Payment': 'BILLS-', 'GCash': 'GCASH-' };
+      const prefixMap = {
+        'BPI Savings Debit': 'BPIDEB-',
+        'Bills Payment': 'BILLS-',
+        'GCash': 'GCASH-',
+        'BPI BanKo': 'BANKO-'
+      };
       const ref = (prefixMap[selectedChannel] || 'BPI-') + Math.floor(10000 + Math.random() * 89999);
 
       target.outstanding = Math.max(0, Math.round((target.outstanding - amt) * 100) / 100);
@@ -942,7 +1084,7 @@
         target.daysLate = 0;
         target.risk = 'Low Risk';
       }
-      target.notes = `Paid ${phpPlain(amt)} via ${selectedChannel} (${ref})`;
+      target.notes = `Paid ${phpPlain(amt)} via ${channelLabel} (${ref})`;
       saveSharedBorrowers(list);
 
       const logs = getSharedLogs();
@@ -950,7 +1092,7 @@
         ref,
         borrowerId: target.id,
         buyer: target.name,
-        dealer: `${target.dealer} (${selectedChannel})`,
+        dealer: `${target.dealer} (${channelLabel})`,
         location: target.location,
         amount: amt,
         remainingAfter: target.outstanding,
@@ -959,7 +1101,7 @@
       localStorage.setItem(LOGS_KEY, JSON.stringify(logs));
 
       closePayModal();
-      showToast(`Paid ${phpPlain(amt)} via ${selectedChannel}! Ref: ${ref}`);
+      showToast(`Debited & posted ${phpPlain(amt)} via ${channelLabel}! Ref: ${ref}`);
       openLoanDetailScreen();
     }
 
@@ -970,18 +1112,16 @@
       const paidTotal = Math.max(0, b.totalLoan - b.outstanding);
       const pct = b.totalLoan > 0 ? Math.min(100, Math.round((paidTotal / b.totalLoan) * 100)) : 0;
 
-      // Accounts Home
       document.getElementById('bpi-greeting-name').textContent = firstName;
       document.getElementById('card-acct-num').textContent = acctNum;
       const outEl = document.getElementById('card-outstanding');
       outEl.dataset.raw = phpPlain(b.outstanding);
       outEl.textContent = balancesMasked ? 'PHP •••••••' : phpPlain(b.outstanding);
 
-      // Full Loan Screen
       document.getElementById('det-acct-num').textContent = acctNum;
       document.getElementById('det-borrower-name').textContent = `Account Holder: ${b.name} (${b.id})`;
       document.getElementById('det-outstanding').textContent = phpPlain(b.outstanding);
-      document.getElementById('det-due-notice').textContent = `Next amount due: ${phpPlain(b.semiDue)} on Dec 15 2026`;
+      document.getElementById('det-due-notice').textContent = `Next cutoff due: ${phpPlain(b.semiDue)} on Dec 15 2026 (Daily / partial payments accepted)`;
 
       const statusTag = document.getElementById('det-status-tag');
       if (b.daysLate === 0) {
@@ -998,13 +1138,13 @@
       document.getElementById('det-goal-amt').textContent = phpPlain(b.totalLoan);
 
       let encHead = `Keep riding forward, ${firstName}!`;
-      let encDesc = `You've paid ${phpPlain(paidTotal)} (${pct}%) toward owning your ${b.unit}. Every on-time cutoff brings your original OR/CR closer.`;
+      let encDesc = `You've paid ${phpPlain(paidTotal)} (${pct}%) toward owning your ${b.unit}. Pay ₱250, ₱500, ₱1,000, or whatever you have today—every peso lowers your balance!`;
       if (pct >= 100 || b.outstanding <= 0) {
         encHead = `Congratulations, ${firstName}! 100% Paid Off!`;
         encDesc = `Your ${b.unit} is fully paid! Your original OR/CR and Chattel Mortgage Release are ready at ${b.dealer} (${b.location}).`;
       } else if (b.daysLate > 0) {
         encHead = `You've got this, ${firstName}! ${pct}% already completed`;
-        encDesc = `Don't lose your progress on your ${b.unit}. Settling ${phpPlain(b.semiDue)} restores Current standing.`;
+        encDesc = `Make a flexible daily payment today or settle ${phpPlain(b.semiDue)} to restore Current standing on your ${b.unit}.`;
       }
       document.getElementById('enc-headline').textContent = encHead;
       document.getElementById('enc-description').textContent = encDesc;
@@ -1022,12 +1162,12 @@
       const stage4Done = pct >= 100 || b.outstanding <= 0;
 
       const latestNote = latestLog
-        ? `Latest synced payment: ${phpPlain(latestLog.amount)} (${latestLog.ref.startsWith('BPI-OTC-') ? 'Paid at Dealer' : 'Paid Online'})`
+        ? `Latest synced payment: ${phpPlain(latestLog.amount)} (${latestLog.ref.startsWith('BPI-OTC-') ? 'Paid at Dealer' : 'Paid via App'})`
         : `${phpPlain(b.semiDue)} due every 15th & 30th (${pct}% completed)`;
 
       const steps = [
         { title: '1. Motorcycle Released', desc: `${b.unit} via ${b.dealer} (${b.location})`, done: true },
-        { title: '2. Active Amortization Payments', desc: latestNote, done: stage4Done, active: !stage4Done },
+        { title: '2. Flexible Daily & Cutoff Repayments', desc: latestNote, done: stage4Done, active: !stage4Done },
         { title: '3. 50% Halfway Payoff Milestone', desc: pct >= 50 ? 'Halfway milestone achieved!' : `Reach ${phpPlain(b.totalLoan * 0.5)} paid to unlock`, done: pct >= 50 },
         { title: '4. Full Ownership & OR/CR Release', desc: stage4Done ? 'Original OR/CR ready for pickup!' : `${phpPlain(b.outstanding)} left until full ownership`, done: stage4Done }
       ];
@@ -1049,7 +1189,7 @@
 
       const receiptsEl = document.getElementById('det-receipts-list');
       if (logs.length === 0) {
-        receiptsEl.innerHTML = `<p class="text-[#5F6D6E] text-[11px]">No recent channel or dealer payments logged yet for ${b.name}.</p>`;
+        receiptsEl.innerHTML = `<p class="text-[#5F6D6E] text-[11px]">No recent payments logged yet for ${b.name}.</p>`;
       } else {
         receiptsEl.innerHTML = logs.map(item => {
           const isDealer = item.ref && item.ref.startsWith('BPI-OTC-');
@@ -1075,6 +1215,7 @@
     });
 
     getSharedBorrowers();
+    updateDepositDropdown();
     updateNetworkUI();
     renderCustomerApp();
   </script>
