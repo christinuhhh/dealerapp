@@ -93,6 +93,11 @@
           <button type="button" onclick="openAssistanceModal('officer')" class="px-2.5 py-1.5 rounded-full bg-white border border-slate-200 text-[11px] font-bold text-[#1D292A] shadow-2xs flex items-center gap-1 shrink-0">
             <span>&#128222;</span> Help / Contact BPI
           </button>
+
+          <span id="top-risk-pill" class="px-2.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-extrabold text-emerald-700 flex items-center gap-1.5 shrink-0">
+            <span id="top-risk-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span id="top-risk-label">Low Risk</span>
+          </span>
         </div>
 
         <!-- Title & Remaining Balance Header -->
@@ -159,44 +164,58 @@
             </div>
           </div>
 
-          <!-- PREVIEW EXTRA PAYMENT IMPACT -->
+          <!-- PREVIEW PAYMENT IMPACT: DAILY, SEMI-MONTHLY, AND MONTHLY -->
           <div class="space-y-2 pt-1">
             <div class="flex items-center justify-between">
-              <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#5F6D6E]">PREVIEW EXTRA PAYMENT IMPACT</p>
+              <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#5F6D6E]">PREVIEW PAYMENT IMPACT (DAILY / SCHEDULED)</p>
               <button type="button" id="clear-preview-btn" onclick="clearExtraPreview()" class="hidden text-[10px] font-bold text-[#C8102E] underline">Reset preview</button>
             </div>
 
+            <!-- Row 1: Small Daily Payments -->
             <div class="grid grid-cols-3 gap-2">
-              <button type="button" onclick="toggleExtraPreview(250, 'prev-250')" id="prev-250" class="prev-card p-2.5 rounded-2xl border border-slate-200 bg-white hover:border-slate-300 text-center transition-all">
-                <span class="block text-sm font-extrabold text-[#1D292A]">+₱250</span>
-                <span class="block text-[10px] font-medium text-[#5F6D6E] mt-0.5">Daily Top-Up</span>
+              <button type="button" onclick="toggleExtraPreview(250, 'prev-250')" id="prev-250" class="prev-card p-2 rounded-2xl border border-slate-200 bg-white hover:border-slate-300 text-center transition-all">
+                <span class="block text-xs font-extrabold text-[#1D292A]">+₱250</span>
+                <span class="block text-[10px] font-medium text-[#5F6D6E] mt-0.5">Daily</span>
               </button>
 
-              <button type="button" onclick="toggleExtraPreview(500, 'prev-500')" id="prev-500" class="prev-card p-2.5 rounded-2xl border border-slate-200 bg-white hover:border-slate-300 text-center transition-all">
-                <span class="block text-sm font-extrabold text-[#1D292A]">+₱500</span>
-                <span class="block text-[10px] font-medium text-[#5F6D6E] mt-0.5">Daily Top-Up</span>
+              <button type="button" onclick="toggleExtraPreview(500, 'prev-500')" id="prev-500" class="prev-card p-2 rounded-2xl border border-slate-200 bg-white hover:border-slate-300 text-center transition-all">
+                <span class="block text-xs font-extrabold text-[#1D292A]">+₱500</span>
+                <span class="block text-[10px] font-medium text-[#5F6D6E] mt-0.5">Daily</span>
               </button>
 
-              <button type="button" onclick="toggleExtraPreview(1000, 'prev-1000')" id="prev-1000" class="prev-card p-2.5 rounded-2xl border border-slate-200 bg-white hover:border-slate-300 text-center transition-all">
-                <span class="block text-sm font-extrabold text-[#1D292A]">+₱1,000</span>
-                <span class="block text-[10px] font-medium text-[#5F6D6E] mt-0.5">Extra Principal</span>
+              <button type="button" onclick="toggleExtraPreview(1000, 'prev-1000')" id="prev-1000" class="prev-card p-2 rounded-2xl border border-slate-200 bg-white hover:border-slate-300 text-center transition-all">
+                <span class="block text-xs font-extrabold text-[#1D292A]">+₱1,000</span>
+                <span class="block text-[10px] font-medium text-[#5F6D6E] mt-0.5">Daily / Extra</span>
+              </button>
+            </div>
+
+            <!-- Row 2: Non-Daily Scheduled Payments (Semi-Monthly & Monthly) -->
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="toggleSchedulePreview('semi', 'prev-semi')" id="prev-semi" class="prev-card p-2.5 rounded-2xl border border-slate-200 bg-[#F4F6F6]/70 hover:border-slate-300 text-center transition-all">
+                <span id="prev-semi-amt" class="block text-xs font-extrabold text-[#0E7C7B]">+₱3,040.00</span>
+                <span class="block text-[10px] font-bold text-[#1D292A] mt-0.5">Semi-Monthly (1 Cutoff)</span>
+              </button>
+
+              <button type="button" onclick="toggleSchedulePreview('monthly', 'prev-monthly')" id="prev-monthly" class="prev-card p-2.5 rounded-2xl border border-slate-200 bg-[#F4F6F6]/70 hover:border-slate-300 text-center transition-all">
+                <span id="prev-monthly-amt" class="block text-xs font-extrabold text-[#C8102E]">+₱6,080.00</span>
+                <span class="block text-[10px] font-bold text-[#1D292A] mt-0.5">Monthly (2 Cutoffs)</span>
               </button>
             </div>
 
             <!-- Live Preview Result Banner -->
             <div id="preview-result-box" class="hidden p-2.5 rounded-xl bg-teal-50/80 border border-teal-200 text-[11px] text-[#1D292A] flex items-center justify-between gap-2">
-              <span id="preview-result-text">Adding +₱500 lowers balance to PHP 108,310.00.</span>
+              <span id="preview-result-text">Previewing payment impact.</span>
               <button type="button" onclick="payPreviewedAmount()" class="px-2.5 py-1 rounded-lg bg-[#0E7C7B] text-white font-bold text-[10px] shrink-0">Pay Now</button>
             </div>
           </div>
 
           <!-- Primary Crimson CTA Button -->
           <button type="button" onclick="openPayModal('BPI Savings Debit')" class="w-full py-3.5 rounded-2xl bg-[#C8102E] hover:bg-red-800 text-white font-extrabold text-sm shadow-sm transition-colors">
-            Make a Payment (Daily / Cutoff)
+            Make a Payment (Daily / Semi-Monthly / Monthly)
           </button>
         </div>
 
-        <!-- PAYMENT ASSISTANCE & COLLECTIONS CARD (INSTANT CURE REMOVED; OFFICER CHANGES PER LOCATION) -->
+        <!-- PAYMENT ASSISTANCE & COLLECTIONS CARD (LOCATION-BASED OFFICER) -->
         <div class="bpi-surface p-4 space-y-3">
           <div class="flex items-start justify-between gap-2">
             <div>
@@ -230,7 +249,7 @@
           <div class="flex items-center justify-between">
             <div>
               <p class="text-[10px] font-bold uppercase tracking-wider text-[#5F6D6E]">Monthly Rider Cashflow</p>
-              <h3 class="text-base font-extrabold text-[#1D292A]">Personal Budget &amp; Daily Target</h3>
+              <h3 class="text-base font-extrabold text-[#1D292A]">Personal Budget &amp; Payment Options</h3>
             </div>
             <span class="px-2.5 py-1 rounded-full bg-teal-50 text-[#0E7C7B] text-[10px] font-extrabold">Healthy Margin</span>
           </div>
@@ -240,9 +259,14 @@
               <p class="text-[11px] text-[#5F6D6E]">Suggested Daily Set-Aside</p>
               <p id="bud-daily-target" class="text-base font-extrabold text-[#0E7C7B]">PHP 203.00 / day</p>
             </div>
-            <button type="button" onclick="openPayModal('BPI Savings Debit', 250)" class="px-3 py-2 rounded-xl bg-[#1D292A] text-white text-xs font-bold">
-              Pay ₱250 Now
-            </button>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="openPayModal('BPI Savings Debit', 250)" class="px-2.5 py-2 rounded-xl bg-[#1D292A] text-white text-[11px] font-bold">
+                ₱250 Daily
+              </button>
+              <button type="button" onclick="openPayModal('BPI Savings Debit', 'semi')" class="px-2.5 py-2 rounded-xl bg-[#0E7C7B] text-white text-[11px] font-bold">
+                Semi-Mo
+              </button>
+            </div>
           </div>
 
           <div class="space-y-2 pt-2 border-t border-slate-100 text-xs">
@@ -251,7 +275,11 @@
               <strong id="bud-income" class="text-[#1D292A]">PHP 22,000.00</strong>
             </div>
             <div class="flex justify-between">
-              <span class="text-[#5F6D6E]">Monthly Motorcycle Amortization (2 Cutoffs)</span>
+              <span class="text-[#5F6D6E]">Semi-Monthly Amortization (15th / 30th)</span>
+              <strong id="bud-semi-amort" class="text-[#1D292A]">PHP 3,040.00</strong>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[#5F6D6E]">Full Monthly Amortization (2 Cutoffs)</span>
               <strong id="bud-monthly-amort" class="text-[#C8102E]">PHP 6,080.00</strong>
             </div>
             <div class="flex justify-between">
@@ -284,8 +312,8 @@
               <p id="ld-total" class="font-extrabold text-[#1D292A] mt-0.5">PHP 145,920.00</p>
             </div>
             <div>
-              <p class="text-[#5F6D6E]">Semi-Monthly Cutoff</p>
-              <p id="ld-semi" class="font-extrabold text-[#1D292A] mt-0.5">PHP 3,040.00</p>
+              <p class="text-[#5F6D6E]">Semi-Monthly / Monthly</p>
+              <p id="ld-semi" class="font-extrabold text-[#1D292A] mt-0.5">PHP 3,040 / 6,080</p>
             </div>
             <div>
               <p class="text-[#5F6D6E]">Motorcycle Unit</p>
@@ -312,16 +340,28 @@
         <div class="bpi-surface p-4 space-y-3">
           <div>
             <p class="text-[10px] font-bold uppercase tracking-wider text-[#0E7C7B]">Payoff Speed Simulator</p>
-            <h3 class="text-base font-extrabold text-[#1D292A]">See How Daily Payments Finish Faster</h3>
+            <h3 class="text-base font-extrabold text-[#1D292A]">Compare Daily, Semi-Monthly &amp; Monthly Pace</h3>
+          </div>
+
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" onclick="setSimCadence('daily')" id="sim-mode-daily" class="py-2 rounded-xl border-2 border-[#C8102E] bg-rose-50/40 text-xs font-extrabold text-[#C8102E]">
+              Daily Extra
+            </button>
+            <button type="button" onclick="setSimCadence('semi')" id="sim-mode-semi" class="py-2 rounded-xl border border-slate-200 bg-[#F4F6F6] text-xs font-bold text-[#5F6D6E]">
+              Semi-Monthly
+            </button>
+            <button type="button" onclick="setSimCadence('monthly')" id="sim-mode-monthly" class="py-2 rounded-xl border border-slate-200 bg-[#F4F6F6] text-xs font-bold text-[#5F6D6E]">
+              Monthly
+            </button>
           </div>
 
           <div>
             <div class="flex justify-between text-xs font-bold mb-1">
-              <span class="text-[#5F6D6E]">Extra Daily Contribution</span>
+              <span id="sim-slider-label" class="text-[#5F6D6E]">Extra Daily Contribution</span>
               <span id="sim-daily-val" class="text-[#C8102E]">₱250 / day</span>
             </div>
             <input id="sim-daily-slider" type="range" min="0" max="1000" step="50" value="250" oninput="updatePayoffSimulator()" class="w-full accent-[#C8102E]" />
-            <div class="flex justify-between text-[10px] text-[#5F6D6E]">
+            <div id="sim-ticks" class="flex justify-between text-[10px] text-[#5F6D6E]">
               <span>₱0</span>
               <span>₱250</span>
               <span>₱500</span>
@@ -335,7 +375,7 @@
               <strong id="sim-std-cutoffs" class="text-[#1D292A]">36 cutoffs</strong>
             </div>
             <div class="flex justify-between">
-              <span class="text-[#5F6D6E]">Accelerated Remaining Cutoffs</span>
+              <span class="text-[#5F6D6E]">Simulated Remaining Cutoffs</span>
               <strong id="sim-fast-cutoffs" class="text-[#0E7C7B]">16 cutoffs</strong>
             </div>
             <div class="flex justify-between pt-1.5 border-t border-slate-200">
@@ -513,7 +553,7 @@
           <div class="w-10 h-10 rounded-xl bg-rose-50 text-[#C8102E] flex items-center justify-center font-extrabold">&#8644;</div>
           <div>
             <p class="text-sm font-extrabold text-[#1D292A]">BPI Savings Debit</p>
-            <p class="text-xs text-[#5F6D6E]">Debit selected BPI Savings account on demand</p>
+            <p class="text-xs text-[#5F6D6E]">Pay Daily, Semi-Monthly, Monthly, or custom amount</p>
           </div>
         </button>
         <button type="button" onclick="openPayModal('Bills Payment')" class="w-full bpi-surface p-4 flex items-center gap-3.5 text-left">
@@ -527,19 +567,19 @@
           <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-extrabold">&#8593;</div>
           <div>
             <p class="text-sm font-extrabold text-[#1D292A]">GCash / e-Wallet</p>
-            <p class="text-xs text-[#5F6D6E]">Instant daily or cutoff top-ups</p>
+            <p class="text-xs text-[#5F6D6E]">Daily, Semi-Monthly, or Monthly top-ups</p>
           </div>
         </button>
         <button type="button" onclick="openPayModal('BPI BanKo')" class="w-full bpi-surface p-4 flex items-center gap-3.5 text-left">
           <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-extrabold text-xs">BK</div>
           <div>
             <p class="text-sm font-extrabold text-[#1D292A]">BPI BanKo Connection</p>
-            <p class="text-xs text-[#5F6D6E]">PondoKo / TODO Savings daily micro-repayment</p>
+            <p class="text-xs text-[#5F6D6E]">PondoKo / TODO Savings micro &amp; scheduled repayment</p>
           </div>
         </button>
       </div>
 
-      <!-- PRODUCTS TAB (APPLY FOR LOAN LEADS TO FULL APPLICATION FLOW) -->
+      <!-- PRODUCTS TAB -->
       <div id="home-tab-products" class="hidden px-5 pt-5 space-y-3">
         <h1 class="text-xl font-extrabold text-[#1D292A]">Products</h1>
         <div onclick="navigateBottom('accounts'); switchAccountPill('deposits');" class="bpi-surface p-4 flex items-center gap-3.5 cursor-pointer">
@@ -718,7 +758,6 @@
           </div>
         </div>
 
-        <!-- Live Application Summary Box -->
         <div class="p-3 rounded-2xl bg-[#F4F6F6] border border-slate-200 space-y-1.5">
           <div class="flex justify-between">
             <span class="text-[#5F6D6E]">Assigned RLG Officer (<span id="app-loc-preview">Makati</span>)</span>
@@ -745,13 +784,13 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- FLEXIBLE DAILY & CUTOFF PAYMENT MODAL (4 BPI CHANNELS)              -->
+    <!-- FLEXIBLE PAYMENT MODAL (DAILY, SEMI-MONTHLY, MONTHLY & CUSTOM)      -->
     <!-- =================================================================== -->
     <div id="pay-modal" class="hidden fixed inset-0 z-[80] bg-black/55 flex items-end justify-center">
       <div class="w-full max-w-[430px] max-h-[90vh] overflow-y-auto bg-white rounded-t-3xl p-5 space-y-4 shadow-2xl">
         <div class="flex items-center justify-between">
           <div>
-            <p class="text-[10px] font-bold uppercase tracking-wider text-[#0E7C7B]">Flexible Daily / Cutoff Payment</p>
+            <p class="text-[10px] font-bold uppercase tracking-wider text-[#0E7C7B]">Daily, Semi-Monthly, Monthly &amp; Custom</p>
             <h3 class="text-base font-extrabold text-[#1D292A]">Pay Motorcycle Loan</h3>
           </div>
           <button type="button" onclick="closePayModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold text-sm">&times;</button>
@@ -803,7 +842,7 @@
             <option value="savings">SAVINGS ACCOUNT (4019022138) — PHP 12,800.00</option>
           </select>
           <p class="text-[11px] text-[#5F6D6E] leading-snug">
-            Not locked daily—debits the exact amount below from your chosen BPI deposit account only when you confirm.
+            Pay any schedule—daily, semi-monthly, monthly, or custom amount—only when you confirm.
           </p>
         </div>
 
@@ -811,7 +850,7 @@
         <div id="panel-GCash" class="channel-panel hidden p-3.5 rounded-2xl bg-indigo-50/60 border border-indigo-200 space-y-1.5">
           <p class="text-xs font-extrabold text-indigo-950">GCash Biller: BPI Motorcycle / Auto Loans</p>
           <p class="text-[11px] text-indigo-900">
-            Reference Number: <strong id="gcash-ref-acct" class="font-mono">00000016449001</strong>. Supports flexible daily top-ups (₱250+) with instant posting.
+            Reference Number: <strong id="gcash-ref-acct" class="font-mono">00000016449001</strong>. Supports daily, semi-monthly, monthly, and custom amounts.
           </p>
         </div>
 
@@ -819,7 +858,7 @@
         <div id="panel-BPI BanKo" class="channel-panel hidden p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-1.5">
           <p class="text-xs font-extrabold text-amber-950">BPI Direct BanKo Connected (PondoKo •8912)</p>
           <p class="text-[11px] text-amber-900">
-            Pay any daily earnings (₱250–₱1,000+) directly toward your BPI Motorcycle Loan.
+            Transfer daily earnings or full monthly/semi-monthly installments directly to your BPI Motorcycle Loan.
           </p>
         </div>
 
@@ -830,45 +869,53 @@
             <li>Open <strong>Pay Bills</strong> in BPI Online, BPI Express Assist (BEA), or ECPay (7-Eleven / Palawan).</li>
             <li>Select Biller: <strong>BPI Auto / Motorcycle Loan (FBAUTO)</strong>.</li>
             <li>Enter 14-digit Reference Number: <strong id="bills-ref-acct" class="font-mono text-[#0E7C7B]">00000016449001</strong>.</li>
-            <li>Pay any daily or cutoff amount and save your receipt.</li>
+            <li>Pay any daily, semi-monthly, monthly, or custom amount and save your receipt.</li>
           </ol>
         </div>
 
-        <!-- Daily Presets + Custom Input -->
+        <!-- Daily, Semi-Monthly, Monthly Presets + Any Custom Amount -->
         <div class="space-y-2">
           <div class="flex items-center justify-between">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-[#5F6D6E]">2. Choose Daily Preset or Any Amount</span>
-            <span class="text-[10px] font-semibold text-[#0E7C7B]">Not locked daily</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#5F6D6E]">2. Choose Daily, Semi-Monthly, Monthly or Custom</span>
           </div>
 
-          <div class="grid grid-cols-4 gap-1.5">
+          <!-- Row 1: Daily Presets -->
+          <div class="grid grid-cols-3 gap-1.5">
             <button type="button" onclick="pickCustomerPreset(250, 'preset-250')" id="preset-250" class="preset-btn py-2 px-1 rounded-xl border border-slate-200 bg-[#F4F6F6] text-center">
               <span class="block text-[9px] text-[#5F6D6E] font-bold">Daily</span>
               <strong class="text-xs font-extrabold text-[#1D292A]">₱250</strong>
             </button>
-            <button type="button" onclick="pickCustomerPreset(500, 'preset-500')" id="preset-500" class="preset-btn py-2 px-1 rounded-xl border-2 border-[#C8102E] bg-rose-50/40 text-center">
-              <span class="block text-[9px] text-[#C8102E] font-bold">Daily</span>
+            <button type="button" onclick="pickCustomerPreset(500, 'preset-500')" id="preset-500" class="preset-btn py-2 px-1 rounded-xl border border-slate-200 bg-[#F4F6F6] text-center">
+              <span class="block text-[9px] text-[#5F6D6E] font-bold">Daily</span>
               <strong class="text-xs font-extrabold text-[#1D292A]">₱500</strong>
             </button>
             <button type="button" onclick="pickCustomerPreset(1000, 'preset-1000')" id="preset-1000" class="preset-btn py-2 px-1 rounded-xl border border-slate-200 bg-[#F4F6F6] text-center">
-              <span class="block text-[9px] text-[#5F6D6E] font-bold">Daily</span>
+              <span class="block text-[9px] text-[#5F6D6E] font-bold">Daily / Extra</span>
               <strong class="text-xs font-extrabold text-[#1D292A]">₱1,000</strong>
             </button>
-            <button type="button" onclick="pickCustomerCutoff()" id="preset-cutoff" class="preset-btn py-2 px-1 rounded-xl border border-slate-200 bg-[#F4F6F6] text-center">
-              <span class="block text-[9px] text-[#0E7C7B] font-bold">1 Cutoff</span>
-              <strong id="preset-cutoff-val" class="text-xs font-extrabold text-[#1D292A]">₱3,040</strong>
+          </div>
+
+          <!-- Row 2: Semi-Monthly & Monthly Presets -->
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" onclick="pickCustomerSchedule('semi')" id="preset-semi" class="preset-btn py-2 px-2 rounded-xl border-2 border-[#C8102E] bg-rose-50/40 text-center">
+              <span class="block text-[9px] text-[#0E7C7B] font-extrabold">Semi-Monthly (1 Cutoff)</span>
+              <strong id="preset-semi-val" class="text-xs font-extrabold text-[#1D292A]">₱3,040.00</strong>
+            </button>
+            <button type="button" onclick="pickCustomerSchedule('monthly')" id="preset-monthly" class="preset-btn py-2 px-2 rounded-xl border border-slate-200 bg-[#F4F6F6] text-center">
+              <span class="block text-[9px] text-[#C8102E] font-extrabold">Monthly (2 Cutoffs)</span>
+              <strong id="preset-monthly-val" class="text-xs font-extrabold text-[#1D292A]">₱6,080.00</strong>
             </button>
           </div>
 
           <div class="relative pt-1">
             <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-extrabold text-[#5F6D6E] pt-1">PHP</span>
-            <input id="cust-pay-amount" type="number" step="0.01" value="500.00" oninput="clearPresetHighlights()" placeholder="Type any amount..." class="w-full rounded-xl border border-slate-300 pl-12 pr-3 py-3 text-sm font-extrabold text-[#1D292A]" />
+            <input id="cust-pay-amount" type="number" step="0.01" value="3040.00" oninput="clearPresetHighlights()" placeholder="Or type any non-daily amount..." class="w-full rounded-xl border border-slate-300 pl-12 pr-3 py-3 text-sm font-extrabold text-[#1D292A]" />
           </div>
           <p class="text-[11px] text-[#5F6D6E]">Account: <strong id="modal-borrower-name" class="text-[#1D292A]">Carlo Mendoza</strong></p>
         </div>
 
         <button type="button" onclick="submitCustomerPayment()" id="btn-submit-pay" class="w-full py-3.5 rounded-xl bg-[#C8102E] hover:bg-red-800 text-white font-bold text-xs shadow-sm transition-colors">
-          Debit Selected BPI Account (PHP 500.00)
+          Debit Selected BPI Account (PHP 3,040.00)
         </button>
       </div>
     </div>
@@ -900,7 +947,6 @@
     const LOGS_KEY = 'bpi_rlg_shared_payments_v2';
     const ACTIVE_CUSTOMER_KEY = 'bpi_rlg_active_customer_id';
 
-    // Location-specific RLG Account Officers
     const LOCATION_OFFICERS = {
       'Makati': { first: 'Patricia', last: 'Santos', hub: 'Makati RLG Hub', ext: '4412' },
       'Quezon City': { first: 'Rafael', last: 'Mendoza', hub: 'Quezon City North Hub', ext: '4418' },
@@ -921,6 +967,8 @@
     let selectedChannel = 'BPI Savings Debit';
     let balancesMasked = false;
     let activePreviewExtra = 0;
+    let activePreviewKey = '';
+    let simCadence = 'daily';
 
     function generateInitial100Borrowers() {
       const firstNames = ['Carlo', 'Bianca', 'Rodelio', 'Jessa', 'Marco', 'Angela', 'Paulo', 'Kristine', 'Jerome', 'Camille', 'Rafael', 'Katrina', 'Miguel', 'Clarissa', 'Derrick', 'Alyssa', 'Francis', 'Danica', 'Vincent', 'Hazel'];
@@ -1048,7 +1096,6 @@
     window.addEventListener('online', () => toggleNetworkState(true));
     window.addEventListener('offline', () => toggleNetworkState(false));
 
-    // Screen Navigation
     function hideAllMainScreens() {
       document.getElementById('screen-bpi-home').classList.add('hidden');
       document.getElementById('screen-loandetail').classList.add('hidden');
@@ -1081,7 +1128,7 @@
       document.getElementById('app-loc-preview').textContent = loc;
       document.getElementById('app-officer-preview').textContent = `Officer ${off.first} ${off.last}`;
 
-      const [unitName, srpStr] = document.getElementById('app-unit').value.split('|');
+      const [, srpStr] = document.getElementById('app-unit').value.split('|');
       const srp = Number(srpStr);
       const dpPct = Number(document.getElementById('app-dp').value);
       const termMonths = Number(document.getElementById('app-term').value);
@@ -1196,31 +1243,65 @@
       });
     }
 
-    // Extra Payoff Preview Cards
+    // Preview Cards (Daily + Semi-Monthly + Monthly)
     function toggleExtraPreview(amount, cardId) {
-      if (activePreviewExtra === amount) {
+      if (activePreviewKey === cardId) {
         clearExtraPreview();
         return;
       }
       activePreviewExtra = amount;
-      document.querySelectorAll('.prev-card').forEach(c => {
-        c.className = 'prev-card p-2.5 rounded-2xl border border-slate-200 bg-white hover:border-slate-300 text-center transition-all';
-      });
-      document.getElementById(cardId).className = 'prev-card p-2.5 rounded-2xl border-2 border-[#0E7C7B] bg-teal-50/40 text-center transition-all';
-      document.getElementById('clear-preview-btn').classList.remove('hidden');
+      activePreviewKey = cardId;
+      highlightPreviewCard(cardId);
 
       const b = getDealerSelectedBorrower();
       const newBal = Math.max(0, b.outstanding - amount);
       document.getElementById('preview-result-text').innerHTML =
-        `Preview: Adding <strong>+₱${amount.toLocaleString()}</strong> lowers balance to <strong>${phpPlain(newBal)}</strong>.`;
+        `Preview: Paying <strong>+${pesoSign(amount)}</strong> lowers balance to <strong>${phpPlain(newBal)}</strong>.`;
       document.getElementById('preview-result-box').classList.remove('hidden');
       renderJourneyProgress(amount);
     }
 
+    function toggleSchedulePreview(mode, cardId) {
+      if (activePreviewKey === cardId) {
+        clearExtraPreview();
+        return;
+      }
+      const b = getDealerSelectedBorrower();
+      const amt = mode === 'monthly' ? Math.round(b.semiDue * 2 * 100) / 100 : b.semiDue;
+      const label = mode === 'monthly' ? 'Monthly (2 Cutoffs)' : 'Semi-Monthly (1 Cutoff)';
+      activePreviewExtra = amt;
+      activePreviewKey = cardId;
+      highlightPreviewCard(cardId);
+
+      const newBal = Math.max(0, b.outstanding - amt);
+      document.getElementById('preview-result-text').innerHTML =
+        `Preview (${label}): <strong>+${pesoSign(amt)}</strong> lowers balance to <strong>${phpPlain(newBal)}</strong>.`;
+      document.getElementById('preview-result-box').classList.remove('hidden');
+      renderJourneyProgress(amt);
+    }
+
+    function highlightPreviewCard(cardId) {
+      document.querySelectorAll('.prev-card').forEach(c => {
+        const isSched = c.id === 'prev-semi' || c.id === 'prev-monthly';
+        c.className = isSched
+          ? 'prev-card p-2.5 rounded-2xl border border-slate-200 bg-[#F4F6F6]/70 hover:border-slate-300 text-center transition-all'
+          : 'prev-card p-2 rounded-2xl border border-slate-200 bg-white hover:border-slate-300 text-center transition-all';
+      });
+      const el = document.getElementById(cardId);
+      if (el) {
+        el.className = 'prev-card p-2.5 rounded-2xl border-2 border-[#0E7C7B] bg-teal-50/40 text-center transition-all';
+      }
+      document.getElementById('clear-preview-btn').classList.remove('hidden');
+    }
+
     function clearExtraPreview() {
       activePreviewExtra = 0;
+      activePreviewKey = '';
       document.querySelectorAll('.prev-card').forEach(c => {
-        c.className = 'prev-card p-2.5 rounded-2xl border border-slate-200 bg-white hover:border-slate-300 text-center transition-all';
+        const isSched = c.id === 'prev-semi' || c.id === 'prev-monthly';
+        c.className = isSched
+          ? 'prev-card p-2.5 rounded-2xl border border-slate-200 bg-[#F4F6F6]/70 hover:border-slate-300 text-center transition-all'
+          : 'prev-card p-2 rounded-2xl border border-slate-200 bg-white hover:border-slate-300 text-center transition-all';
       });
       document.getElementById('clear-preview-btn').classList.add('hidden');
       document.getElementById('preview-result-box').classList.add('hidden');
@@ -1228,8 +1309,13 @@
     }
 
     function payPreviewedAmount() {
-      const amt = activePreviewExtra || 500;
-      openPayModal('BPI Savings Debit', amt);
+      if (activePreviewKey === 'prev-semi') {
+        openPayModal('BPI Savings Debit', 'semi');
+      } else if (activePreviewKey === 'prev-monthly') {
+        openPayModal('BPI Savings Debit', 'monthly');
+      } else {
+        openPayModal('BPI Savings Debit', activePreviewExtra || 'semi');
+      }
     }
 
     // Location-Aware Officer & Relief Plan Modal
@@ -1249,8 +1335,8 @@
         bodyEl.innerHTML = `
           <p>Assigned Regional Officer (${b.location}): <strong>${officerFullName}</strong></p>
           <div class="p-3 rounded-xl bg-[#F4F6F6] space-y-1.5">
-            <p class="font-extrabold text-[#0E7C7B]">1. Daily Micro-Payment Arrangement</p>
-            <p class="text-[11px] text-[#5F6D6E]">Pay ₱250, ₱500, or ₱1,000 whenever you earn daily income toward your ${phpPlain(b.semiDue)} cutoff without penalty lock-in.</p>
+            <p class="font-extrabold text-[#0E7C7B]">1. Flexible Cadence (Daily, Semi-Monthly, or Monthly)</p>
+            <p class="text-[11px] text-[#5F6D6E]">Switch freely between ₱250–₱1,000 daily top-ups, ${phpPlain(b.semiDue)} semi-monthly cutoffs, or ${phpPlain(b.semiDue * 2)} full monthly payments.</p>
           </div>
           <div class="p-3 rounded-xl bg-[#F4F6F6] space-y-1.5">
             <p class="font-extrabold text-[#1D292A]">2. Cutoff Due Date Alignment</p>
@@ -1301,18 +1387,25 @@
       document.getElementById('modal-borrower-name').textContent = `${b.name} (${b.id})`;
       document.getElementById('gcash-ref-acct').textContent = acctNum;
       document.getElementById('bills-ref-acct').textContent = acctNum;
-      document.getElementById('preset-cutoff-val').textContent = '₱' + Math.round(b.semiDue).toLocaleString();
+      document.getElementById('preset-semi-val').textContent = pesoSign(b.semiDue);
+      document.getElementById('preset-monthly-val').textContent = pesoSign(b.semiDue * 2);
       updateDepositDropdown();
 
       if (channel) selectChannel(channel);
-      if (customAmt === 250) pickCustomerPreset(250, 'preset-250');
-      else if (customAmt === 1000) pickCustomerPreset(1000, 'preset-1000');
-      else if (customAmt && customAmt !== 500) {
+      if (customAmt === 'semi' || !customAmt) {
+        pickCustomerSchedule('semi');
+      } else if (customAmt === 'monthly') {
+        pickCustomerSchedule('monthly');
+      } else if (customAmt === 250) {
+        pickCustomerPreset(250, 'preset-250');
+      } else if (customAmt === 500) {
+        pickCustomerPreset(500, 'preset-500');
+      } else if (customAmt === 1000) {
+        pickCustomerPreset(1000, 'preset-1000');
+      } else {
         clearPresetHighlights();
         document.getElementById('cust-pay-amount').value = Number(customAmt).toFixed(2);
         refreshConfirmBtnLabel();
-      } else {
-        pickCustomerPreset(500, 'preset-500');
       }
 
       updateNetworkUI();
@@ -1338,9 +1431,13 @@
       refreshConfirmBtnLabel();
     }
 
-    function pickCustomerCutoff() {
+    function pickCustomerSchedule(mode) {
       const b = getDealerSelectedBorrower();
-      pickCustomerPreset(b.semiDue, 'preset-cutoff');
+      if (mode === 'monthly') {
+        pickCustomerPreset(Math.round(b.semiDue * 2 * 100) / 100, 'preset-monthly');
+      } else {
+        pickCustomerPreset(b.semiDue, 'preset-semi');
+      }
     }
 
     function refreshConfirmBtnLabel() {
@@ -1409,12 +1506,17 @@
       };
       const ref = (prefixMap[selectedChannel] || 'BPI-') + Math.floor(10000 + Math.random() * 89999);
 
+      let cadenceTag = 'Custom';
+      if (Math.abs(amt - target.semiDue * 2) < 1) cadenceTag = 'Monthly';
+      else if (Math.abs(amt - target.semiDue) < 1) cadenceTag = 'Semi-Monthly';
+      else if (amt <= 1000) cadenceTag = 'Daily';
+
       target.outstanding = Math.max(0, Math.round((target.outstanding - amt) * 100) / 100);
       if (amt >= target.semiDue * 0.85) {
         target.daysLate = 0;
         target.risk = 'Low Risk';
       }
-      target.notes = `Paid ${phpPlain(amt)} via ${channelLabel} (${ref})`;
+      target.notes = `Paid ${phpPlain(amt)} (${cadenceTag}) via ${channelLabel} (${ref})`;
       saveSharedBorrowers(list);
 
       const logs = getSharedLogs();
@@ -1422,7 +1524,7 @@
         ref,
         borrowerId: target.id,
         buyer: target.name,
-        dealer: `${target.dealer} (${channelLabel})`,
+        dealer: `${target.dealer} (${channelLabel} • ${cadenceTag})`,
         location: target.location,
         amount: amt,
         remainingAfter: target.outstanding,
@@ -1432,7 +1534,7 @@
 
       clearExtraPreview();
       closePayModal();
-      showToast(`Posted ${phpPlain(amt)} via ${channelLabel}! Ref: ${ref}`);
+      showToast(`Posted ${phpPlain(amt)} (${cadenceTag})! Ref: ${ref}`);
       renderCustomerApp();
     }
 
@@ -1481,14 +1583,40 @@
       }
     }
 
+    function setSimCadence(mode) {
+      simCadence = mode;
+      ['daily', 'semi', 'monthly'].forEach(m => {
+        document.getElementById('sim-mode-' + m).className = (m === mode)
+          ? 'py-2 rounded-xl border-2 border-[#C8102E] bg-rose-50/40 text-xs font-extrabold text-[#C8102E]'
+          : 'py-2 rounded-xl border border-slate-200 bg-[#F4F6F6] text-xs font-bold text-[#5F6D6E]';
+      });
+      const slider = document.getElementById('sim-daily-slider');
+      const ticks = document.getElementById('sim-ticks');
+      if (mode === 'daily') {
+        slider.max = 1000; slider.step = 50; slider.value = 250;
+        document.getElementById('sim-slider-label').textContent = 'Extra Daily Contribution';
+        ticks.innerHTML = '<span>₱0</span><span>₱250</span><span>₱500</span><span>₱1,000</span>';
+      } else if (mode === 'semi') {
+        slider.max = 6000; slider.step = 250; slider.value = 1500;
+        document.getElementById('sim-slider-label').textContent = 'Extra Semi-Monthly Contribution';
+        ticks.innerHTML = '<span>₱0</span><span>₱1,500</span><span>₱3,000</span><span>₱6,000</span>';
+      } else {
+        slider.max = 12000; slider.step = 500; slider.value = 3000;
+        document.getElementById('sim-slider-label').textContent = 'Extra Monthly Contribution';
+        ticks.innerHTML = '<span>₱0</span><span>₱3,000</span><span>₱6,000</span><span>₱12,000</span>';
+      }
+      updatePayoffSimulator();
+    }
+
     function updatePayoffSimulator() {
       const b = getDealerSelectedBorrower();
-      const extraDaily = Number(document.getElementById('sim-daily-slider').value) || 0;
-      document.getElementById('sim-daily-val').textContent = `₱${extraDaily.toLocaleString()} / day`;
+      const val = Number(document.getElementById('sim-daily-slider').value) || 0;
+      const suffix = simCadence === 'daily' ? '/ day' : (simCadence === 'semi' ? '/ cutoff' : '/ month');
+      document.getElementById('sim-daily-val').textContent = `₱${val.toLocaleString()} ${suffix}`;
 
+      const extraPerCutoff = simCadence === 'daily' ? val * 15 : (simCadence === 'semi' ? val : val / 2);
       const stdCutoffs = Math.max(1, Math.ceil(b.outstanding / b.semiDue));
-      const boostedCutoffPay = b.semiDue + extraDaily * 15;
-      const fastCutoffs = Math.max(1, Math.ceil(b.outstanding / boostedCutoffPay));
+      const fastCutoffs = Math.max(1, Math.ceil(b.outstanding / (b.semiDue + extraPerCutoff)));
       const monthsSaved = Math.max(0, ((stdCutoffs - fastCutoffs) / 2)).toFixed(1);
 
       document.getElementById('sim-std-cutoffs').textContent = `${stdCutoffs} cutoffs`;
@@ -1505,6 +1633,10 @@
       // Location-based Officer Display
       document.getElementById('officer-branch-label').textContent = `${off.hub} (${b.location})`;
       document.getElementById('officer-name-display').innerHTML = `Officer ${off.first}<br/>${off.last}`;
+
+      // Semi-Monthly & Monthly preview card values
+      document.getElementById('prev-semi-amt').textContent = '+' + pesoSign(b.semiDue);
+      document.getElementById('prev-monthly-amt').textContent = '+' + pesoSign(b.semiDue * 2);
 
       // Top Header & Risk Badge
       document.getElementById('det-loan-id').textContent = b.id;
@@ -1540,6 +1672,7 @@
       const buffer = Math.max(0, b.income - monthlyAmort - 10500);
       document.getElementById('bud-daily-target').textContent = `${phpPlain(dailyTarget)} / day`;
       document.getElementById('bud-income').textContent = phpPlain(b.income);
+      document.getElementById('bud-semi-amort').textContent = phpPlain(b.semiDue);
       document.getElementById('bud-monthly-amort').textContent = phpPlain(monthlyAmort);
       document.getElementById('bud-buffer').textContent = phpPlain(buffer);
 
@@ -1547,7 +1680,7 @@
       document.getElementById('det-holder').textContent = b.name;
       document.getElementById('det-acct-num').textContent = acctNum;
       document.getElementById('ld-total').textContent = phpPlain(b.totalLoan);
-      document.getElementById('ld-semi').textContent = phpPlain(b.semiDue);
+      document.getElementById('ld-semi').textContent = `${pesoSign(b.semiDue)} / ${pesoSign(monthlyAmort)}`;
       document.getElementById('col-unit').textContent = b.unit;
       document.getElementById('col-dealer').textContent = `${b.dealer} (${b.location})`;
 

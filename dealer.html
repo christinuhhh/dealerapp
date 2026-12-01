@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>BPI Motorcycle Dealer App</title>
+  <title>BPI Dealer Partner App — Mobile</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,7 +14,14 @@
         extend: {
           fontFamily: { sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'] },
           colors: {
-            bpi: { red: '#B11116', dark: '#8A0D11', gold: '#D99B26', charcoal: '#232B2E', bg: '#F6F5F3' }
+            bpi: {
+              red: '#C8102E',
+              dark: '#1D292A',
+              muted: '#5F6D6E',
+              teal: '#0E7C7B',
+              bg: '#F4F6F6',
+              pill: '#324143'
+            }
           }
         }
       }
@@ -26,292 +33,273 @@
       max-width: 430px;
       min-height: 100vh;
       margin: 0 auto;
-      background: #F6F5F3;
+      background: #F4F6F6;
       position: relative;
-      padding-bottom: 84px;
+      padding-bottom: 92px;
       box-shadow: 0 25px 60px rgba(0,0,0,0.55);
     }
-    .bpi-card {
+    .bpi-surface {
       background: #FFFFFF;
-      border-radius: 16px;
-      box-shadow: 0 2px 10px rgba(35, 43, 46, 0.05);
-      border: 1px solid rgba(226, 232, 240, 0.85);
-    }
-    input:disabled, select:disabled, button:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
+      border-radius: 18px;
+      box-shadow: 0 3px 14px rgba(29, 41, 42, 0.05);
     }
   </style>
 </head>
-<body class="font-sans text-[#232B2E] antialiased">
+<body class="font-sans text-[#1D292A] antialiased">
 
   <div class="device-shell overflow-x-hidden">
     <!-- Toast -->
-    <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[90] hidden max-w-[380px] w-[90%] bg-[#232B2E] text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2">
-      <span class="w-2 h-2 rounded-full bg-[#D99B26] shrink-0"></span>
-      <span id="toast-msg">Saved</span>
+    <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[90] hidden max-w-[380px] w-[90%] bg-[#1D292A] text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+      <span id="toast-msg">Updated</span>
+    </div>
+
+    <!-- DEMO DISCLAIMER & APP SWITCHER BAR -->
+    <div class="bg-[#1D292A] text-white px-4 py-2.5 border-b border-slate-700 space-y-1.5">
+      <div class="flex items-center justify-between">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Prototype Demo Controls</span>
+        <span class="text-[10px] text-slate-300">Dealer Partner App</span>
+      </div>
+      <div class="grid grid-cols-2 gap-1.5">
+        <a href="customer.html" class="py-1.5 px-2 rounded-lg bg-white/10 hover:bg-white/20 text-center text-[10px] font-bold text-white transition-colors">
+          BPI Customer View (Demo) &rarr;
+        </a>
+        <a href="dashboard.html" class="py-1.5 px-2 rounded-lg bg-white/10 hover:bg-white/20 text-center text-[10px] font-bold text-white transition-colors">
+          RLG Dashboard (Demo) &rarr;
+        </a>
+      </div>
+      <p class="text-[10px] text-slate-300 leading-snug">
+        <strong class="text-amber-300">Disclaimer:</strong> The Customer View &amp; RLG Dashboard buttons are strictly for demo purposes and will not appear in the actual plan where all apps are separated.
+      </p>
     </div>
 
     <!-- Header -->
-    <header class="bg-gradient-to-br from-[#B11116] to-[#8A0D11] text-white px-5 pt-5 pb-4 rounded-b-3xl shadow-md space-y-2.5">
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-white text-[#B11116] font-extrabold text-sm flex items-center justify-center tracking-tighter shrink-0">
-            BPI
-          </div>
-          <div>
-            <p class="text-[10px] font-bold uppercase tracking-wider text-[#FDE68A]">Dealer Portal (<span id="hdr-total-count">100</span> Accts)</p>
-            <h1 class="text-sm font-bold leading-tight">Motorcycle Loan &amp; Pay</h1>
-          </div>
+    <header class="px-5 pt-4 pb-3 flex items-center justify-between">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-[#C8102E] text-white font-extrabold text-[10px] tracking-wider">BPI</span>
+          <span class="text-[11px] font-bold text-[#5F6D6E]">Dealer Partner Portal</span>
         </div>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <a href="customer.html" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-[10px] font-bold transition-colors">
-            Customer App
-          </a>
-          <a href="dashboard.html" class="px-2.5 py-1.5 rounded-xl bg-[#D99B26] hover:bg-amber-400 text-[#232B2E] text-[10px] font-extrabold shadow-sm transition-colors">
-            Dashboard &rarr;
-          </a>
-        </div>
+        <h1 class="text-lg font-extrabold text-[#1D292A] mt-0.5">Dealer Loan &amp; OTC Desk</h1>
       </div>
-      <p class="text-[10px] text-rose-100/90 leading-snug">
-        <strong class="text-[#FDE68A]">Demo Note:</strong> Customer App &amp; Dashboard links are for prototype navigation only; in production, all apps are separated. Selecting a borrower here sets the active Customer App view.
-      </p>
+      <select id="dealer-branch-select" onchange="filterDealerList()" class="rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-[#1D292A]">
+        <option value="ALL">All Partner Branches</option>
+        <option value="Motortrade">Motortrade</option>
+        <option value="Wheeltek">Wheeltek</option>
+        <option value="Desmark">Desmark</option>
+        <option value="Motorcentral">Motorcentral</option>
+      </select>
     </header>
 
-    <!-- TAB 1: LOAN CALCULATOR -->
-    <main id="view-calc" class="px-5 pt-4 space-y-4">
-      <div class="bpi-card p-4 space-y-3.5">
+    <!-- Active Synced Borrower Banner -->
+    <div class="px-5 mb-3">
+      <div class="p-3 rounded-2xl bg-[#1D292A] text-white flex items-center justify-between gap-2">
+        <div>
+          <p class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Active Customer Synced to BPI App</p>
+          <p id="active-sync-banner" class="text-xs font-extrabold mt-0.5">Carlo Mendoza (LN-2026-9001)</p>
+        </div>
+        <a href="customer.html" class="px-2.5 py-1.5 rounded-xl bg-[#0E7C7B] text-white text-[10px] font-bold shrink-0">
+          Open in BPI App
+        </a>
+      </div>
+    </div>
 
-        <!-- Repeat Client Search Box -->
-        <div class="relative">
-          <div class="flex items-center justify-between mb-1">
-            <label for="repeat-search" class="text-[10px] font-bold uppercase tracking-wider text-[#B11116]">Repeat Client? Search Borrowers</label>
-            <span id="search-match-pill" class="text-[10px] font-bold text-slate-400">Sets Customer View</span>
-          </div>
-          <input id="repeat-search" type="text" oninput="searchRepeatClient()" onfocus="searchRepeatClient()" placeholder="Search borrower (e.g. James Harden, Carlo, 9041)..." class="w-full rounded-xl border border-slate-300 bg-[#F6F5F3] px-3 py-2 text-xs font-semibold text-[#232B2E] focus:outline-none focus:border-[#B11116]" />
-          <div id="repeat-results" class="hidden absolute left-0 right-0 mt-1 bg-white rounded-xl border border-slate-300 shadow-xl z-50 max-h-52 overflow-y-auto divide-y divide-slate-100"></div>
+    <!-- =============================================================== -->
+    <!-- TAB 1: OTC PAYMENT DESK (DAILY, SEMI-MONTHLY, MONTHLY & CUSTOM) -->
+    <!-- =============================================================== -->
+    <div id="dtab-otc" class="px-5 space-y-4">
+      <!-- Borrower Search & Selector -->
+      <div class="bpi-surface p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-extrabold text-[#1D292A]">1. Select Borrower Account</h2>
+          <span id="dealer-count-badge" class="text-[11px] font-bold text-[#0E7C7B]">100 accounts</span>
         </div>
 
-        <!-- Lock Banner + New Loan Reset Button -->
-        <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
-          <span id="client-status-badge" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
-            New Borrower Application
-          </span>
-          <button type="button" onclick="startNewBorrowerMode()" id="btn-new-loan" class="px-2.5 py-1 rounded-lg bg-[#232B2E] hover:bg-slate-700 text-white text-[10px] font-bold transition-colors">
-            + New Loan
-          </button>
-        </div>
+        <input id="dealer-search" type="text" oninput="filterDealerList()" placeholder="Search borrower name, Loan ID, or city..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium" />
 
-        <div id="repeat-lock-banner" class="hidden p-2.5 rounded-xl bg-slate-100 border border-slate-200 text-[11px] text-slate-600 flex items-center justify-between gap-2">
-          <span>&#128274; <strong>Contract Locked:</strong> Loan terms are already set. Proceed to payment below.</span>
-        </div>
-
-        <div class="space-y-3">
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label for="buyer-name" class="block text-[10px] font-bold text-slate-500 mb-1">Full Name</label>
-              <input id="buyer-name" type="text" placeholder="Type full name..." oninput="onBuyerNameTyped()" class="loan-lockable w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold text-[#232B2E] focus:outline-none focus:border-[#B11116]" />
-            </div>
-            <div>
-              <label for="buyer-city" class="block text-[10px] font-bold text-slate-500 mb-1">City / Location</label>
-              <select id="buyer-city" class="loan-lockable w-full rounded-xl border border-slate-300 bg-[#F6F5F3] px-2.5 py-2 text-xs font-bold text-[#232B2E]">
-                <option value="Makati">Makati</option>
-                <option value="Quezon City">Quezon City</option>
-                <option value="Taguig">Taguig</option>
-                <option value="Pasig">Pasig</option>
-                <option value="Caloocan">Caloocan</option>
-                <option value="Cebu">Cebu</option>
-                <option value="Davao">Davao</option>
-                <option value="Iloilo">Iloilo</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label for="dealer-branch" class="block text-[10px] font-bold text-slate-500 mb-1">Dealer Partner</label>
-              <select id="dealer-branch" class="loan-lockable w-full rounded-xl border border-slate-300 bg-[#F6F5F3] px-2.5 py-2 text-xs font-bold text-[#232B2E]">
-                <option value="Motortrade">Motortrade</option>
-                <option value="Wheeltek">Wheeltek</option>
-                <option value="Desmark">Desmark</option>
-                <option value="Motorcentral">Motorcentral</option>
-              </select>
-            </div>
-            <div>
-              <label for="buyer-inc" class="block text-[10px] font-bold text-slate-500 mb-1">Monthly Income (₱)</label>
-              <input id="buyer-inc" type="number" value="32000" step="500" oninput="recalc()" class="loan-lockable w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold text-[#232B2E]" />
-            </div>
-          </div>
-
-          <div>
-            <label for="moto-model" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Motorcycle Model</label>
-            <select id="moto-model" onchange="selectUnit()" class="loan-lockable w-full rounded-xl border border-slate-300 bg-[#F6F5F3] px-3 py-2.5 text-xs font-bold text-[#232B2E]">
-              <option value="155900" data-name="Yamaha NMAX 155 ABS">Yamaha NMAX 155 ABS — ₱155,900</option>
-              <option value="125900" data-name="Yamaha Aerox 155">Yamaha Aerox 155 — ₱125,900</option>
-              <option value="166900" data-name="Honda ADV 160">Honda ADV 160 — ₱166,900</option>
-              <option value="133900" data-name="Honda PCX 160 ABS">Honda PCX 160 ABS — ₱133,900</option>
-              <option value="81900" data-name="Honda Click 125i">Honda Click 125i — ₱81,900</option>
-              <option value="121900" data-name="Suzuki Raider R150 Fi">Suzuki Raider R150 Fi — ₱121,900</option>
-              <option value="199900" data-name="Kawasaki Dominar 400">Kawasaki Dominar 400 — ₱199,900</option>
-            </select>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label for="moto-srp" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Unit SRP (₱)</label>
-              <input id="moto-srp" type="number" value="155900" step="1000" oninput="recalc()" class="loan-lockable w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold text-[#232B2E]" />
-            </div>
-            <div>
-              <label for="dp-pct" class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Downpayment</label>
-              <select id="dp-pct" onchange="recalc()" class="loan-lockable w-full rounded-xl border border-slate-300 bg-[#F6F5F3] px-3 py-2 text-xs font-bold text-[#232B2E]">
-                <option value="15">15% Down</option>
-                <option value="20" selected>20% Down (Std)</option>
-                <option value="30">30% Down</option>
-                <option value="40">40% Down</option>
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <span class="text-[10px] font-bold text-slate-500 uppercase">Loan Term</span>
-              <span id="qual-pill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Qualified</span>
-            </div>
-            <div class="grid grid-cols-3 gap-2">
-              <button type="button" onclick="setTerm(12)" id="term-12" class="loan-lockable py-2 rounded-xl text-xs font-semibold bg-[#F6F5F3] text-[#232B2E] border border-slate-200">12 Mos</button>
-              <button type="button" onclick="setTerm(24)" id="term-24" class="loan-lockable py-2 rounded-xl text-xs font-bold bg-[#B11116] text-white">24 Mos</button>
-              <button type="button" onclick="setTerm(36)" id="term-36" class="loan-lockable py-2 rounded-xl text-xs font-semibold bg-[#F6F5F3] text-[#232B2E] border border-slate-200">36 Mos</button>
-            </div>
-          </div>
-        </div>
+        <div id="dealer-borrower-list" class="max-h-56 overflow-y-auto space-y-2 pr-1"></div>
       </div>
 
-      <!-- Quote Summary & Proceed CTA -->
-      <div class="rounded-2xl bg-[#232B2E] text-white p-5 space-y-3.5 shadow-md">
+      <!-- Record Daily / Semi-Monthly / Monthly OTC Payment Form -->
+      <form onsubmit="submitDealerPayment(event)" class="bpi-surface p-4 space-y-3">
         <div class="flex items-center justify-between">
           <div>
-            <p class="text-[10px] font-bold uppercase tracking-wider text-[#FDE68A]">BPI Loan Summary</p>
-            <h2 id="out-unit" class="text-sm font-bold mt-0.5">Yamaha NMAX 155 ABS</h2>
+            <p class="text-[10px] font-bold uppercase tracking-wider text-[#0E7C7B]">2. Record Over-The-Counter Payment</p>
+            <h3 id="otc-selected-name" class="text-base font-extrabold text-[#1D292A]">Carlo Mendoza</h3>
           </div>
-          <span id="out-dp" class="text-xs font-bold text-slate-300">DP: ₱31,180</span>
+          <span id="otc-risk-pill" class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">Low Risk</span>
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
-          <div class="p-3 rounded-xl bg-white/10">
-            <p class="text-[10px] text-slate-300">Semi-Monthly Due</p>
-            <p id="out-semi" class="text-lg font-extrabold text-white mt-0.5">₱3,040.00</p>
-            <p class="text-[10px] text-[#FDE68A]">15th &amp; 30th</p>
-          </div>
-          <div class="p-3 rounded-xl bg-white/10">
-            <p class="text-[10px] text-slate-300">Monthly Equivalent</p>
-            <p id="out-monthly" class="text-lg font-extrabold text-emerald-300 mt-0.5">₱6,080.00</p>
-            <p id="out-term-label" class="text-[10px] text-slate-300">24 Months (48 Cutoffs)</p>
-          </div>
-        </div>
-
-        <button onclick="saveOrProceedToJourney()" id="btn-save-proceed" class="w-full py-3 rounded-xl bg-[#B11116] hover:bg-[#8A0D11] text-white font-bold text-xs shadow-xs transition-colors">
-          Proceed to Loan Payment &rarr;
-        </button>
-      </div>
-    </main>
-
-    <!-- TAB 2: CUSTOMER JOURNEY + LOG PAYMENT -->
-    <main id="view-journey" class="hidden px-5 pt-4 space-y-4">
-      <div class="bpi-card p-3 space-y-1.5 relative">
-        <label for="journey-search" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Switch Borrower (Also Updates Customer App)</label>
-        <input id="journey-search" type="text" oninput="searchJourneyClient()" onfocus="searchJourneyClient()" placeholder="Search borrower name or ID..." class="w-full rounded-xl border border-slate-300 bg-[#F6F5F3] px-3 py-2 text-xs font-semibold text-[#232B2E]" />
-        <div id="journey-results" class="hidden absolute left-3 right-3 mt-1 bg-white rounded-xl border border-slate-300 shadow-xl z-50 max-h-48 overflow-y-auto divide-y divide-slate-100"></div>
-      </div>
-
-      <div class="bpi-card p-4 space-y-3.5">
-        <div class="flex items-center justify-between gap-2">
+        <div class="p-3 rounded-xl bg-[#F4F6F6] grid grid-cols-3 gap-2 text-xs">
           <div>
-            <p id="j-loan-id" class="text-[10px] font-mono font-bold uppercase tracking-wider text-[#B11116]">LN-2026-9001</p>
-            <h2 id="j-buyer-title" class="text-base font-bold text-[#232B2E]">Carlo Mendoza</h2>
-            <p id="j-sub-info" class="text-[11px] text-slate-500">Yamaha NMAX 155 ABS &bull; Makati</p>
+            <span class="text-[#5F6D6E] text-[10px] block">Semi-Monthly</span>
+            <strong id="otc-semi-due" class="text-[#1D292A]">PHP 3,040.00</strong>
           </div>
-          <span id="j-pct-badge" class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-extrabold shrink-0">25% Paid</span>
+          <div>
+            <span class="text-[#5F6D6E] text-[10px] block">Full Monthly</span>
+            <strong id="otc-monthly-due" class="text-[#C8102E]">PHP 6,080.00</strong>
+          </div>
+          <div class="text-right">
+            <span class="text-[#5F6D6E] text-[10px] block">Balance</span>
+            <strong id="otc-remaining" class="text-[#0E7C7B]">PHP 108,810.00</strong>
+          </div>
+        </div>
+
+        <!-- Quick Presets: Small Daily (₱250, ₱500, ₱1,000), Semi-Monthly & Monthly -->
+        <div class="space-y-1.5">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-[#5F6D6E]">Quick Select: Daily, Semi-Monthly, or Monthly</p>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" onclick="setDealerAmount(250)" class="py-2 rounded-xl border border-slate-200 bg-[#F4F6F6] hover:border-[#0E7C7B] text-center">
+              <span class="block text-[9px] font-bold text-[#5F6D6E]">Daily Small</span>
+              <strong class="text-xs font-extrabold text-[#1D292A]">₱250</strong>
+            </button>
+            <button type="button" onclick="setDealerAmount(500)" class="py-2 rounded-xl border border-slate-200 bg-[#F4F6F6] hover:border-[#0E7C7B] text-center">
+              <span class="block text-[9px] font-bold text-[#5F6D6E]">Daily</span>
+              <strong class="text-xs font-extrabold text-[#1D292A]">₱500</strong>
+            </button>
+            <button type="button" onclick="setDealerAmount(1000)" class="py-2 rounded-xl border border-slate-200 bg-[#F4F6F6] hover:border-[#0E7C7B] text-center">
+              <span class="block text-[9px] font-bold text-[#5F6D6E]">Daily / Extra</span>
+              <strong class="text-xs font-extrabold text-[#1D292A]">₱1,000</strong>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" onclick="setDealerPreset('semi')" class="py-2 px-2 rounded-xl border border-teal-200 bg-teal-50/70 hover:bg-teal-100/70 text-center">
+              <span class="block text-[9px] font-extrabold text-[#0E7C7B]">Semi-Monthly (1 Cutoff)</span>
+              <strong id="btn-semi-label" class="text-xs font-extrabold text-[#1D292A]">PHP 3,040.00</strong>
+            </button>
+            <button type="button" onclick="setDealerPreset('monthly')" class="py-2 px-2 rounded-xl border border-rose-200 bg-rose-50/70 hover:bg-rose-100/70 text-center">
+              <span class="block text-[9px] font-extrabold text-[#C8102E]">Monthly (2 Cutoffs)</span>
+              <strong id="btn-monthly-label" class="text-xs font-extrabold text-[#1D292A]">PHP 6,080.00</strong>
+            </button>
+          </div>
         </div>
 
         <div>
-          <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-            <div id="j-progress-bar" class="h-full bg-[#B11116] rounded-full transition-all duration-300" style="width: 25%;"></div>
-          </div>
-          <div class="flex justify-between text-[11px] text-slate-600 mt-1.5 font-semibold">
-            <span>Total Paid: <strong id="j-total-paid" class="text-emerald-700">₱36,270.00</strong></span>
-            <span>Balance: <strong id="j-balance" class="text-[#232B2E]">₱108,810.00</strong></span>
-          </div>
+          <label class="block text-[11px] font-bold text-[#5F6D6E] mb-1">Cash / OTC Amount Received (PHP)</label>
+          <input id="otc-amount" type="number" step="0.01" required placeholder="Enter daily, semi-monthly, monthly, or custom amount..." class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-extrabold text-[#1D292A]" />
         </div>
 
-        <div id="j-steps-container" class="space-y-2 pt-1"></div>
-      </div>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-[#C8102E] hover:bg-red-800 text-white font-bold text-xs shadow-sm transition-colors">
+          Post Payment &amp; Sync to Customer &amp; RLG
+        </button>
+      </form>
 
-<!-- RECORD PAYMENT CARD -->
-      <div class="bpi-card p-4 border-l-4 border-l-[#D99B26] space-y-3">
+      <!-- Recent Dealer OTC Receipts -->
+      <div class="bpi-surface p-4 space-y-2.5">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#5F6D6E]">Recent Synced Receipts</h3>
+        <div id="dealer-receipts-feed" class="space-y-2 text-xs"></div>
+      </div>
+    </div>
+
+    <!-- =============================================================== -->
+    <!-- TAB 2: NEW LOAN APPLICATION & QUICK ESTIMATOR                   -->
+    <!-- =============================================================== -->
+    <div id="dtab-apply" class="hidden px-5 space-y-4">
+      <form onsubmit="submitNewLoanApplication(event)" class="bpi-surface p-4 space-y-3">
         <div>
-          <div class="flex items-center justify-between">
-            <p class="text-[10px] font-bold uppercase tracking-wider text-amber-800">Paid Through Dealer</p>
-            <span class="text-[10px] font-bold text-emerald-700">Flexible Daily / Cutoff</span>
+          <p class="text-[10px] font-bold uppercase tracking-wider text-[#C8102E]">BPI Motorcycle Loan Origination</p>
+          <h2 class="text-base font-extrabold text-[#1D292A]">New Buyer Application</h2>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-bold text-[#5F6D6E] mb-1">Buyer Full Name</label>
+            <input id="new-name" type="text" required placeholder="e.g., Marco Reyes" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
           </div>
-          <h3 class="text-sm font-bold text-[#232B2E]">Record Payment for <span id="pay-target-name" class="text-[#B11116]">Carlo Mendoza</span></h3>
-          <p class="text-[11px] text-slate-500">Pick a daily preset (₱250, ₱500, ₱1,000), cutoff due, or type any amount.</p>
-        </div>
-
-        <!-- Daily Presets Row -->
-        <div class="grid grid-cols-4 gap-1.5">
-          <button type="button" onclick="pickDailyDealerPreset(250, 'opt-d250')" id="opt-d250" class="pay-opt p-2 rounded-xl border border-slate-200 bg-[#F6F5F3] text-center">
-            <span class="block text-[9px] font-bold text-slate-500">Daily</span>
-            <strong class="text-xs font-extrabold text-[#232B2E]">₱250</strong>
-          </button>
-
-          <button type="button" onclick="pickDailyDealerPreset(500, 'opt-d500')" id="opt-d500" class="pay-opt p-2 rounded-xl border border-[#B11116] bg-rose-50/60 text-center">
-            <span class="block text-[9px] font-bold text-[#B11116]">Daily</span>
-            <strong class="text-xs font-extrabold text-[#232B2E]">₱500</strong>
-          </button>
-
-          <button type="button" onclick="pickDailyDealerPreset(1000, 'opt-d1000')" id="opt-d1000" class="pay-opt p-2 rounded-xl border border-slate-200 bg-[#F6F5F3] text-center">
-            <span class="block text-[9px] font-bold text-slate-500">Daily</span>
-            <strong class="text-xs font-extrabold text-[#232B2E]">₱1,000</strong>
-          </button>
-
-          <button type="button" onclick="pickPaymentOption('semi')" id="opt-semi" class="pay-opt p-2 rounded-xl border border-slate-200 bg-[#F6F5F3] text-center">
-            <span class="block text-[9px] font-bold text-slate-500">1 Cutoff</span>
-            <strong id="opt-semi-val" class="text-xs font-extrabold text-[#232B2E]">₱3,040</strong>
-          </button>
-        </div>
-
-        <div class="flex gap-2">
-          <div class="relative flex-1">
-            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-extrabold text-slate-400">₱</span>
-            <input id="custom-pay-input" type="number" step="0.01" value="500.00" oninput="clearOptionHighlight()" placeholder="Enter any amount..." class="w-full rounded-xl border border-slate-300 pl-7 pr-3 py-2.5 text-sm font-extrabold text-[#232B2E] focus:outline-none focus:border-[#B11116]" />
+          <div>
+            <label class="block text-[11px] font-bold text-[#5F6D6E] mb-1">City / Branch</label>
+            <select id="new-location" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold">
+              <option value="Makati">Makati</option>
+              <option value="Quezon City">Quezon City</option>
+              <option value="Taguig">Taguig</option>
+              <option value="Pasig">Pasig</option>
+              <option value="Caloocan">Caloocan</option>
+              <option value="Cebu">Cebu</option>
+              <option value="Davao">Davao</option>
+              <option value="Iloilo">Iloilo</option>
+            </select>
           </div>
-          <button type="button" onclick="recordDealerPayment()" class="px-4 py-2.5 rounded-xl bg-[#B11116] hover:bg-[#8A0D11] text-white font-bold text-xs shrink-0 shadow-xs">
-            Record Paid
-          </button>
         </div>
 
-        <div id="payment-log-box" class="hidden pt-2 border-t border-slate-100 space-y-1.5">
-          <div class="flex items-center justify-between">
-            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Recent Dealer Payments Synced</p>
-            <div class="space-x-2">
-              <a href="customer.html" class="text-[10px] font-bold text-slate-600 underline">Customer View</a>
-              <a href="dashboard.html" class="text-[10px] font-bold text-[#B11116] underline">Dashboard &rarr;</a>
-            </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-bold text-[#5F6D6E] mb-1">Servicing Dealer</label>
+            <select id="new-dealer" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold">
+              <option value="Motortrade">Motortrade</option>
+              <option value="Wheeltek">Wheeltek</option>
+              <option value="Desmark">Desmark</option>
+              <option value="Motorcentral">Motorcentral</option>
+            </select>
           </div>
-          <div id="payment-log-list" class="space-y-1.5"></div>
+          <div>
+            <label class="block text-[11px] font-bold text-[#5F6D6E] mb-1">Net Monthly Income</label>
+            <input id="new-income" type="number" required value="25000" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+          </div>
         </div>
-      </div>
-    </main>
+
+        <div>
+          <label class="block text-[11px] font-bold text-[#5F6D6E] mb-1">Motorcycle Unit &amp; SRP</label>
+          <select id="new-unit" onchange="recalcDealerQuote()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold">
+            <option value="Yamaha NMAX 155 ABS|155900">Yamaha NMAX 155 ABS — PHP 155,900</option>
+            <option value="Yamaha Aerox 155|125900">Yamaha Aerox 155 — PHP 125,900</option>
+            <option value="Honda ADV 160|166900">Honda ADV 160 — PHP 166,900</option>
+            <option value="Honda PCX 160 ABS|133900">Honda PCX 160 ABS — PHP 133,900</option>
+            <option value="Honda Click 125i|81900">Honda Click 125i — PHP 81,900</option>
+            <option value="Suzuki Raider R150 Fi|121900">Suzuki Raider R150 Fi — PHP 121,900</option>
+            <option value="Kawasaki Dominar 400|199900">Kawasaki Dominar 400 — PHP 199,900</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-bold text-[#5F6D6E] mb-1">Downpayment %</label>
+            <select id="new-dp" onchange="recalcDealerQuote()" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold">
+              <option value="15">15% Downpayment</option>
+              <option value="20" selected>20% Downpayment</option>
+              <option value="30">30% Downpayment</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-[#5F6D6E] mb-1">Term (Months)</label>
+            <select id="new-term" onchange="recalcDealerQuote()" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold">
+              <option value="12">12 Months (24 Cutoffs)</option>
+              <option value="24" selected>24 Months (48 Cutoffs)</option>
+              <option value="36">36 Months (72 Cutoffs)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-[#F4F6F6] space-y-1 text-xs">
+          <div class="flex justify-between">
+            <span class="text-[#5F6D6E]">Downpayment Cash Out:</span>
+            <strong id="q-dp">PHP 31,180.00</strong>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-[#5F6D6E]">Total Contract (17% Add-on + Fees):</span>
+            <strong id="q-total">PHP 157,916.40</strong>
+          </div>
+          <div class="flex justify-between pt-1 border-t border-slate-200">
+            <span class="font-bold text-[#1D292A]">Semi-Monthly / Monthly:</span>
+            <strong id="q-semi" class="text-[#C8102E] text-sm">PHP 3,289.93 / 6,579.85</strong>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-[#0E7C7B] hover:bg-teal-800 text-white font-bold text-xs shadow-sm">
+          Submit &amp; Sync Loan to Customer &amp; RLG
+        </button>
+      </form>
+    </div>
 
     <!-- Bottom Nav -->
-    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white border-t border-slate-200 px-4 py-2.5 flex justify-around items-center z-40">
-      <button onclick="switchTab('calc')" id="nav-calc" class="flex-1 flex flex-col items-center gap-1 text-[#B11116] font-bold text-xs">
-        <span>1. Loan Calculator</span>
-        <span class="nav-line w-14 h-0.5 bg-[#B11116] rounded-full"></span>
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white border-t border-slate-200 px-4 py-2.5 flex items-center justify-around z-40">
+      <button type="button" onclick="switchDealerTab('otc')" id="dnav-otc" class="flex-1 flex flex-col items-center gap-1 text-[#C8102E] font-bold text-xs">
+        <span>OTC &amp; Daily Payments</span>
+        <span class="dnav-bar w-16 h-0.5 bg-[#C8102E] rounded-full"></span>
       </button>
-      <button onclick="switchTab('journey')" id="nav-journey" class="flex-1 flex flex-col items-center gap-1 text-slate-500 font-medium text-xs">
-        <span>2. Customer Journey &amp; Pay</span>
-        <span class="nav-line hidden w-14 h-0.5 bg-[#B11116] rounded-full"></span>
+      <button type="button" onclick="switchDealerTab('apply')" id="dnav-apply" class="flex-1 flex flex-col items-center gap-1 text-[#5F6D6E] font-medium text-xs">
+        <span>New Loan Application</span>
+        <span class="dnav-bar hidden w-16 h-0.5 bg-[#C8102E] rounded-full"></span>
       </button>
     </nav>
   </div>
@@ -391,460 +379,253 @@
 
     function saveSharedBorrowers(list) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-      updateHeaderCounts();
     }
 
     function getSharedLogs() {
       return JSON.parse(localStorage.getItem(LOGS_KEY) || '[]');
     }
 
-    function setActiveCustomerForCustomerApp(id) {
-      localStorage.setItem(ACTIVE_CUSTOMER_KEY, id);
-    }
-
-    let selectedBorrowerId = null;
-    let isRepeatCustomerLocked = false;
-    let termMonths = 24;
-    let semiDue = 3040.00;
-    let monthlyDue = 6080.00;
-    let dpDue = 31180.00;
-
-    const php = (n) => '₱' + Number(n).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-
-    function updateHeaderCounts() {
-      document.getElementById('hdr-total-count').textContent = getSharedBorrowers().length;
-    }
+    const php = (n) => 'PHP ' + Number(n).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
     function showToast(msg) {
       const t = document.getElementById('toast');
       document.getElementById('toast-msg').textContent = msg;
       t.classList.remove('hidden');
-      setTimeout(() => t.classList.add('hidden'), 3400);
+      setTimeout(() => t.classList.add('hidden'), 3200);
     }
 
-    function setLoanFieldsLocked(locked) {
-      isRepeatCustomerLocked = locked;
-      document.querySelectorAll('.loan-lockable').forEach(el => {
-        el.disabled = locked;
-      });
-      document.getElementById('repeat-lock-banner').classList.toggle('hidden', !locked);
-      const dpBtn = document.getElementById('opt-dp');
-      if (dpBtn) dpBtn.disabled = locked;
-    }
+    function switchDealerTab(tab) {
+      document.getElementById('dtab-otc').classList.toggle('hidden', tab !== 'otc');
+      document.getElementById('dtab-apply').classList.toggle('hidden', tab !== 'apply');
 
-    function startNewBorrowerMode() {
-      selectedBorrowerId = null;
-      setLoanFieldsLocked(false);
-
-      document.getElementById('repeat-search').value = '';
-      document.getElementById('buyer-name').value = '';
-      document.getElementById('buyer-city').value = 'Makati';
-      document.getElementById('dealer-branch').value = 'Motortrade';
-      document.getElementById('buyer-inc').value = 32000;
-      document.getElementById('moto-model').selectedIndex = 0;
-      document.getElementById('moto-srp').value = 155900;
-      document.getElementById('dp-pct').value = '20';
-      setTerm(24);
-
-      const badge = document.getElementById('client-status-badge');
-      badge.textContent = 'New Borrower Application';
-      badge.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200';
-      document.getElementById('btn-save-proceed').innerHTML = 'Add Borrower &amp; Sync Customer App &rarr;';
-      document.getElementById('buyer-name').focus();
-      showToast('Unlocked fields for a new motorcycle loan application.');
-    }
-
-    function switchTab(tab) {
-      document.getElementById('view-calc').classList.toggle('hidden', tab !== 'calc');
-      document.getElementById('view-journey').classList.toggle('hidden', tab !== 'journey');
-
-      ['calc', 'journey'].forEach(id => {
-        const btn = document.getElementById('nav-' + id);
-        const line = btn.querySelector('.nav-line');
-        if (id === tab) {
-          btn.className = 'flex-1 flex flex-col items-center gap-1 text-[#B11116] font-bold text-xs';
-          line.classList.remove('hidden');
+      ['otc', 'apply'].forEach(t => {
+        const btn = document.getElementById('dnav-' + t);
+        const bar = btn.querySelector('.dnav-bar');
+        if (t === tab) {
+          btn.className = 'flex-1 flex flex-col items-center gap-1 text-[#C8102E] font-bold text-xs';
+          bar.classList.remove('hidden');
         } else {
-          btn.className = 'flex-1 flex flex-col items-center gap-1 text-slate-500 font-medium text-xs';
-          line.classList.add('hidden');
+          btn.className = 'flex-1 flex flex-col items-center gap-1 text-[#5F6D6E] font-medium text-xs';
+          bar.classList.add('hidden');
         }
       });
-
-      if (tab === 'journey') renderJourney();
     }
 
-    function searchRepeatClient() {
-      const q = document.getElementById('repeat-search').value.trim().toLowerCase();
-      const box = document.getElementById('repeat-results');
-      const all = getSharedBorrowers();
-      const matches = q
-        ? all.filter(b => b.name.toLowerCase().includes(q) || b.id.toLowerCase().includes(q) || b.location.toLowerCase().includes(q))
-        : all.slice(0, 8);
-
-      document.getElementById('search-match-pill').textContent = q ? `${matches.length} found` : `Showing top 8 of ${all.length}`;
-
-      if (matches.length === 0) {
-        box.innerHTML = `<div class="p-3 text-xs text-slate-500">No existing borrower named "<strong>${q}</strong>". Click <strong>+ New Loan</strong> below to register them.</div>`;
-      } else {
-        box.innerHTML = matches.slice(0, 15).map(b => `
-          <button type="button" onclick="selectExistingBorrower('${b.id}')" class="w-full text-left px-3 py-2.5 hover:bg-rose-50/70 flex items-center justify-between gap-2">
-            <div>
-              <p class="text-xs font-bold text-[#232B2E]">${b.name} <span class="font-mono text-[10px] text-slate-400">(${b.id})</span></p>
-              <p class="text-[10px] text-slate-500">${b.unit} &bull; ${b.location}</p>
-            </div>
-            <div class="text-right shrink-0">
-              <span class="block text-[11px] font-extrabold text-[#B11116]">Bal: ${php(b.outstanding)}</span>
-              <span class="text-[10px] font-semibold text-slate-500">Due: ${php(b.semiDue)}</span>
-            </div>
-          </button>
-        `).join('');
-      }
-      box.classList.remove('hidden');
+    function selectActiveBorrower(id) {
+      localStorage.setItem(ACTIVE_CUSTOMER_KEY, id);
+      renderDealerApp();
+      const b = getSharedBorrowers().find(item => item.id === id);
+      if (b) showToast(`Synced ${b.name} (${b.id}) to BPI Customer View`);
     }
 
-    function searchJourneyClient() {
-      const q = document.getElementById('journey-search').value.trim().toLowerCase();
-      const box = document.getElementById('journey-results');
-      const all = getSharedBorrowers();
-      const matches = q
-        ? all.filter(b => b.name.toLowerCase().includes(q) || b.id.toLowerCase().includes(q))
-        : all.slice(0, 8);
-
-      box.innerHTML = matches.slice(0, 15).map(b => `
-        <button type="button" onclick="selectJourneyBorrower('${b.id}')" class="w-full text-left px-3 py-2 hover:bg-rose-50/70 flex items-center justify-between text-xs">
-          <div>
-            <strong class="text-[#232B2E]">${b.name}</strong>
-            <span class="text-[10px] text-slate-400 ml-1">${b.id}</span>
-          </div>
-          <span class="font-bold text-[#B11116]">${php(b.outstanding)}</span>
-        </button>
-      `).join('');
-      box.classList.remove('hidden');
+    function setDealerAmount(amt) {
+      document.getElementById('otc-amount').value = Number(amt).toFixed(2);
     }
 
-    function selectJourneyBorrower(id) {
-      selectExistingBorrower(id);
-      document.getElementById('journey-results').classList.add('hidden');
-      document.getElementById('journey-search').value = '';
-      renderJourney();
-    }
-
-    function selectExistingBorrower(id) {
-      const list = getSharedBorrowers();
-      const b = list.find(item => item.id === id);
+    function setDealerPreset(mode) {
+      const activeId = localStorage.getItem(ACTIVE_CUSTOMER_KEY) || 'LN-2026-9001';
+      const b = getSharedBorrowers().find(item => item.id === activeId);
       if (!b) return;
-
-      selectedBorrowerId = b.id;
-      setActiveCustomerForCustomerApp(b.id);
-
-      document.getElementById('repeat-results').classList.add('hidden');
-      document.getElementById('repeat-search').value = '';
-      document.getElementById('buyer-name').value = b.name;
-      document.getElementById('buyer-city').value = b.location;
-      document.getElementById('dealer-branch').value = b.dealer;
-      document.getElementById('buyer-inc').value = b.income;
-
-      const unitSel = document.getElementById('moto-model');
-      for (let i = 0; i < unitSel.options.length; i++) {
-        if (unitSel.options[i].dataset.name === b.unit) {
-          unitSel.selectedIndex = i;
-          document.getElementById('moto-srp').value = unitSel.options[i].value;
-          break;
-        }
-      }
-
-      document.getElementById('dp-pct').value = String(b.dpPct || 20);
-      setTerm(b.termMonths || 24);
-
-      const badge = document.getElementById('client-status-badge');
-      badge.textContent = `Active: ${b.name} (${b.id}) • Synced to Customer App`;
-      badge.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
-      document.getElementById('btn-save-proceed').innerHTML = `Proceed to ${b.name}'s Loan Payment &rarr;`;
-
-      setLoanFieldsLocked(true);
-      showToast(`${b.name} selected — now active in Customer App!`);
-    }
-
-    function onBuyerNameTyped() {
-      if (isRepeatCustomerLocked) return;
-      const typed = document.getElementById('buyer-name').value.trim();
-      const list = getSharedBorrowers();
-      const match = list.find(b => b.name.toLowerCase() === typed.toLowerCase());
-      const badge = document.getElementById('client-status-badge');
-
-      if (match) {
-        selectExistingBorrower(match.id);
+      if (mode === 'monthly') {
+        document.getElementById('otc-amount').value = (Math.round(b.semiDue * 2 * 100) / 100).toFixed(2);
       } else {
-        selectedBorrowerId = null;
-        badge.textContent = 'New Borrower Application';
-        badge.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200';
-        document.getElementById('btn-save-proceed').innerHTML = `Add "${typed || 'New Borrower'}" &amp; Sync Customer App &rarr;`;
+        document.getElementById('otc-amount').value = Number(b.semiDue).toFixed(2);
       }
     }
 
-    function selectUnit() {
-      if (isRepeatCustomerLocked) return;
-      document.getElementById('moto-srp').value = document.getElementById('moto-model').value;
-      recalc();
+    function filterDealerList() {
+      renderDealerApp();
     }
 
-    function setTerm(m) {
-      termMonths = m;
-      [12, 24, 36].forEach(t => {
-        document.getElementById('term-' + t).className = (t === m)
-          ? 'loan-lockable py-2 rounded-xl text-xs font-bold bg-[#B11116] text-white'
-          : 'loan-lockable py-2 rounded-xl text-xs font-semibold bg-[#F6F5F3] text-[#232B2E] border border-slate-200';
-      });
-      recalc();
-    }
+    function submitDealerPayment(e) {
+      e.preventDefault();
+      const activeId = localStorage.getItem(ACTIVE_CUSTOMER_KEY) || 'LN-2026-9001';
+      const amt = Number(document.getElementById('otc-amount').value);
+      if (!amt || amt <= 0) return;
 
-    function recalc() {
-      const srp = Math.max(10000, Number(document.getElementById('moto-srp').value) || 0);
-      const dpPct = Number(document.getElementById('dp-pct').value) || 20;
-      dpDue = srp * (dpPct / 100);
-      const principal = Math.max(0, srp - dpDue);
-
-      const cutoffs = termMonths * 2;
-      const totalInterest = principal * 0.085 * (termMonths / 12);
-      semiDue = ((principal + totalInterest) / cutoffs) + 250;
-      monthlyDue = semiDue * 2;
-
-      const buyerInc = Math.max(1000, Number(document.getElementById('buyer-inc').value) || 0);
-      const ratio = (monthlyDue / buyerInc) * 100;
-
-      const sel = document.getElementById('moto-model');
-      document.getElementById('out-unit').textContent = sel.options[sel.selectedIndex].dataset.name;
-      document.getElementById('out-dp').textContent = `DP: ${php(dpDue)}`;
-      document.getElementById('out-semi').textContent = php(semiDue);
-      document.getElementById('out-monthly').textContent = php(monthlyDue);
-      document.getElementById('out-term-label').textContent = `${termMonths} Months (${cutoffs} Cutoffs)`;
-
-      const pill = document.getElementById('qual-pill');
-      if (ratio <= 50) {
-        pill.textContent = `Qualified (${ratio.toFixed(0)}% Cap)`;
-        pill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
-      } else {
-        pill.textContent = `Exceeds 50% (${ratio.toFixed(0)}%)`;
-        pill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-[#B11116] border border-rose-200';
-      }
-    }
-
-    function ensureCurrentBorrowerSaved() {
-      const typedName = document.getElementById('buyer-name').value.trim();
       const list = getSharedBorrowers();
+      const target = list.find(b => b.id === activeId);
+      if (!target) return;
 
-      if (selectedBorrowerId) {
-        const existing = list.find(b => b.id === selectedBorrowerId);
-        if (existing) {
-          setActiveCustomerForCustomerApp(existing.id);
-          return existing;
-        }
-      }
+      let cadenceTag = 'Custom';
+      if (Math.abs(amt - target.semiDue * 2) < 1) cadenceTag = 'Monthly';
+      else if (Math.abs(amt - target.semiDue) < 1) cadenceTag = 'Semi-Monthly';
+      else if (amt <= 1000) cadenceTag = 'Daily';
 
-      if (!typedName) return list[0];
-
-      const byName = list.find(b => b.name.toLowerCase() === typedName.toLowerCase());
-      if (byName) {
-        selectedBorrowerId = byName.id;
-        setActiveCustomerForCustomerApp(byName.id);
-        return byName;
-      }
-
-      const sel = document.getElementById('moto-model');
-      const unitName = sel.options[sel.selectedIndex].dataset.name;
-      const srp = Number(document.getElementById('moto-srp').value) || 155900;
-      const dpPct = Number(document.getElementById('dp-pct').value) || 20;
-      const cutoffs = termMonths * 2;
-      const totalLoan = Math.round(semiDue * cutoffs * 100) / 100;
-      const newId = `LN-2026-${9001 + list.length}`;
-
-      const newBorrower = {
-        id: newId,
-        name: typedName,
-        unit: unitName,
-        srp,
-        termMonths,
-        dpPct,
-        dealer: document.getElementById('dealer-branch').value,
-        location: document.getElementById('buyer-city').value,
-        income: Number(document.getElementById('buyer-inc').value) || 30000,
-        semiDue: Math.round(semiDue * 100) / 100,
-        daysLate: 0,
-        risk: 'Low Risk',
-        outstanding: totalLoan,
-        totalLoan,
-        notes: 'New loan originated via Dealer Calculator.'
-      };
-
-      list.unshift(newBorrower);
-      saveSharedBorrowers(list);
-      selectExistingBorrower(newId);
-      return newBorrower;
-    }
-
-    function saveOrProceedToJourney() {
-      const typedName = document.getElementById('buyer-name').value.trim();
-      if (!typedName) {
-        showToast('Please type a new borrower name or search a repeat client.');
-        return;
-      }
-      const wasNew = !selectedBorrowerId && !getSharedBorrowers().some(b => b.name.toLowerCase() === typedName.toLowerCase());
-      const b = ensureCurrentBorrowerSaved();
-      if (wasNew) {
-        showToast(`Added ${b.name} (${b.id}) — now active in Customer App & Dashboard!`);
-      }
-      switchTab('journey');
-    }
-
-    function pickDailyDealerPreset(amount, btnId) {
-      clearOptionHighlight();
-      const btn = document.getElementById(btnId);
-      if (btn) btn.className = 'pay-opt p-2 rounded-xl border border-[#B11116] bg-rose-50/60 text-center';
-      document.getElementById('custom-pay-input').value = Number(amount).toFixed(2);
-    }
-
-    function pickPaymentOption(type) {
-      if (type === 'dp' && isRepeatCustomerLocked) return;
-
-      document.querySelectorAll('.pay-opt').forEach(el => {
-        el.className = 'pay-opt p-2.5 rounded-xl border border-slate-200 bg-[#F6F5F3] text-left';
-      });
-      document.getElementById('opt-' + type).className = 'pay-opt p-2.5 rounded-xl border border-[#B11116] bg-rose-50/60 text-left';
-
-      const b = ensureCurrentBorrowerSaved();
-      const input = document.getElementById('custom-pay-input');
-      if (type === 'semi') input.value = b.semiDue.toFixed(2);
-      if (type === 'monthly') input.value = (b.semiDue * 2).toFixed(2);
-      if (type === 'dp') input.value = dpDue.toFixed(2);
-    }
-
-    function clearOptionHighlight() {
-      document.querySelectorAll('.pay-opt').forEach(el => {
-        el.className = 'pay-opt p-2.5 rounded-xl border border-slate-200 bg-[#F6F5F3] text-left';
-      });
-    }
-
-    function recordDealerPayment() {
-      const amt = Number(document.getElementById('custom-pay-input').value);
-      if (!amt || amt <= 0) {
-        showToast('Please enter a valid payment amount.');
-        return;
-      }
-
-      const b = ensureCurrentBorrowerSaved();
-      const list = getSharedBorrowers();
-      const target = list.find(item => item.id === b.id);
       const ref = 'BPI-OTC-' + Math.floor(10000 + Math.random() * 89999);
-
-      if (target) {
-        target.outstanding = Math.max(0, Math.round((target.outstanding - amt) * 100) / 100);
-        if (amt >= target.semiDue * 0.85) {
-          target.daysLate = 0;
-          target.risk = 'Low Risk';
-        }
-        target.notes = `Paid ${php(amt)} via Dealer OTC (${ref})`;
-        saveSharedBorrowers(list);
+      target.outstanding = Math.max(0, Math.round((target.outstanding - amt) * 100) / 100);
+      if (amt >= target.semiDue * 0.85) {
+        target.daysLate = 0;
+        target.risk = 'Low Risk';
       }
+      target.notes = `Dealer OTC (${cadenceTag}) ${php(amt)} at ${target.dealer} (${ref})`;
+      saveSharedBorrowers(list);
 
       const logs = getSharedLogs();
       logs.unshift({
         ref,
-        borrowerId: b.id,
-        buyer: b.name,
-        dealer: target ? target.dealer : document.getElementById('dealer-branch').value,
-        location: target ? target.location : document.getElementById('buyer-city').value,
+        borrowerId: target.id,
+        buyer: target.name,
+        dealer: `${target.dealer} (OTC • ${cadenceTag})`,
+        location: target.location,
         amount: amt,
-        remainingAfter: target ? target.outstanding : 0,
+        remainingAfter: target.outstanding,
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       });
       localStorage.setItem(LOGS_KEY, JSON.stringify(logs));
 
-      renderJourney();
-      showToast(`Recorded ${php(amt)} for ${b.name} — Synced to Customer App!`);
+      document.getElementById('otc-amount').value = '';
+      showToast(`Posted ${php(amt)} (${cadenceTag}) for ${target.name} • Ref: ${ref}`);
+      renderDealerApp();
     }
 
-    function renderJourney() {
-      const b = ensureCurrentBorrowerSaved();
-      document.getElementById('j-loan-id').textContent = `${b.id} • ${b.dealer}`;
-      document.getElementById('j-buyer-title').textContent = b.name;
-      document.getElementById('j-sub-info').textContent = `${b.unit} • ${b.location}`;
-      document.getElementById('pay-target-name').textContent = `${b.name} (${b.id})`;
+    function recalcDealerQuote() {
+      const [, srpStr] = document.getElementById('new-unit').value.split('|');
+      const srp = Number(srpStr);
+      const dpPct = Number(document.getElementById('new-dp').value);
+      const termMonths = Number(document.getElementById('new-term').value);
+      const cutoffs = termMonths * 2;
 
-      const paidTotal = Math.max(0, b.totalLoan - b.outstanding);
-      const pct = b.totalLoan > 0 ? Math.min(100, Math.round((paidTotal / b.totalLoan) * 100)) : 0;
+      const dpPhp = srp * (dpPct / 100);
+      const principal = srp - dpPhp;
+      const totalLoan = Math.round((principal * (1 + 0.17 * (termMonths / 24)) + 250 * cutoffs) * 100) / 100;
+      const semiDue = Math.round((totalLoan / cutoffs) * 100) / 100;
 
-      document.getElementById('j-pct-badge').textContent = `${pct}% Paid`;
-      document.getElementById('j-progress-bar').style.width = `${pct}%`;
-      document.getElementById('j-total-paid').textContent = php(paidTotal);
-      document.getElementById('j-balance').textContent = php(b.outstanding);
+      document.getElementById('q-dp').textContent = php(dpPhp);
+      document.getElementById('q-total').textContent = php(totalLoan);
+      document.getElementById('q-semi').textContent = `${php(semiDue)} / ${php(semiDue * 2)}`;
+    }
 
-      document.getElementById('opt-semi-val').textContent = php(b.semiDue);
-      document.getElementById('opt-monthly-val').textContent = php(b.semiDue * 2);
-      document.getElementById('opt-dp-val').textContent = isRepeatCustomerLocked ? 'Settled' : php(dpDue);
-      document.getElementById('opt-dp').disabled = isRepeatCustomerLocked;
-      document.getElementById('custom-pay-input').value = b.semiDue.toFixed(2);
+    function submitNewLoanApplication(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-name').value.trim();
+      const location = document.getElementById('new-location').value;
+      const dealer = document.getElementById('new-dealer').value;
+      const income = Number(document.getElementById('new-income').value) || 25000;
+      const [unitName, srpStr] = document.getElementById('new-unit').value.split('|');
+      const srp = Number(srpStr);
+      const dpPct = Number(document.getElementById('new-dp').value);
+      const termMonths = Number(document.getElementById('new-term').value);
+      const cutoffs = termMonths * 2;
 
-      const stage3Done = paidTotal > 0;
-      const stage4Done = pct >= 100;
+      const principal = srp * (1 - dpPct / 100);
+      const totalLoan = Math.round((principal * (1 + 0.17 * (termMonths / 24)) + 250 * cutoffs) * 100) / 100;
+      const semiDue = Math.round((totalLoan / cutoffs) * 100) / 100;
 
-      const steps = [
-        { title: '1. Loan Approved & Quote Set', desc: `${b.unit} (${b.dealer} — ${b.location})`, done: true, active: false },
-        { title: '2. Downpayment & Unit Release', desc: `Unit released to ${b.name}`, done: true, active: !stage3Done },
-        { title: '3. Active Cutoff Repayments', desc: `${php(b.semiDue)} every 15th & 30th (${pct}% paid)`, done: stage4Done, active: stage3Done && !stage4Done },
-        { title: '4. Full Payoff & OR/CR Release', desc: 'Original OR/CR & Chattel Mortgage release', done: stage4Done, active: false }
-      ];
+      const list = getSharedBorrowers();
+      const newId = `LN-2026-${9001 + list.length}`;
+      const newBorrower = {
+        id: newId,
+        name,
+        unit: unitName,
+        srp,
+        termMonths,
+        dpPct,
+        dealer,
+        location,
+        income,
+        semiDue,
+        daysLate: 0,
+        risk: 'Low Risk',
+        outstanding: totalLoan,
+        totalLoan,
+        notes: 'New loan originated via Dealer Partner App.'
+      };
 
-      document.getElementById('j-steps-container').innerHTML = steps.map(s => {
-        const style = s.done
-          ? 'bg-emerald-50/60 border-emerald-200'
-          : (s.active ? 'bg-rose-50/60 border-[#B11116]' : 'bg-[#F6F5F3] border-slate-200/80');
-        const tag = s.done
-          ? '<span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold">Done</span>'
-          : (s.active
-            ? '<span class="px-2 py-0.5 rounded-full bg-[#B11116] text-white text-[10px] font-bold">In Progress</span>'
-            : '<span class="px-2 py-0.5 rounded-full bg-white text-slate-400 border border-slate-200 text-[10px] font-bold">Next</span>');
+      list.unshift(newBorrower);
+      saveSharedBorrowers(list);
+      localStorage.setItem(ACTIVE_CUSTOMER_KEY, newId);
 
-        return `<div class="p-3 rounded-xl border ${style} flex items-center justify-between gap-2">
-          <div>
-            <p class="text-xs font-bold text-[#232B2E]">${s.title}</p>
-            <p class="text-[11px] text-slate-500 mt-0.5">${s.desc}</p>
+      document.getElementById('new-name').value = '';
+      showToast(`Created ${newId} for ${name} & synced to Customer App!`);
+      switchDealerTab('otc');
+      renderDealerApp();
+    }
+
+    function renderDealerApp() {
+      const list = getSharedBorrowers();
+      const activeId = localStorage.getItem(ACTIVE_CUSTOMER_KEY) || 'LN-2026-9001';
+      const active = list.find(b => b.id === activeId) || list[0];
+      if (!localStorage.getItem(ACTIVE_CUSTOMER_KEY)) {
+        localStorage.setItem(ACTIVE_CUSTOMER_KEY, active.id);
+      }
+
+      const branch = document.getElementById('dealer-branch-select').value;
+      const q = document.getElementById('dealer-search').value.trim().toLowerCase();
+
+      const filtered = list.filter(b => {
+        const matchBranch = branch === 'ALL' || b.dealer === branch;
+        const matchQ = !q || b.name.toLowerCase().includes(q) || b.id.toLowerCase().includes(q) || b.location.toLowerCase().includes(q);
+        return matchBranch && matchQ;
+      });
+
+      document.getElementById('dealer-count-badge').textContent = `${filtered.length} accounts`;
+      document.getElementById('active-sync-banner').textContent = `${active.name} (${active.id})`;
+
+      const listEl = document.getElementById('dealer-borrower-list');
+      listEl.innerHTML = filtered.slice(0, 35).map(b => {
+        const isSel = b.id === active.id;
+        const badgeCls = b.risk === 'Low Risk'
+          ? 'bg-emerald-100 text-emerald-800'
+          : (b.risk === 'Medium Risk' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800');
+        return `
+          <div onclick="selectActiveBorrower('${b.id}')" class="p-3 rounded-xl border ${isSel ? 'border-[#C8102E] bg-rose-50/40' : 'border-slate-200 bg-[#F4F6F6]'} cursor-pointer flex items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-extrabold text-[#1D292A]">${b.name}</span>
+                <span class="text-[10px] font-mono text-[#5F6D6E]">${b.id}</span>
+              </div>
+              <p class="text-[11px] text-[#5F6D6E] mt-0.5">${b.dealer} (${b.location}) &bull; ${b.unit}</p>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold ${badgeCls}">${b.risk}</span>
+              <p class="text-xs font-extrabold text-[#1D292A] mt-1">${php(b.outstanding)}</p>
+            </div>
           </div>
-          ${tag}
-        </div>`;
+        `;
       }).join('');
 
-      const logs = getSharedLogs();
-      const logBox = document.getElementById('payment-log-box');
-      if (logs.length > 0) {
-        logBox.classList.remove('hidden');
-        document.getElementById('payment-log-list').innerHTML = logs.slice(0, 6).map(item => `
-          <div class="flex items-center justify-between text-[11px] bg-[#F6F5F3] px-3 py-2 rounded-xl">
+      document.getElementById('otc-selected-name').textContent = `${active.name} (${active.id})`;
+      document.getElementById('otc-semi-due').textContent = php(active.semiDue);
+      document.getElementById('otc-monthly-due').textContent = php(active.semiDue * 2);
+      document.getElementById('otc-remaining').textContent = php(active.outstanding);
+      document.getElementById('btn-semi-label').textContent = php(active.semiDue);
+      document.getElementById('btn-monthly-label').textContent = php(active.semiDue * 2);
+
+      const pill = document.getElementById('otc-risk-pill');
+      pill.textContent = active.risk;
+      pill.className = active.risk === 'Low Risk'
+        ? 'px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold'
+        : (active.risk === 'Medium Risk'
+            ? 'px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold'
+            : 'px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 text-[10px] font-extrabold');
+
+      const logs = getSharedLogs().slice(0, 6);
+      const feedEl = document.getElementById('dealer-receipts-feed');
+      if (logs.length === 0) {
+        feedEl.innerHTML = '<p class="text-[#5F6D6E]">No payments posted yet.</p>';
+      } else {
+        feedEl.innerHTML = logs.map(l => `
+          <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#F4F6F6]">
             <div>
-              <span class="font-bold text-[#232B2E]">${item.buyer}</span>
-              <span class="text-[10px] font-mono text-slate-400 ml-1">(${item.borrowerId})</span>
+              <p class="font-bold text-[#1D292A]">${l.buyer} <span class="font-mono text-[10px] text-[#5F6D6E]">(${l.ref})</span></p>
+              <p class="text-[10px] text-[#5F6D6E]">${l.dealer} &bull; ${l.time}</p>
             </div>
-            <div class="text-right">
-              <strong class="text-emerald-700">${php(item.amount)}</strong>
-              <span class="block text-[9px] font-mono text-slate-400">${item.ref} &bull; ${item.time}</span>
-            </div>
+            <strong class="text-[#0E7C7B]">${php(l.amount)}</strong>
           </div>
         `).join('');
       }
     }
 
-    document.addEventListener('click', (e) => {
-      if (!e.target.closest('#repeat-search') && !e.target.closest('#repeat-results')) {
-        document.getElementById('repeat-results').classList.add('hidden');
-      }
-      if (!e.target.closest('#journey-search') && !e.target.closest('#journey-results')) {
-        document.getElementById('journey-results').classList.add('hidden');
+    window.addEventListener('storage', (e) => {
+      if (e.key === STORAGE_KEY || e.key === LOGS_KEY || e.key === ACTIVE_CUSTOMER_KEY) {
+        renderDealerApp();
       }
     });
 
     getSharedBorrowers();
-    updateHeaderCounts();
-    const initialActive = localStorage.getItem(ACTIVE_CUSTOMER_KEY) || 'LN-2026-9001';
-    selectExistingBorrower(initialActive);
+    recalcDealerQuote();
+    renderDealerApp();
   </script>
 </body>
 </html>
