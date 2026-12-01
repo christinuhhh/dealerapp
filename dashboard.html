@@ -30,7 +30,7 @@
 </head>
 <body class="font-sans bg-[#F6F5F3] text-[#232B2E] antialiased min-h-screen">
 
-  <!-- Top BPI RLG Header -->
+  <!-- Top BPI RLG Header with Back Button to Dealer App -->
   <header class="bg-gradient-to-r from-[#232B2E] via-[#2E3B3E] to-[#232B2E] text-white border-b-4 border-[#B11116] sticky top-0 z-30 shadow-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
@@ -58,7 +58,7 @@
 
   <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
 
-    <!-- Recent Dealer OTC Payment Banner (Auto-shows when dealer logs a payment) -->
+    <!-- Recent Dealer OTC Payment Banner -->
     <section id="live-sync-banner" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-xs">
       <div class="flex items-center gap-3">
         <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-extrabold text-xs flex items-center justify-center">&#10003;</span>
@@ -346,7 +346,7 @@
             {
               label: 'Current / Up-to-Date',
               data: currentByDealer,
-              backgroundColor: '#86EFAC', // Lighter Green
+              backgroundColor: '#86EFAC',
               borderColor: '#4ADE80',
               borderWidth: 1.5,
               borderRadius: 6
@@ -354,7 +354,7 @@
             {
               label: 'Past Due (Needs Action)',
               data: pastDueByDealer,
-              backgroundColor: '#FCA5A5', // Lighter Red
+              backgroundColor: '#FCA5A5',
               borderColor: '#F87171',
               borderWidth: 1.5,
               borderRadius: 6
@@ -389,11 +389,7 @@
           labels: ['Current', '1–30 Days (+3%)', '31+ Days (+6%+)'],
           datasets: [{
             data: [curCount, tier30Count, tier60Count],
-            backgroundColor: [
-              '#86EFAC', // Lighter Green
-              '#FDE047', // Lighter Yellow
-              '#FCA5A5'  // Lighter Red
-            ],
+            backgroundColor: ['#86EFAC', '#FDE047', '#FCA5A5'],
             borderColor: '#FFFFFF',
             borderWidth: 2
           }]
@@ -416,7 +412,6 @@
       const totalDealerCollected = logs.reduce((sum, l) => sum + Number(l.amount || 0), 0);
       const highRiskCount = all.filter(b => b.risk === 'High Risk').length;
 
-      // Format totals in Thousands (₱...K)
       document.getElementById('kpi-total-k').textContent = phpThousands(totalOutstanding);
       document.getElementById('kpi-total-sub').textContent = `Across ${all.length} active motorcycle loans`;
       document.getElementById('kpi-pastdue-k').textContent = phpThousands(pastDueOutstanding);
@@ -436,7 +431,6 @@
       applyFilters();
     }
 
-    // Auto-sync immediately when index.html records a payment in another tab
     window.addEventListener('storage', (e) => {
       if (e.key === STORAGE_KEY || e.key === LOGS_KEY) {
         refreshDashboard();
