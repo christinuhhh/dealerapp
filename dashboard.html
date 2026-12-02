@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BPI RLG Portfolio & Collections Dashboard</title>
+  <title>BPI RLG — Collections & Legal Recovery Dashboard</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,419 +19,695 @@
               dark: '#1D292A',
               muted: '#5F6D6E',
               teal: '#0E7C7B',
-              bg: '#F4F6F6'
+              bg: '#F4F6F7'
             }
           }
         }
       }
     };
   </script>
+  <style>
+    body { background-color: #F4F6F7; margin: 0; }
+    .rlg-card {
+      background: #FFFFFF;
+      border-radius: 16px;
+      border: 1px solid #E5E7EB;
+      box-shadow: 0 2px 10px rgba(29, 41, 42, 0.04);
+    }
+  </style>
 </head>
-<body class="bg-[#F4F6F6] font-sans text-[#1D292A] antialiased min-h-screen">
+<body class="font-sans text-[#1D292A] antialiased">
 
-<!-- DEMO SWITCHER BAR -->
-  <div class="bg-[#1D292A] text-white px-4 py-2 border-b border-slate-800">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-      <div class="flex items-center gap-2 text-[11px]">
-        <span class="px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 font-bold uppercase tracking-wider">Demo</span>
-        <span class="text-slate-300">
-          <strong class="text-amber-300">Disclaimer:</strong> App switcher links are strictly for demo purposes and will not appear in the actual plan where all apps are separated.
-        </span>
-      </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <a href="dealer.html" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold text-white transition-colors">
-          &larr; Dealer App
-        </a>
-        <a href="customer.html" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold text-white transition-colors">
-          BPI Customer App
-        </a>
-        <a href="vybe.html" class="px-3 py-1 rounded-lg bg-[#E31C25] hover:bg-red-700 text-[11px] font-bold text-white transition-colors">
-          VYBE eWallet App &rarr;
-        </a>
-      </div>
+  <!-- Toast -->
+  <div id="toast" class="fixed top-4 right-4 z-[95] hidden max-w-sm bg-[#1D292A] text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+    <span id="toast-msg">Action recorded</span>
+  </div>
+
+  <!-- TOP DEMO SWITCHER BAR -->
+  <div class="bg-[#1D292A] text-white px-6 py-2 border-b border-slate-700 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-3">
+      <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Demo Switcher</span>
+      <span class="text-[11px] text-slate-300 hidden sm:inline">BPI Retail Loans Group (RLG) &bull; Collections, FDL &amp; Foreclosure Console</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <a href="dealer.html" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-[11px] font-bold text-white">Dealer Portal</a>
+      <a href="customer.html" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-[11px] font-bold text-white">BPI Mobile</a>
+      <a href="vybe.html" class="px-2.5 py-1 rounded bg-[#E31C25] hover:bg-red-700 text-[11px] font-bold text-white">VYBE App</a>
     </div>
   </div>
 
   <!-- HEADER -->
-  <header class="bg-white border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 py-4 flex items-center gap-3">
-      <div class="w-10 h-10 rounded-xl bg-[#C8102E] text-white font-extrabold text-sm flex items-center justify-center">BPI</div>
-      <div>
-        <h1 class="text-lg font-extrabold text-[#1D292A]">RLG Portfolio, Collections &amp; Foreclosure Dashboard</h1>
-        <p class="text-xs text-[#5F6D6E]">Retail Lending Group &bull; Click any account row to inspect customer application details</p>
+  <header class="bg-white border-b border-slate-200 px-6 py-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-[#C8102E] text-white flex items-center justify-center font-extrabold text-sm shadow-sm">
+          BPI
+        </div>
+        <div>
+          <h1 class="text-lg font-extrabold text-[#1D292A] tracking-tight">RLG Motorcycle Loan Collections &amp; Recovery</h1>
+          <p class="text-xs text-[#5F6D6E]">Real-Time Delinquency Staging, Action Items &amp; Collector Audit Trail</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <select id="filter-tier" onchange="renderDashboard()" class="rounded-xl border border-slate-300 bg-[#F4F6F7] px-3 py-2 text-xs font-extrabold text-[#1D292A]">
+          <option value="ALL">All Delinquency Stages</option>
+          <option value="Current">Current (0 DPD)</option>
+          <option value="1-60">1–60 Days (℅ H.O. Collections)</option>
+          <option value="61-90">61–90 Days (Branch / FDL)</option>
+          <option value="91-120">91–120+ Days (NPL / Foreclosure)</option>
+        </select>
+        <button type="button" onclick="simulateBatchAging()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold shadow-sm">
+          +30 DPD Aging Test
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+  <main class="max-w-7xl mx-auto px-6 py-6 space-y-6">
 
-    <!-- KPI CARDS -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="bg-white rounded-2xl border border-slate-200 p-4">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-[#5F6D6E]">Total Portfolio Balance</p>
-        <p id="kpi-total-bal" class="text-xl font-extrabold text-[#1D292A] mt-1">PHP 0.00</p>
-        <p id="kpi-current-count" class="text-xs text-[#0E7C7B] font-semibold mt-1">0 Current</p>
+    <!-- KPI SUMMARY STRIP -->
+    <section class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+      <div class="rlg-card p-4">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-[#5F6D6E]">Total Portfolio Exposure</p>
+        <strong id="kpi-total-bal" class="text-xl font-extrabold text-[#1D292A] block mt-1">PHP 0.00</strong>
+        <span id="kpi-acct-count" class="text-[11px] text-[#0E7C7B] font-bold">0 Active Accounts</span>
       </div>
 
-      <div class="bg-white rounded-2xl border border-amber-200 p-4">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-amber-800">1–60 Days (℅ H.O. Collections)</p>
-        <p id="kpi-60-count" class="text-xl font-extrabold text-amber-900 mt-1">0 Accounts</p>
-        <p id="kpi-60-bal" class="text-xs text-[#5F6D6E] mt-1">PHP 0.00</p>
+      <div class="rlg-card p-4 border-l-4 border-amber-400">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-[#5F6D6E]">1–60 DPD (H.O. Coll.)</p>
+        <strong id="kpi-tier1-count" class="text-xl font-extrabold text-amber-700 block mt-1">0</strong>
+        <span class="text-[11px] text-[#5F6D6E]">Call / SMS &amp; PTP Stage</span>
       </div>
 
-      <div class="bg-white rounded-2xl border border-orange-200 p-4">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-orange-800">61–90 Days (Handling Unit • FDL)</p>
-        <p id="kpi-90-count" class="text-xl font-extrabold text-orange-900 mt-1">0 Accounts</p>
-        <p id="kpi-90-bal" class="text-xs text-[#5F6D6E] mt-1">PHP 0.00</p>
+      <div class="rlg-card p-4 border-l-4 border-orange-500">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-[#5F6D6E]">61–90 DPD (FDL / AL)</p>
+        <strong id="kpi-tier2-count" class="text-xl font-extrabold text-orange-700 block mt-1">0</strong>
+        <span class="text-[11px] text-[#5F6D6E]">Final Demand &amp; Field Visit</span>
       </div>
 
-      <div class="bg-white rounded-2xl border border-rose-200 p-4">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-[#C8102E]">91–120+ Days (NPL / Foreclosure)</p>
-        <p id="kpi-npl-count" class="text-xl font-extrabold text-[#C8102E] mt-1">0 Accounts</p>
-        <p id="kpi-npl-bal" class="text-xs text-[#5F6D6E] mt-1">PHP 0.00</p>
+      <div class="rlg-card p-4 border-l-4 border-[#C8102E]">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-[#5F6D6E]">91–120+ DPD (NPL)</p>
+        <strong id="kpi-tier3-count" class="text-xl font-extrabold text-[#C8102E] block mt-1">0</strong>
+        <span class="text-[11px] text-[#5F6D6E]">Foreclosure &amp; Redemption</span>
+      </div>
+
+      <div class="rlg-card p-4 border-l-4 border-[#0E7C7B]">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-[#5F6D6E]">Pending Action Items</p>
+        <strong id="kpi-pending-actions" class="text-xl font-extrabold text-[#0E7C7B] block mt-1">0</strong>
+        <span id="kpi-completed-actions" class="text-[11px] text-emerald-700 font-bold">0 Actions Logged</span>
       </div>
     </section>
 
-    <!-- SEARCH & FILTER BAR + LEDGER TABLE -->
-    <section class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
-      <div class="p-4 border-b border-slate-200 space-y-3">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-extrabold text-[#1D292A]">Borrower Accounts (<span id="dash-visible-count">100</span>)</h2>
+    <!-- MAIN WORKSPACE: BORROWER QUEUE + SELECTED ACCOUNT ACTION ITEMS & ACTIONS TAKEN -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT COLUMN (7 COLS): BORROWER DELINQUENCY & ACTION QUEUE -->
+      <section class="lg:col-span-7 space-y-4">
+        <div class="rlg-card overflow-hidden">
+          <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-extrabold text-[#1D292A]">Borrower Collections Queue</h2>
+              <p class="text-[11px] text-[#5F6D6E]">Click any account to manage Action Items and log Actions Taken</p>
+            </div>
+            <span id="queue-badge" class="px-2.5 py-1 rounded-full bg-slate-100 text-[#1D292A] text-[11px] font-extrabold">0 Accounts</span>
           </div>
-          <button type="button" onclick="resetFilters()" class="text-xs font-bold text-[#0E7C7B] hover:underline self-start sm:self-auto">Reset Filters</button>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-[#F4F6F7] text-[10px] font-extrabold uppercase tracking-wider text-[#5F6D6E] border-b border-slate-200">
+                  <th class="py-3 px-4">Account &amp; Borrower</th>
+                  <th class="py-3 px-3">DPD / Stage</th>
+                  <th class="py-3 px-3">Next Action Item</th>
+                  <th class="py-3 px-3">Last Action Taken</th>
+                  <th class="py-3 px-4 text-right">Manage</th>
+                </tr>
+              </thead>
+              <tbody id="borrower-table-body" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
         </div>
 
-        <!-- Search + 4 Filters -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
-          <input id="dash-search" type="text" oninput="renderDashboard()" placeholder="Search name, Loan ID, unit..." class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium" />
+        <!-- RECENT PORTFOLIO ACTIONS TAKEN & PAYMENTS FEED -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rlg-card p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#1D292A]">Portfolio Actions Taken Log</h3>
+              <span class="px-2 py-0.5 rounded bg-teal-50 text-[#0E7C7B] text-[10px] font-extrabold">Audit Trail</span>
+            </div>
+            <div id="portfolio-actions-feed" class="space-y-2.5 max-h-64 overflow-y-auto text-xs"></div>
+          </div>
 
-          <select id="tier-filter" onchange="renderDashboard()" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-[#1D292A]">
-            <option value="ALL">All Collection Tiers</option>
-            <option value="Current">Current (0 Days)</option>
-            <option value="1-60 Days">1–60 Days (H.O. Collections)</option>
-            <option value="61-90 Days">61–90 Days (Handling Unit • FDL)</option>
-            <option value="91-120+ Days (NPL)">91–120+ Days (NPL / Foreclosure)</option>
-          </select>
-
-          <select id="unit-filter" onchange="renderDashboard()" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-[#1D292A]">
-            <option value="ALL">All Handling Units</option>
-            <option value="Baguio LSR">Baguio LSR</option>
-            <option value="Makati">Makati</option>
-            <option value="Quezon City">Quezon City</option>
-            <option value="Taguig">Taguig</option>
-            <option value="Pasig">Pasig</option>
-            <option value="Caloocan">Caloocan</option>
-            <option value="Cebu">Cebu</option>
-            <option value="Davao">Davao</option>
-          </select>
-
-          <select id="dealer-filter" onchange="renderDashboard()" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-[#1D292A]">
-            <option value="ALL">All Partner Dealers</option>
-            <option value="Motortrade">Motortrade</option>
-            <option value="Wheeltek">Wheeltek</option>
-            <option value="Desmark">Desmark</option>
-            <option value="Motorcentral">Motorcentral</option>
-          </select>
-
-          <select id="type-filter" onchange="renderDashboard()" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-[#1D292A]">
-            <option value="ALL">All Client Types</option>
-            <option value="Individual">Individual (1-Yr Redemption)</option>
-            <option value="Corporate">Corporate (1.5-Yr Redemption)</option>
-          </select>
+          <div class="rlg-card p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#1D292A]">Recent Payments Posted</h3>
+              <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-extrabold">Live Sync</span>
+            </div>
+            <div id="portfolio-payments-feed" class="space-y-2.5 max-h-64 overflow-y-auto text-xs"></div>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse text-xs">
-          <thead>
-            <tr class="bg-[#F4F6F6] border-b border-slate-200 text-[11px] uppercase tracking-wider text-[#5F6D6E]">
-              <th class="p-3">Account</th>
-              <th class="p-3">Handling Unit / Dealer</th>
-              <th class="p-3">Status &amp; Aging</th>
-              <th class="p-3">Monthly Income</th>
-              <th class="p-3">Balance</th>
-              <th class="p-3">Title / Redemption</th>
-              <th class="p-3 text-right">Details</th>
-            </tr>
-          </thead>
-          <tbody id="dash-table-body" class="divide-y divide-slate-100"></tbody>
-        </table>
-      </div>
-    </section>
-  </main>
-
-  <!-- ZOOM-IN ACCOUNT DETAIL MODAL -->
-  <div id="account-zoom-modal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4" onclick="if(event.target===this) closeAccountZoom()">
-    <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
-      <div class="px-5 py-4 bg-[#1D292A] text-white flex items-center justify-between">
-        <div>
-          <p id="zoom-loan-id" class="text-[11px] font-mono text-amber-300">LN-2026-9001</p>
-          <h3 id="zoom-name" class="text-lg font-extrabold">Carlo Mendoza</h3>
+      <!-- RIGHT COLUMN (5 COLS): ACTION ITEMS & ACTIONS TAKEN WORKBENCH -->
+      <aside class="lg:col-span-5 space-y-4">
+        <div id="selected-account-workbench" class="rlg-card p-5 space-y-4 border-t-4 border-[#C8102E]">
+          <!-- Populated dynamically -->
         </div>
-        <button type="button" onclick="closeAccountZoom()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-base">&times;</button>
-      </div>
-
-      <div id="zoom-body" class="p-5 overflow-y-auto space-y-4 text-xs"></div>
+      </aside>
     </div>
-  </div>
+  </main>
 
   <script>
     const STORAGE_KEY = 'bpi_rlg_shared_borrowers_v3';
     const LOGS_KEY = 'bpi_rlg_shared_payments_v3';
+    const ACTIONS_KEY = 'bpi_rlg_collections_actions_v1';
 
-    function classifyCollectionPolicy(daysLate, location, isAL = true, clientType = 'Individual') {
-      const redemptionYears = clientType === 'Corporate' ? '1.5 yrs (Corporate)' : '1 yr (Individual)';
-      if (daysLate <= 0) {
-        return { tier: 'Current', badge: 'Current', handler: 'Regular Servicing', redemptionYears };
+    let selectedBorrowerId = null;
+
+    const DEFAULT_BORROWERS = [
+      {
+        id: 'LN-2026-9001',
+        name: 'Carlo Mendoza',
+        clientType: 'Individual',
+        unit: 'Yamaha NMAX 155 ABS',
+        dealer: 'Motortrade',
+        location: 'Makati',
+        srp: 151900,
+        dpPct: 20,
+        totalLoan: 145920,
+        semiDue: 3040,
+        outstanding: 108810,
+        daysLate: 0,
+        isAL: false
+      },
+      {
+        id: 'LN-2026-9002',
+        name: 'Bianca Reyes',
+        clientType: 'Individual',
+        unit: 'Honda PCX 160 ABS',
+        dealer: 'Wheeltek',
+        location: 'Quezon City',
+        srp: 149900,
+        dpPct: 20,
+        totalLoan: 144000,
+        semiDue: 3000,
+        outstanding: 126000,
+        daysLate: 38,
+        isAL: false
+      },
+      {
+        id: 'LN-2026-9003',
+        name: 'Jerome Villanueva',
+        clientType: 'Individual',
+        unit: 'Yamaha Aerox 155 S',
+        dealer: 'Sumisho Motor',
+        location: 'Makati',
+        srp: 145000,
+        dpPct: 15,
+        totalLoan: 147840,
+        semiDue: 3080,
+        outstanding: 135520,
+        daysLate: 74,
+        isAL: true
+      },
+      {
+        id: 'LN-2026-9004',
+        name: 'Apex Courier Logistics Inc.',
+        clientType: 'Corporate',
+        unit: 'Honda Click 160 (Fleet Unit)',
+        dealer: 'Desmark',
+        location: 'Cebu',
+        srp: 122900,
+        dpPct: 20,
+        totalLoan: 118080,
+        semiDue: 2460,
+        outstanding: 110700,
+        daysLate: 104,
+        isAL: true
       }
-      if (daysLate <= 60) {
-        return { tier: '1-60 Days', badge: '1-60d • H.O. Collections', handler: '℅ H.O. Collections', redemptionYears };
-      }
-      if (daysLate <= 90) {
-        return { tier: '61-90 Days', badge: '61-90d • Handling Unit (FDL)', handler: `${location}${isAL ? ' (Field AL)' : ''}`, redemptionYears };
-      }
-      return { tier: '91-120+ Days (NPL)', badge: '91-120d • NPL / Foreclosure', handler: `${location} Legal`, redemptionYears };
-    }
+    ];
 
     function getSharedBorrowers() {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) {
-        window.location.href = 'dealer.html';
-        return [];
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_BORROWERS));
+        return DEFAULT_BORROWERS;
       }
       return JSON.parse(raw);
+    }
+
+    function saveSharedBorrowers(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
     }
 
     function getSharedLogs() {
       return JSON.parse(localStorage.getItem(LOGS_KEY) || '[]');
     }
 
+    function getActionsStore() {
+      const raw = localStorage.getItem(ACTIONS_KEY);
+      if (!raw) {
+        const seed = {
+          completedChecklist: {
+            'LN-2026-9002::t1-1': true,
+            'LN-2026-9003::t2-1': true,
+            'LN-2026-9003::t2-2': true,
+            'LN-2026-9004::t3-1': true
+          },
+          customActionItems: {},
+          actionsTakenLog: [
+            {
+              id: 'ACT-1004',
+              borrowerId: 'LN-2026-9004',
+              borrowerName: 'Apex Courier Logistics Inc.',
+              actionType: 'Foreclosure Endorsement',
+              notes: 'Endorsed NPL account (104 DPD) to Cebu Legal for Extrajudicial Foreclosure & Certificate of Sale annotation (1.5-Yr Corporate redemption).',
+              officer: 'RLG Legal Officer',
+              time: '09:40 AM'
+            },
+            {
+              id: 'ACT-1003',
+              borrowerId: 'LN-2026-9003',
+              borrowerName: 'Jerome Villanueva',
+              actionType: 'FDL Served & AL Field Visit',
+              notes: 'Final Demand Letter (FDL) served at Makati address; Auto-Locate (AL) field specialist dispatched.',
+              officer: 'Makati Branch Recovery',
+              time: '10:15 AM'
+            },
+            {
+              id: 'ACT-1002',
+              borrowerId: 'LN-2026-9002',
+              borrowerName: 'Bianca Reyes',
+              actionType: 'Outbound Call & VYBE Rebate Offer',
+              notes: 'Contacted borrower via phone; advised ₱200 cashback + 5 raffle entries in VYBE upon curing 38 DPD balance.',
+              officer: 'H.O. Collections Desk',
+              time: '11:05 AM'
+            }
+          ]
+        };
+        localStorage.setItem(ACTIONS_KEY, JSON.stringify(seed));
+        return seed;
+      }
+      return JSON.parse(raw);
+    }
+
+    function saveActionsStore(store) {
+      localStorage.setItem(ACTIONS_KEY, JSON.stringify(store));
+    }
+
     const php = (n) => 'PHP ' + Number(n).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-    function resetFilters() {
-      document.getElementById('dash-search').value = '';
-      document.getElementById('tier-filter').value = 'ALL';
-      document.getElementById('unit-filter').value = 'ALL';
-      document.getElementById('dealer-filter').value = 'ALL';
-      document.getElementById('type-filter').value = 'ALL';
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    function classifyAccount(b) {
+      const redemptionYears = b.clientType === 'Corporate' ? '1.5 Years' : '1 Year';
+      if (b.daysLate <= 0) {
+        return {
+          tierKey: 'Current',
+          tierLabel: 'Current (0 DPD)',
+          badgeClass: 'bg-emerald-100 text-emerald-800',
+          handler: `${b.dealer} (Servicing)`,
+          defaultActionItems: [
+            { id: 't0-1', priority: 'Routine', title: 'Send pre-due SMS & VYBE ₱50 cashback reminder', owner: 'Automated Billing' },
+            { id: 't0-2', priority: 'Retention', title: 'Verify VYBE auto-debit enrollment status', owner: 'Digital Channels' }
+          ],
+          quickActions: ['Pre-Due SMS Sent', 'VYBE Auto-Debit Verified']
+        };
+      }
+      if (b.daysLate <= 60) {
+        return {
+          tierKey: '1-60',
+          tierLabel: `1–60 DPD (${b.daysLate}d)`,
+          badgeClass: 'bg-amber-100 text-amber-800',
+          handler: '℅ H.O. Collections',
+          defaultActionItems: [
+            { id: 't1-1', priority: 'High', title: 'Execute Day-15/30 outbound collection call & SMS blast', owner: 'H.O. Collections' },
+            { id: 't1-2', priority: 'High', title: 'Secure documented Promise-to-Pay (PTP) date & amount', owner: 'H.O. Collections' },
+            { id: 't1-3', priority: 'Incentive', title: 'Offer VYBE 30-DPD Recovery Reward (₱200 + 5 raffles)', owner: 'H.O. Collections' }
+          ],
+          quickActions: ['Outbound Call & SMS', 'Promise-to-Pay (PTP) Secured', 'VYBE Recovery Offer Sent']
+        };
+      }
+      if (b.daysLate <= 90) {
+        return {
+          tierKey: '61-90',
+          tierLabel: `61–90 DPD (${b.daysLate}d)`,
+          badgeClass: 'bg-orange-100 text-orange-800',
+          handler: `${b.location} Branch`,
+          defaultActionItems: [
+            { id: 't2-1', priority: 'Urgent', title: `Return account to ${b.location} & issue Final Demand Letter (FDL)`, owner: `${b.location} Recovery` },
+            { id: 't2-2', priority: 'Urgent', title: 'Endorse for Auto-Locate (AL) field visit & collateral inspection', owner: 'Field Recovery Unit' },
+            { id: 't2-3', priority: 'Compliance', title: 'Track 5-day FDL cure deadline prior to NPL tagging', owner: `${b.location} Recovery` }
+          ],
+          quickActions: ['Final Demand Letter (FDL) Served', 'AL Field Visit Completed', 'Voluntary Surrender Negotiated']
+        };
+      }
+      return {
+        tierKey: '91-120',
+        tierLabel: `91–120+ NPL (${b.daysLate}d)`,
+        badgeClass: 'bg-rose-100 text-rose-800',
+        handler: `${b.location} Legal`,
+        defaultActionItems: [
+          { id: 't3-1', priority: 'Critical', title: 'Tag account as Non-Performing Loan (NPL) & endorse to Legal', owner: `${b.location} Legal` },
+          { id: 't3-2', priority: 'Critical', title: 'File Replevin / Extrajudicial Chattel Mortgage Foreclosure', owner: 'External / RLG Legal' },
+          { id: 't3-3', priority: 'Statutory', title: `Annotate Certificate of Sale (${redemptionYears} redemption — Act 3135 / RA 8791)`, owner: 'RLG Asset Recovery' }
+        ],
+        quickActions: ['NPL Legal Endorsement Filed', 'Replevin / Foreclosure Initiated', 'Certificate of Sale Annotated']
+      };
+    }
+
+    function getBorrowerAllActionItems(b) {
+      const meta = classifyAccount(b);
+      const store = getActionsStore();
+      const custom = store.customActionItems[b.id] || [];
+      return [...meta.defaultActionItems, ...custom];
+    }
+
+    function toggleActionItem(borrowerId, itemId) {
+      const store = getActionsStore();
+      const key = `${borrowerId}::${itemId}`;
+      const nextState = !store.completedChecklist[key];
+      store.completedChecklist[key] = nextState;
+
+      if (nextState) {
+        const list = getSharedBorrowers();
+        const b = list.find(x => x.id === borrowerId);
+        const item = getBorrowerAllActionItems(b).find(i => i.id === itemId);
+        if (b && item) {
+          store.actionsTakenLog.unshift({
+            id: 'ACT-' + Math.floor(1000 + Math.random() * 8999),
+            borrowerId: b.id,
+            borrowerName: b.name,
+            actionType: 'Action Item Completed',
+            notes: item.title,
+            officer: item.owner || 'RLG Collector',
+            time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+          });
+        }
+      }
+
+      saveActionsStore(store);
+      showToast(nextState ? 'Action item completed & logged to Actions Taken' : 'Action item reopened');
       renderDashboard();
     }
 
-    function badgeClass(daysLate) {
-      if (daysLate <= 0) return 'bg-emerald-100 text-emerald-800';
-      if (daysLate <= 60) return 'bg-amber-100 text-amber-800';
-      if (daysLate <= 90) return 'bg-orange-100 text-orange-800';
-      return 'bg-rose-100 text-rose-800';
+    function addCustomActionItem(borrowerId) {
+      const input = document.getElementById('new-action-item-input');
+      const ownerSelect = document.getElementById('new-action-item-owner');
+      const title = input.value.trim();
+      if (!title) return;
+
+      const store = getActionsStore();
+      if (!store.customActionItems[borrowerId]) store.customActionItems[borrowerId] = [];
+      store.customActionItems[borrowerId].push({
+        id: 'cust-' + Date.now(),
+        priority: 'Assigned',
+        title,
+        owner: ownerSelect.value
+      });
+      saveActionsStore(store);
+
+      input.value = '';
+      showToast('Added new action item');
+      renderDashboard();
     }
 
-    function openAccountZoom(id) {
-      const b = getSharedBorrowers().find(item => item.id === id);
+    function logQuickActionTaken(borrowerId, presetType = null) {
+      const list = getSharedBorrowers();
+      const b = list.find(x => x.id === borrowerId);
       if (!b) return;
-      const policy = classifyCollectionPolicy(b.daysLate, b.location, b.isAL, b.clientType);
-      const logs = getSharedLogs().filter(l => l.borrowerId === b.id);
 
-      const monthlyDue = b.semiDue * 2;
-      const dtiRatio = b.income > 0 ? ((monthlyDue / b.income) * 100).toFixed(1) : '0.0';
-      const dpAmount = (b.srp || 0) * ((b.dpPct || 20) / 100);
-      const financedPrincipal = (b.srp || 0) - dpAmount;
-      const paidTotal = Math.max(0, b.totalLoan - b.outstanding);
-      const paidPct = b.totalLoan > 0 ? Math.min(100, Math.round((paidTotal / b.totalLoan) * 100)) : 0;
+      const typeEl = document.getElementById('action-taken-type');
+      const notesEl = document.getElementById('action-taken-notes');
+      const actionType = presetType || typeEl.value;
+      const notes = presetType
+        ? `${presetType} executed for ${b.id} (${b.unit}) under ${classifyAccount(b).handler}.`
+        : (notesEl.value.trim() || `${actionType} logged for ${b.id}.`);
 
-      document.getElementById('zoom-loan-id').textContent = `${b.id} • ${b.clientType} • ${b.isAL ? 'AL Classified' : 'Standard Loan'}`;
-      document.getElementById('zoom-name').textContent = b.name;
+      const store = getActionsStore();
+      store.actionsTakenLog.unshift({
+        id: 'ACT-' + Math.floor(1000 + Math.random() * 8999),
+        borrowerId: b.id,
+        borrowerName: b.name,
+        actionType,
+        notes,
+        officer: classifyAccount(b).handler,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      });
+      saveActionsStore(store);
 
-      document.getElementById('zoom-body').innerHTML = `
-        <!-- Status Banner -->
-        <div class="p-3.5 rounded-xl bg-[#F4F6F6] flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-[#5F6D6E] block">Collection &amp; Handling Assignment</span>
-            <strong class="text-sm text-[#1D292A]">${policy.handler}</strong>
-          </div>
-          <span class="px-3 py-1 rounded-full text-xs font-extrabold ${badgeClass(b.daysLate)}">${policy.badge} (${b.daysLate}d past due)</span>
-        </div>
-
-        <!-- Customer Submitted Application Profile -->
-        <div>
-          <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-[#5F6D6E] mb-2">Customer Application &amp; Income Details</h4>
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-            <div class="p-3 rounded-xl border border-slate-200">
-              <span class="text-[10px] text-[#5F6D6E] block">Declared Monthly Income</span>
-              <strong class="text-sm font-extrabold text-[#0E7C7B]">${php(b.income)}</strong>
-            </div>
-            <div class="p-3 rounded-xl border border-slate-200">
-              <span class="text-[10px] text-[#5F6D6E] block">Debt-to-Income (DTI)</span>
-              <strong class="text-sm font-extrabold text-[#1D292A]">${dtiRatio}%</strong>
-            </div>
-            <div class="p-3 rounded-xl border border-slate-200">
-              <span class="text-[10px] text-[#5F6D6E] block">Client Classification</span>
-              <strong class="text-sm font-extrabold text-[#1D292A]">${b.clientType}</strong>
-            </div>
-            <div class="p-3 rounded-xl border border-slate-200">
-              <span class="text-[10px] text-[#5F6D6E] block">Handling Unit / City</span>
-              <strong class="text-sm font-extrabold text-[#1D292A]">${b.location}</strong>
-            </div>
-            <div class="p-3 rounded-xl border border-slate-200">
-              <span class="text-[10px] text-[#5F6D6E] block">Servicing Dealer</span>
-              <strong class="text-sm font-extrabold text-[#1D292A]">${b.dealer}</strong>
-            </div>
-            <div class="p-3 rounded-xl border border-slate-200">
-              <span class="text-[10px] text-[#5F6D6E] block">Redemption Window</span>
-              <strong class="text-sm font-extrabold text-[#1D292A]">${policy.redemptionYears}</strong>
-            </div>
-          </div>
-        </div>
-
-        <!-- Collateral & Loan Structure -->
-        <div>
-          <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-[#5F6D6E] mb-2">Collateral &amp; Loan Computation</h4>
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-            <div class="p-3 rounded-xl bg-[#F4F6F6]">
-              <span class="text-[10px] text-[#5F6D6E] block">Financed Unit</span>
-              <strong class="font-extrabold text-[#1D292A]">${b.unit}</strong>
-            </div>
-            <div class="p-3 rounded-xl bg-[#F4F6F6]">
-              <span class="text-[10px] text-[#5F6D6E] block">Unit SRP</span>
-              <strong class="font-extrabold text-[#1D292A]">${php(b.srp || 0)}</strong>
-            </div>
-            <div class="p-3 rounded-xl bg-[#F4F6F6]">
-              <span class="text-[10px] text-[#5F6D6E] block">Downpayment (${b.dpPct || 20}%)</span>
-              <strong class="font-extrabold text-[#1D292A]">${php(dpAmount)}</strong>
-            </div>
-            <div class="p-3 rounded-xl bg-[#F4F6F6]">
-              <span class="text-[10px] text-[#5F6D6E] block">Financed Principal</span>
-              <strong class="font-extrabold text-[#1D292A]">${php(financedPrincipal)}</strong>
-            </div>
-            <div class="p-3 rounded-xl bg-[#F4F6F6]">
-              <span class="text-[10px] text-[#5F6D6E] block">Term &amp; Cutoffs</span>
-              <strong class="font-extrabold text-[#1D292A]">${b.termMonths || 24} mos (${(b.termMonths || 24) * 2} cutoffs)</strong>
-            </div>
-            <div class="p-3 rounded-xl bg-[#F4F6F6]">
-              <span class="text-[10px] text-[#5F6D6E] block">Semi-Monthly / Monthly</span>
-              <strong class="font-extrabold text-[#1D292A]">${php(b.semiDue)} / ${php(monthlyDue)}</strong>
-            </div>
-            <div class="p-3 rounded-xl bg-[#F4F6F6]">
-              <span class="text-[10px] text-[#5F6D6E] block">Total Contract Payable</span>
-              <strong class="font-extrabold text-[#1D292A]">${php(b.totalLoan)}</strong>
-            </div>
-            <div class="p-3 rounded-xl bg-[#F4F6F6]">
-              <span class="text-[10px] text-[#5F6D6E] block">Total Paid (${paidPct}%)</span>
-              <strong class="font-extrabold text-[#0E7C7B]">${php(paidTotal)}</strong>
-            </div>
-            <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
-              <span class="text-[10px] text-[#C8102E] block">Remaining Balance</span>
-              <strong class="font-extrabold text-[#C8102E]">${php(b.outstanding)}</strong>
-            </div>
-          </div>
-        </div>
-
-        <!-- Synced Payment Ledger -->
-        <div>
-          <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-[#5F6D6E] mb-2">Synced Payment History (${logs.length})</h4>
-          <div class="space-y-1.5 max-h-40 overflow-y-auto">
-            ${logs.length
-              ? logs.map(l => `
-                  <div class="p-2.5 rounded-xl bg-[#F4F6F6] flex items-center justify-between">
-                    <div>
-                      <p class="font-bold text-[#1D292A]">${l.dealer}</p>
-                      <p class="text-[10px] text-[#5F6D6E]">${l.ref} &bull; ${l.time}</p>
-                    </div>
-                    <strong class="text-[#0E7C7B]">${php(l.amount)}</strong>
-                  </div>
-                `).join('')
-              : '<p class="text-[#5F6D6E] italic">No new synced transactions recorded in this session yet.</p>'}
-          </div>
-        </div>
-      `;
-
-      document.getElementById('account-zoom-modal').classList.remove('hidden');
+      if (notesEl) notesEl.value = '';
+      showToast(`Logged action taken: ${actionType}`);
+      renderDashboard();
     }
 
-    function closeAccountZoom() {
-      document.getElementById('account-zoom-modal').classList.add('hidden');
+    function simulateBatchAging() {
+      const list = getSharedBorrowers();
+      list.forEach(b => {
+        if (b.outstanding > 0) b.daysLate += 30;
+      });
+      saveSharedBorrowers(list);
+      showToast('Aged active portfolio by +30 DPD');
+      renderDashboard();
+    }
+
+    function selectBorrower(id) {
+      selectedBorrowerId = id;
+      renderDashboard();
     }
 
     function renderDashboard() {
       const list = getSharedBorrowers();
       if (!list.length) return;
+      if (!selectedBorrowerId || !list.some(b => b.id === selectedBorrowerId)) {
+        selectedBorrowerId = list[1] ? list[1].id : list[0].id;
+      }
 
-      let totalBal = 0, currentCnt = 0;
-      let tier60Cnt = 0, tier60Bal = 0;
-      let tier90Cnt = 0, tier90Bal = 0;
-      let nplCnt = 0, nplBal = 0;
+      const store = getActionsStore();
+      const tierFilter = document.getElementById('filter-tier').value;
+
+      // KPIs
+      let totalBal = 0;
+      let t1 = 0, t2 = 0, t3 = 0;
+      let pendingCount = 0;
 
       list.forEach(b => {
-        const bal = Number(b.outstanding);
-        totalBal += bal;
-        if (b.daysLate <= 0) currentCnt++;
-        else if (b.daysLate <= 60) { tier60Cnt++; tier60Bal += bal; }
-        else if (b.daysLate <= 90) { tier90Cnt++; tier90Bal += bal; }
-        else { nplCnt++; nplBal += bal; }
+        totalBal += Number(b.outstanding || 0);
+        const meta = classifyAccount(b);
+        if (meta.tierKey === '1-60') t1++;
+        else if (meta.tierKey === '61-90') t2++;
+        else if (meta.tierKey === '91-120') t3++;
+
+        const items = getBorrowerAllActionItems(b);
+        items.forEach(it => {
+          if (!store.completedChecklist[`${b.id}::${it.id}`]) pendingCount++;
+        });
       });
 
       document.getElementById('kpi-total-bal').textContent = php(totalBal);
-      document.getElementById('kpi-current-count').textContent = `${currentCnt} Current Accounts`;
-      document.getElementById('kpi-60-count').textContent = `${tier60Cnt} Accounts`;
-      document.getElementById('kpi-60-bal').textContent = php(tier60Bal);
-      document.getElementById('kpi-90-count').textContent = `${tier90Cnt} Accounts`;
-      document.getElementById('kpi-90-bal').textContent = php(tier90Bal);
-      document.getElementById('kpi-npl-count').textContent = `${nplCnt} Accounts`;
-      document.getElementById('kpi-npl-bal').textContent = php(nplBal);
+      document.getElementById('kpi-acct-count').textContent = `${list.length} Active Accounts`;
+      document.getElementById('kpi-tier1-count').textContent = t1;
+      document.getElementById('kpi-tier2-count').textContent = t2;
+      document.getElementById('kpi-tier3-count').textContent = t3;
+      document.getElementById('kpi-pending-actions').textContent = pendingCount;
+      document.getElementById('kpi-completed-actions').textContent = `${store.actionsTakenLog.length} Actions Logged`;
 
-      const tierFilter = document.getElementById('tier-filter').value;
-      const unitFilter = document.getElementById('unit-filter').value;
-      const dealerFilter = document.getElementById('dealer-filter').value;
-      const typeFilter = document.getElementById('type-filter').value;
-      const q = document.getElementById('dash-search').value.trim().toLowerCase();
+      // Filtered Table
+      const filtered = list.filter(b => tierFilter === 'ALL' || classifyAccount(b).tierKey === tierFilter);
+      document.getElementById('queue-badge').textContent = `${filtered.length} Accounts`;
 
-      const filtered = list.filter(b => {
-        const policy = classifyCollectionPolicy(b.daysLate, b.location, b.isAL, b.clientType);
-        const matchTier = tierFilter === 'ALL' || policy.tier === tierFilter;
-        const matchUnit = unitFilter === 'ALL' || b.location === unitFilter;
-        const matchDealer = dealerFilter === 'ALL' || b.dealer === dealerFilter;
-        const matchType = typeFilter === 'ALL' || b.clientType === typeFilter;
-        const matchQ = !q || b.name.toLowerCase().includes(q) || b.id.toLowerCase().includes(q) || b.location.toLowerCase().includes(q) || b.unit.toLowerCase().includes(q);
-        return matchTier && matchUnit && matchDealer && matchType && matchQ;
-      });
-
-      document.getElementById('dash-visible-count').textContent = filtered.length;
-
-      const tbody = document.getElementById('dash-table-body');
+      const tbody = document.getElementById('borrower-table-body');
       tbody.innerHTML = filtered.map(b => {
-        const policy = classifyCollectionPolicy(b.daysLate, b.location, b.isAL, b.clientType);
+        const meta = classifyAccount(b);
+        const items = getBorrowerAllActionItems(b);
+        const nextPending = items.find(it => !store.completedChecklist[`${b.id}::${it.id}`]);
+        const latestLog = store.actionsTakenLog.find(l => l.borrowerId === b.id);
+        const isSelected = b.id === selectedBorrowerId;
 
         return `
-          <tr onclick="openAccountZoom('${b.id}')" class="hover:bg-slate-50 cursor-pointer transition-colors">
-            <td class="p-3">
-              <p class="font-extrabold text-[#1D292A]">${b.name}</p>
-              <p class="text-[11px] text-[#5F6D6E] font-mono">${b.id} &bull; ${b.clientType}</p>
+          <tr onclick="selectBorrower('${b.id}')" class="cursor-pointer transition-colors ${isSelected ? 'bg-rose-50/70' : 'hover:bg-slate-50'}">
+            <td class="py-3.5 px-4">
+              <div class="font-extrabold text-[#1D292A]">${b.name}</div>
+              <div class="text-[11px] text-[#5F6D6E] font-mono">${b.id} &bull; ${php(b.outstanding)}</div>
             </td>
-            <td class="p-3">
-              <p class="font-bold text-[#1D292A]">${policy.handler}</p>
-              <p class="text-[11px] text-[#5F6D6E]">${b.dealer} &bull; ${b.unit}</p>
+            <td class="py-3.5 px-3">
+              <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold ${meta.badgeClass}">${meta.tierLabel}</span>
+              <span class="block text-[10px] text-[#5F6D6E] mt-0.5">${meta.handler}</span>
             </td>
-            <td class="p-3">
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${badgeClass(b.daysLate)}">${policy.badge}</span>
-              <p class="text-[11px] text-[#5F6D6E] mt-1">${b.daysLate}d past due</p>
+            <td class="py-3.5 px-3 max-w-[180px]">
+              ${nextPending
+                ? `<span class="text-[11px] font-bold text-[#1D292A] line-clamp-2">${nextPending.title}</span>`
+                : `<span class="text-[11px] font-extrabold text-emerald-700">&#10003; All stage items done</span>`}
             </td>
-            <td class="p-3 font-bold text-[#0E7C7B]">${php(b.income)}</td>
-            <td class="p-3 font-extrabold text-[#1D292A]">${php(b.outstanding)}</td>
-            <td class="p-3">
-              <p class="text-[11px] font-bold text-[#1D292A]">${b.foreclosureStatus || 'None'}</p>
-              <p class="text-[10px] text-[#5F6D6E]">${b.daysLate > 90 ? b.redemptionStatus : policy.redemptionYears}</p>
+            <td class="py-3.5 px-3 max-w-[170px]">
+              ${latestLog
+                ? `<span class="block text-[11px] font-extrabold text-[#0E7C7B]">${latestLog.actionType}</span>
+                   <span class="block text-[10px] text-[#5F6D6E]">${latestLog.time}</span>`
+                : `<span class="text-[11px] text-[#5F6D6E]">No action logged yet</span>`}
             </td>
-            <td class="p-3 text-right">
-              <button type="button" onclick="event.stopPropagation(); openAccountZoom('${b.id}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-[11px] font-bold text-[#1D292A]">
-                Inspect
+            <td class="py-3.5 px-4 text-right">
+              <button type="button" class="px-2.5 py-1 rounded-lg ${isSelected ? 'bg-[#C8102E] text-white' : 'bg-slate-100 text-[#1D292A]'} text-[11px] font-extrabold">
+                Open
               </button>
             </td>
           </tr>
         `;
       }).join('');
+
+      // Selected Account Workbench
+      const sb = list.find(b => b.id === selectedBorrowerId) || list[0];
+      const sMeta = classifyAccount(sb);
+      const sItems = getBorrowerAllActionItems(sb);
+      const sLogs = store.actionsTakenLog.filter(l => l.borrowerId === sb.id);
+      const redemptionYears = sb.clientType === 'Corporate' ? '1.5 Years' : '1 Year';
+
+      document.getElementById('selected-account-workbench').innerHTML = `
+        <div class="flex items-start justify-between gap-2 pb-3 border-b border-slate-100">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${sMeta.badgeClass}">${sMeta.tierLabel}</span>
+              <span class="text-[11px] font-mono font-bold text-[#5F6D6E]">${sb.id}</span>
+            </div>
+            <h2 class="text-base font-extrabold text-[#1D292A] mt-1">${sb.name}</h2>
+            <p class="text-xs text-[#5F6D6E]">${sb.unit} &bull; ${sb.location} (${sb.clientType} &bull; ${redemptionYears} Redemption)</p>
+          </div>
+          <div class="text-right">
+            <span class="text-[10px] text-[#5F6D6E] block">Outstanding</span>
+            <strong class="text-sm font-extrabold text-[#C8102E]">${php(sb.outstanding)}</strong>
+          </div>
+        </div>
+
+        <!-- SECTION 1: ACTION ITEMS CHECKLIST -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#1D292A]">Action Items (Next Steps)</h3>
+            <span class="text-[10px] font-bold text-[#0E7C7B]">${sMeta.handler}</span>
+          </div>
+
+          <div class="space-y-2">
+            ${sItems.map(item => {
+              const checked = !!store.completedChecklist[`${sb.id}::${item.id}`];
+              return `
+                <label class="flex items-start gap-2.5 p-2.5 rounded-xl border ${checked ? 'bg-emerald-50/50 border-emerald-200' : 'bg-[#F4F6F7] border-slate-200'} cursor-pointer">
+                  <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleActionItem('${sb.id}', '${item.id}')" class="mt-0.5 h-4 w-4 accent-[#0E7C7B] rounded cursor-pointer shrink-0" />
+                  <div class="flex-1 text-xs">
+                    <p class="font-bold ${checked ? 'line-through text-[#5F6D6E]' : 'text-[#1D292A]'}">${item.title}</p>
+                    <div class="flex items-center gap-2 mt-0.5 text-[10px]">
+                      <span class="font-extrabold text-[#C8102E]">${item.priority}</span>
+                      <span class="text-[#5F6D6E]">&bull; Owner: ${item.owner}</span>
+                    </div>
+                  </div>
+                </label>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Add Custom Action Item -->
+          <div class="flex gap-1.5 pt-1">
+            <input id="new-action-item-input" type="text" placeholder="Add follow-up action item..." class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold text-[#1D292A]" />
+            <select id="new-action-item-owner" class="rounded-xl border border-slate-300 bg-[#F4F6F7] px-2 py-2 text-[11px] font-bold text-[#1D292A]">
+              <option value="H.O. Collections">H.O. Coll.</option>
+              <option value="${sb.location} Branch">${sb.location}</option>
+              <option value="Field AL Unit">Field AL</option>
+              <option value="RLG Legal">Legal</option>
+            </select>
+            <button type="button" onclick="addCustomActionItem('${sb.id}')" class="px-3 py-2 rounded-xl bg-[#1D292A] hover:bg-black text-white text-xs font-extrabold">
+              + Add
+            </button>
+          </div>
+        </div>
+
+        <!-- SECTION 2: LOG ACTION TAKEN -->
+        <div class="pt-3 border-t border-slate-100 space-y-2.5">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#1D292A]">Record Action Taken</h3>
+
+          <div class="flex flex-wrap gap-1.5">
+            ${sMeta.quickActions.map(qa => `
+              <button type="button" onclick="logQuickActionTaken('${sb.id}', '${qa}')" class="px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 border border-teal-200 text-[#0E7C7B] text-[10px] font-extrabold">
+                + ${qa}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="space-y-2">
+            <select id="action-taken-type" class="w-full rounded-xl border border-slate-300 bg-[#F4F6F7] px-3 py-2 text-xs font-extrabold text-[#1D292A]">
+              <option value="Outbound Call / SMS Reminder">Outbound Call / SMS Reminder</option>
+              <option value="Promise-to-Pay (PTP) Secured">Promise-to-Pay (PTP) Secured</option>
+              <option value="VYBE Recovery Rebate Offered">VYBE Recovery Rebate Offered</option>
+              <option value="Final Demand Letter (FDL) Served">Final Demand Letter (FDL) Served</option>
+              <option value="Auto-Locate (AL) Field Visit">Auto-Locate (AL) Field Visit</option>
+              <option value="Replevin / Foreclosure Endorsed">Replevin / Foreclosure Endorsed</option>
+            </select>
+            <div class="flex gap-2">
+              <input id="action-taken-notes" type="text" placeholder="Enter collector remarks, PTP date, or FDL receipt #..." class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+              <button type="button" onclick="logQuickActionTaken('${sb.id}')" class="px-4 py-2 rounded-xl bg-[#C8102E] hover:bg-red-800 text-white text-xs font-extrabold shrink-0">
+                Log Action
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 3: ACTIONS TAKEN HISTORY FOR SELECTED BORROWER -->
+        <div class="pt-3 border-t border-slate-100 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#1D292A]">Actions Taken History (${sLogs.length})</h3>
+            <span class="text-[10px] text-[#5F6D6E]">Chronological Log</span>
+          </div>
+          <div class="space-y-2 max-h-52 overflow-y-auto">
+            ${sLogs.length
+              ? sLogs.map(log => `
+                  <div class="p-2.5 rounded-xl bg-[#F4F6F7] border border-slate-200/80 text-xs space-y-0.5">
+                    <div class="flex items-center justify-between">
+                      <span class="font-extrabold text-[#0E7C7B]">${log.actionType}</span>
+                      <span class="text-[10px] font-bold text-[#5F6D6E]">${log.time}</span>
+                    </div>
+                    <p class="text-[11px] text-[#1D292A] leading-snug">${log.notes}</p>
+                    <p class="text-[10px] text-[#5F6D6E]">By: ${log.officer} &bull; ${log.id}</p>
+                  </div>
+                `).join('')
+              : `<p class="text-xs text-[#5F6D6E] py-2">No actions recorded for this account yet.</p>`}
+          </div>
+        </div>
+      `;
+
+      // Portfolio Actions Taken Feed
+      const pActionsEl = document.getElementById('portfolio-actions-feed');
+      pActionsEl.innerHTML = store.actionsTakenLog.slice(0, 8).map(log => `
+        <div onclick="selectBorrower('${log.borrowerId}')" class="p-2.5 rounded-xl bg-[#F4F6F7] hover:bg-slate-100 cursor-pointer space-y-0.5">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-[#1D292A]">${log.borrowerName} <span class="font-mono text-[10px] text-[#5F6D6E]">(${log.borrowerId})</span></span>
+            <span class="text-[10px] text-[#5F6D6E]">${log.time}</span>
+          </div>
+          <p class="text-[11px] font-bold text-[#0E7C7B]">${log.actionType}</p>
+          <p class="text-[11px] text-[#5F6D6E] line-clamp-2">${log.notes}</p>
+        </div>
+      `).join('');
+
+      // Portfolio Payments Feed
+      const logs = getSharedLogs();
+      const pPayEl = document.getElementById('portfolio-payments-feed');
+      pPayEl.innerHTML = logs.length
+        ? logs.slice(0, 8).map(l => `
+            <div class="p-2.5 rounded-xl bg-[#F4F6F7] flex items-center justify-between gap-2">
+              <div>
+                <p class="font-extrabold text-[#1D292A]">${l.buyer} <span class="font-mono text-[10px] text-[#5F6D6E]">(${l.borrowerId})</span></p>
+                <p class="text-[10px] text-[#5F6D6E]">${l.dealer} &bull; ${l.time}</p>
+              </div>
+              <strong class="text-xs font-extrabold text-emerald-700">+${php(l.amount)}</strong>
+            </div>
+          `).join('')
+        : `<p class="text-xs text-[#5F6D6E]">No payments posted yet. Payments from BPI Mobile or VYBE appear here live.</p>`;
     }
 
     window.addEventListener('storage', (e) => {
-      if (e.key === STORAGE_KEY || e.key === LOGS_KEY) {
+      if (e.key === STORAGE_KEY || e.key === LOGS_KEY || e.key === ACTIONS_KEY) {
         renderDashboard();
       }
     });
