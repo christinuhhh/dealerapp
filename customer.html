@@ -72,7 +72,7 @@
     </div>
 
     <!-- =============================================================== -->
-    <!-- TAB 1: ACCOUNTS (MATCHING BPI MOBILE SCREENSHOTS)               -->
+    <!-- TAB 1: ACCOUNTS (EXACT BPI MOBILE SCREENSHOT LAYOUT)            -->
     <!-- =============================================================== -->
     <div id="bpi-tab-accounts" class="pb-4">
       <!-- Greeting Header -->
@@ -116,7 +116,7 @@
         </div>
       </section>
 
-      <!-- Eye Privacy Toggle + Category Pills -->
+      <!-- Eye Privacy Toggle + EXACT BPI Category Pills: Deposits | Investments | Cards | Loans | Track & Plan -->
       <section class="px-5 mt-5 flex items-center gap-2.5">
         <button type="button" onclick="toggleBalancesVisibility()" class="w-9 h-9 rounded-full bg-[#EAEFEF] flex items-center justify-center text-[#1D292A] shrink-0" aria-label="Toggle balance visibility">
           <svg id="eye-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -126,11 +126,8 @@
         </button>
         <div class="h-5 w-[1px] bg-slate-300 shrink-0"></div>
 
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
-          <button type="button" onclick="selectAccountPill('loans')" id="pill-loans" class="px-4 py-2 rounded-full bg-[#2F3E40] text-white text-xs font-bold shrink-0 transition-colors">
-            Loans
-          </button>
-          <button type="button" onclick="selectAccountPill('deposits')" id="pill-deposits" class="px-4 py-2 rounded-full bg-[#EAEFEF] text-[#1D292A] text-xs font-bold shrink-0 transition-colors">
+        <div id="pill-strip" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
+          <button type="button" onclick="selectAccountPill('deposits')" id="pill-deposits" class="px-4 py-2 rounded-full bg-[#2F3E40] text-white text-xs font-bold shrink-0 transition-colors">
             Deposits
           </button>
           <button type="button" onclick="selectAccountPill('investments')" id="pill-investments" class="px-4 py-2 rounded-full bg-[#EAEFEF] text-[#1D292A] text-xs font-bold shrink-0 transition-colors">
@@ -139,14 +136,51 @@
           <button type="button" onclick="selectAccountPill('cards')" id="pill-cards" class="px-4 py-2 rounded-full bg-[#EAEFEF] text-[#1D292A] text-xs font-bold shrink-0 transition-colors">
             Cards
           </button>
+          <button type="button" onclick="selectAccountPill('loans')" id="pill-loans" class="px-4 py-2 rounded-full bg-[#EAEFEF] text-[#1D292A] text-xs font-bold shrink-0 transition-colors relative">
+            Loans
+            <span id="loans-pill-dot" class="inline-block w-1.5 h-1.5 rounded-full bg-[#C8102E] ml-1 align-middle"></span>
+          </button>
           <button type="button" onclick="selectAccountPill('track')" id="pill-track" class="px-4 py-2 rounded-full bg-[#EAEFEF] text-[#1D292A] text-xs font-bold shrink-0 transition-colors">
             Track &amp; Plan
           </button>
         </div>
       </section>
 
-      <!-- PILL VIEW 1: LOANS -->
-      <section id="subview-loans" class="px-5 mt-5 space-y-3.5">
+      <!-- PILL VIEW 1: DEPOSITS (Default Active View Matching Actual BPI App) -->
+      <section id="subview-deposits" class="px-5 mt-5 space-y-3.5">
+        <h2 class="text-[17px] font-extrabold text-[#1D292A]">Deposits</h2>
+
+        <div class="bpi-card p-4 space-y-3">
+          <div>
+            <p class="text-[13px] font-extrabold uppercase tracking-wide text-[#1D292A]">PAYROLL ACCOUNT</p>
+            <p class="text-xs text-[#5F6D6E] font-medium mt-0.5">3729745668</p>
+          </div>
+          <div class="text-right">
+            <div class="flex items-baseline justify-end gap-1">
+              <span class="text-[11px] font-semibold text-[#5F6D6E]">PHP</span>
+              <span id="dep-payroll-bal" class="text-[18px] font-extrabold text-[#1D292A]">18,450.00</span>
+            </div>
+            <p class="text-[11px] text-[#5F6D6E]">Available balance</p>
+          </div>
+        </div>
+
+        <div class="bpi-card p-4 space-y-3">
+          <div>
+            <p class="text-[13px] font-extrabold uppercase tracking-wide text-[#1D292A]">SAVINGS ACCOUNT</p>
+            <p class="text-xs text-[#5F6D6E] font-medium mt-0.5">4019022138</p>
+          </div>
+          <div class="text-right">
+            <div class="flex items-baseline justify-end gap-1">
+              <span class="text-[11px] font-semibold text-[#5F6D6E]">PHP</span>
+              <span id="dep-savings-bal" class="text-[18px] font-extrabold text-[#1D292A]">6,200.00</span>
+            </div>
+            <p class="text-[11px] text-[#5F6D6E]">Available balance</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PILL VIEW 2: LOANS (4th Pill Position Matching Actual BPI App) -->
+      <section id="subview-loans" class="hidden px-5 mt-5 space-y-3.5">
         <div class="flex items-center justify-between">
           <h2 class="text-[17px] font-extrabold text-[#1D292A]">Loans</h2>
           <span id="loan-status-badge" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">Current</span>
@@ -181,7 +215,7 @@
             <div id="loan-progress-fill" class="h-full bg-[#C8102E] rounded-full" style="width: 28%"></div>
           </div>
 
-          <!-- Single Pay Loan Button -->
+          <!-- Pay Loan Button -->
           <div class="pt-1">
             <button type="button" onclick="openPayModal()" class="w-full py-2.5 rounded-xl bg-[#C8102E] hover:bg-red-800 text-white text-xs font-bold transition-colors">
               Pay Loan
@@ -196,39 +230,6 @@
             <span class="text-[11px] font-bold text-[#0E7C7B]">Synced</span>
           </div>
           <div id="loan-tx-list" class="space-y-2"></div>
-        </div>
-      </section>
-
-      <!-- PILL VIEW 2: DEPOSITS -->
-      <section id="subview-deposits" class="hidden px-5 mt-5 space-y-3.5">
-        <h2 class="text-[17px] font-extrabold text-[#1D292A]">Deposits</h2>
-
-        <div class="bpi-card p-4 space-y-3">
-          <div>
-            <p class="text-[13px] font-extrabold uppercase tracking-wide text-[#1D292A]">PAYROLL ACCOUNT</p>
-            <p class="text-xs text-[#5F6D6E] font-medium mt-0.5">3729745668</p>
-          </div>
-          <div class="text-right">
-            <div class="flex items-baseline justify-end gap-1">
-              <span class="text-[11px] font-semibold text-[#5F6D6E]">PHP</span>
-              <span id="dep-payroll-bal" class="text-[18px] font-extrabold text-[#1D292A]">18,450.00</span>
-            </div>
-            <p class="text-[11px] text-[#5F6D6E]">Available balance</p>
-          </div>
-        </div>
-
-        <div class="bpi-card p-4 space-y-3">
-          <div>
-            <p class="text-[13px] font-extrabold uppercase tracking-wide text-[#1D292A]">SAVINGS ACCOUNT</p>
-            <p class="text-xs text-[#5F6D6E] font-medium mt-0.5">4019022138</p>
-          </div>
-          <div class="text-right">
-            <div class="flex items-baseline justify-end gap-1">
-              <span class="text-[11px] font-semibold text-[#5F6D6E]">PHP</span>
-              <span id="dep-savings-bal" class="text-[18px] font-extrabold text-[#1D292A]">6,200.00</span>
-            </div>
-            <p class="text-[11px] text-[#5F6D6E]">Available balance</p>
-          </div>
         </div>
       </section>
 
@@ -535,15 +536,15 @@
     }
 
     function selectAccountPill(pill) {
-      ['loans', 'deposits', 'investments', 'cards', 'track'].forEach(p => {
+      ['deposits', 'investments', 'cards', 'loans', 'track'].forEach(p => {
         const btn = document.getElementById('pill-' + p);
         btn.className = p === pill
           ? 'px-4 py-2 rounded-full bg-[#2F3E40] text-white text-xs font-bold shrink-0 transition-colors'
           : 'px-4 py-2 rounded-full bg-[#EAEFEF] text-[#1D292A] text-xs font-bold shrink-0 transition-colors';
       });
 
-      document.getElementById('subview-loans').classList.toggle('hidden', pill !== 'loans');
       document.getElementById('subview-deposits').classList.toggle('hidden', pill !== 'deposits');
+      document.getElementById('subview-loans').classList.toggle('hidden', pill !== 'loans');
       const otherEl = document.getElementById('subview-other-pill');
       if (['investments', 'cards', 'track'].includes(pill)) {
         otherEl.classList.remove('hidden');

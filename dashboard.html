@@ -55,7 +55,7 @@
       <div class="w-10 h-10 rounded-xl bg-[#C8102E] text-white font-extrabold text-sm flex items-center justify-center">BPI</div>
       <div>
         <h1 class="text-lg font-extrabold text-[#1D292A]">RLG Portfolio, Collections &amp; Foreclosure Dashboard</h1>
-        <p class="text-xs text-[#5F6D6E]">Retail Lending Group &bull; Live Account Monitoring</p>
+        <p class="text-xs text-[#5F6D6E]">Retail Lending Group &bull; Click any account row to inspect customer application details</p>
       </div>
     </div>
   </header>
@@ -146,9 +146,10 @@
               <th class="p-3">Account</th>
               <th class="p-3">Handling Unit / Dealer</th>
               <th class="p-3">Status &amp; Aging</th>
+              <th class="p-3">Monthly Income</th>
               <th class="p-3">Balance</th>
-              <th class="p-3">Rate Reduction</th>
               <th class="p-3">Title / Redemption</th>
+              <th class="p-3 text-right">Details</th>
             </tr>
           </thead>
           <tbody id="dash-table-body" class="divide-y divide-slate-100"></tbody>
@@ -156,6 +157,21 @@
       </div>
     </section>
   </main>
+
+  <!-- ZOOM-IN ACCOUNT DETAIL MODAL -->
+  <div id="account-zoom-modal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4" onclick="if(event.target===this) closeAccountZoom()">
+    <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-5 py-4 bg-[#1D292A] text-white flex items-center justify-between">
+        <div>
+          <p id="zoom-loan-id" class="text-[11px] font-mono text-amber-300">LN-2026-9001</p>
+          <h3 id="zoom-name" class="text-lg font-extrabold">Carlo Mendoza</h3>
+        </div>
+        <button type="button" onclick="closeAccountZoom()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-base">&times;</button>
+      </div>
+
+      <div id="zoom-body" class="p-5 overflow-y-auto space-y-4 text-xs"></div>
+    </div>
+  </div>
 
   <script>
     const STORAGE_KEY = 'bpi_rlg_shared_borrowers_v3';
@@ -184,6 +200,10 @@
       return JSON.parse(raw);
     }
 
+    function getSharedLogs() {
+      return JSON.parse(localStorage.getItem(LOGS_KEY) || '[]');
+    }
+
     const php = (n) => 'PHP ' + Number(n).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
     function resetFilters() {
@@ -200,6 +220,132 @@
       if (daysLate <= 60) return 'bg-amber-100 text-amber-800';
       if (daysLate <= 90) return 'bg-orange-100 text-orange-800';
       return 'bg-rose-100 text-rose-800';
+    }
+
+    function openAccountZoom(id) {
+      const b = getSharedBorrowers().find(item => item.id === id);
+      if (!b) return;
+      const policy = classifyCollectionPolicy(b.daysLate, b.location, b.isAL, b.clientType);
+      const logs = getSharedLogs().filter(l => l.borrowerId === b.id);
+
+      const monthlyDue = b.semiDue * 2;
+      const dtiRatio = b.income > 0 ? ((monthlyDue / b.income) * 100).toFixed(1) : '0.0';
+      const dpAmount = (b.srp || 0) * ((b.dpPct || 20) / 100);
+      const financedPrincipal = (b.srp || 0) - dpAmount;
+      const paidTotal = Math.max(0, b.totalLoan - b.outstanding);
+      const paidPct = b.totalLoan > 0 ? Math.min(100, Math.round((paidTotal / b.totalLoan) * 100)) : 0;
+
+      document.getElementById('zoom-loan-id').textContent = `${b.id} • ${b.clientType} • ${b.isAL ? 'AL Classified' : 'Standard Loan'}`;
+      document.getElementById('zoom-name').textContent = b.name;
+
+      document.getElementById('zoom-body').innerHTML = `
+        <!-- Status Banner -->
+        <div class="p-3.5 rounded-xl bg-[#F4F6F6] flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#5F6D6E] block">Collection &amp; Handling Assignment</span>
+            <strong class="text-sm text-[#1D292A]">${policy.handler}</strong>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-extrabold ${badgeClass(b.daysLate)}">${policy.badge} (${b.daysLate}d past due)</span>
+        </div>
+
+        <!-- Customer Submitted Application Profile -->
+        <div>
+          <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-[#5F6D6E] mb-2">Customer Application &amp; Income Details</h4>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <div class="p-3 rounded-xl border border-slate-200">
+              <span class="text-[10px] text-[#5F6D6E] block">Declared Monthly Income</span>
+              <strong class="text-sm font-extrabold text-[#0E7C7B]">${php(b.income)}</strong>
+            </div>
+            <div class="p-3 rounded-xl border border-slate-200">
+              <span class="text-[10px] text-[#5F6D6E] block">Debt-to-Income (DTI)</span>
+              <strong class="text-sm font-extrabold text-[#1D292A]">${dtiRatio}%</strong>
+            </div>
+            <div class="p-3 rounded-xl border border-slate-200">
+              <span class="text-[10px] text-[#5F6D6E] block">Client Classification</span>
+              <strong class="text-sm font-extrabold text-[#1D292A]">${b.clientType}</strong>
+            </div>
+            <div class="p-3 rounded-xl border border-slate-200">
+              <span class="text-[10px] text-[#5F6D6E] block">Handling Unit / City</span>
+              <strong class="text-sm font-extrabold text-[#1D292A]">${b.location}</strong>
+            </div>
+            <div class="p-3 rounded-xl border border-slate-200">
+              <span class="text-[10px] text-[#5F6D6E] block">Servicing Dealer</span>
+              <strong class="text-sm font-extrabold text-[#1D292A]">${b.dealer}</strong>
+            </div>
+            <div class="p-3 rounded-xl border border-slate-200">
+              <span class="text-[10px] text-[#5F6D6E] block">Redemption Window</span>
+              <strong class="text-sm font-extrabold text-[#1D292A]">${policy.redemptionYears}</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collateral & Loan Structure -->
+        <div>
+          <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-[#5F6D6E] mb-2">Collateral &amp; Loan Computation</h4>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <div class="p-3 rounded-xl bg-[#F4F6F6]">
+              <span class="text-[10px] text-[#5F6D6E] block">Financed Unit</span>
+              <strong class="font-extrabold text-[#1D292A]">${b.unit}</strong>
+            </div>
+            <div class="p-3 rounded-xl bg-[#F4F6F6]">
+              <span class="text-[10px] text-[#5F6D6E] block">Unit SRP</span>
+              <strong class="font-extrabold text-[#1D292A]">${php(b.srp || 0)}</strong>
+            </div>
+            <div class="p-3 rounded-xl bg-[#F4F6F6]">
+              <span class="text-[10px] text-[#5F6D6E] block">Downpayment (${b.dpPct || 20}%)</span>
+              <strong class="font-extrabold text-[#1D292A]">${php(dpAmount)}</strong>
+            </div>
+            <div class="p-3 rounded-xl bg-[#F4F6F6]">
+              <span class="text-[10px] text-[#5F6D6E] block">Financed Principal</span>
+              <strong class="font-extrabold text-[#1D292A]">${php(financedPrincipal)}</strong>
+            </div>
+            <div class="p-3 rounded-xl bg-[#F4F6F6]">
+              <span class="text-[10px] text-[#5F6D6E] block">Term &amp; Cutoffs</span>
+              <strong class="font-extrabold text-[#1D292A]">${b.termMonths || 24} mos (${(b.termMonths || 24) * 2} cutoffs)</strong>
+            </div>
+            <div class="p-3 rounded-xl bg-[#F4F6F6]">
+              <span class="text-[10px] text-[#5F6D6E] block">Semi-Monthly / Monthly</span>
+              <strong class="font-extrabold text-[#1D292A]">${php(b.semiDue)} / ${php(monthlyDue)}</strong>
+            </div>
+            <div class="p-3 rounded-xl bg-[#F4F6F6]">
+              <span class="text-[10px] text-[#5F6D6E] block">Total Contract Payable</span>
+              <strong class="font-extrabold text-[#1D292A]">${php(b.totalLoan)}</strong>
+            </div>
+            <div class="p-3 rounded-xl bg-[#F4F6F6]">
+              <span class="text-[10px] text-[#5F6D6E] block">Total Paid (${paidPct}%)</span>
+              <strong class="font-extrabold text-[#0E7C7B]">${php(paidTotal)}</strong>
+            </div>
+            <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+              <span class="text-[10px] text-[#C8102E] block">Remaining Balance</span>
+              <strong class="font-extrabold text-[#C8102E]">${php(b.outstanding)}</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Synced Payment Ledger -->
+        <div>
+          <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-[#5F6D6E] mb-2">Synced Payment History (${logs.length})</h4>
+          <div class="space-y-1.5 max-h-40 overflow-y-auto">
+            ${logs.length
+              ? logs.map(l => `
+                  <div class="p-2.5 rounded-xl bg-[#F4F6F6] flex items-center justify-between">
+                    <div>
+                      <p class="font-bold text-[#1D292A]">${l.dealer}</p>
+                      <p class="text-[10px] text-[#5F6D6E]">${l.ref} &bull; ${l.time}</p>
+                    </div>
+                    <strong class="text-[#0E7C7B]">${php(l.amount)}</strong>
+                  </div>
+                `).join('')
+              : '<p class="text-[#5F6D6E] italic">No new synced transactions recorded in this session yet.</p>'}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('account-zoom-modal').classList.remove('hidden');
+    }
+
+    function closeAccountZoom() {
+      document.getElementById('account-zoom-modal').classList.add('hidden');
     }
 
     function renderDashboard() {
@@ -250,10 +396,9 @@
       const tbody = document.getElementById('dash-table-body');
       tbody.innerHTML = filtered.map(b => {
         const policy = classifyCollectionPolicy(b.daysLate, b.location, b.isAL, b.clientType);
-        const isApprovedRR = b.rateReductionStatus && b.rateReductionStatus.includes('Approved');
 
         return `
-          <tr class="hover:bg-slate-50/80">
+          <tr onclick="openAccountZoom('${b.id}')" class="hover:bg-slate-50 cursor-pointer transition-colors">
             <td class="p-3">
               <p class="font-extrabold text-[#1D292A]">${b.name}</p>
               <p class="text-[11px] text-[#5F6D6E] font-mono">${b.id} &bull; ${b.clientType}</p>
@@ -266,13 +411,16 @@
               <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${badgeClass(b.daysLate)}">${policy.badge}</span>
               <p class="text-[11px] text-[#5F6D6E] mt-1">${b.daysLate}d past due</p>
             </td>
+            <td class="p-3 font-bold text-[#0E7C7B]">${php(b.income)}</td>
             <td class="p-3 font-extrabold text-[#1D292A]">${php(b.outstanding)}</td>
-            <td class="p-3">
-              <span class="text-[11px] font-semibold ${isApprovedRR ? 'text-[#0E7C7B]' : 'text-[#5F6D6E]'}">${b.rateReductionStatus || 'Eligible'}</span>
-            </td>
             <td class="p-3">
               <p class="text-[11px] font-bold text-[#1D292A]">${b.foreclosureStatus || 'None'}</p>
               <p class="text-[10px] text-[#5F6D6E]">${b.daysLate > 90 ? b.redemptionStatus : policy.redemptionYears}</p>
+            </td>
+            <td class="p-3 text-right">
+              <button type="button" onclick="event.stopPropagation(); openAccountZoom('${b.id}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-[11px] font-bold text-[#1D292A]">
+                Inspect
+              </button>
             </td>
           </tr>
         `;
