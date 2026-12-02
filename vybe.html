@@ -129,9 +129,9 @@
           </div>
         </div>
 
-        <!-- Home Rewards & Rebates Card -> Opens BPI Rewards Tier Meter + Cashback & Raffle Summary -->
+        <!-- Home BPI Rewards Card -> Opens BPI Rewards Tier Meter + Cashback & Raffle Summary -->
         <div onclick="openVybeScreen('bpirewards')" class="vybe-card p-3.5 cursor-pointer hover:ring-2 hover:ring-[#E31C25]/30 transition-all">
-          <p class="text-xs font-extrabold text-[#1D1E20] text-center">Rewards &amp; Rebates</p>
+          <p class="text-xs font-extrabold text-[#1D1E20] text-center">BPI Rewards</p>
           <div class="mt-2.5 flex items-center justify-between">
             <div class="flex items-center gap-2">
               <span class="w-6 h-6 rounded-full border-2 border-[#C9A227] text-[#C9A227] text-[11px] font-extrabold flex items-center justify-center">&#9733;</span>
@@ -285,7 +285,7 @@
     </div>
 
     <!-- =============================================================== -->
-    <!-- SCREEN 3A: BPI REWARDS & REBATES (TIER METER + 4-STAGE MATRIX)  -->
+    <!-- SCREEN 3A: BPI REWARDS (CLASSIC / PREMIUM / VIP / RED VVIP)     -->
     <!-- =============================================================== -->
     <div id="vybe-screen-bpirewards" class="hidden pb-6">
       <header class="px-5 pt-4 pb-3 bg-white flex items-center justify-between">
@@ -298,22 +298,25 @@
       </header>
 
       <div class="px-4 pt-3 space-y-4">
-        <!-- RED VVIP / VIP / CLASSIC TIER PROGRESS METER CARD -->
-        <div class="rounded-2xl bg-[#E31C25] text-white shadow-lg overflow-hidden">
+        <!-- DYNAMIC TIER PROGRESS CARD (CLASSIC / PREMIUM / VIP / RED VVIP) -->
+        <div id="tier-card-container" class="rounded-2xl bg-[#E31C25] text-white shadow-lg overflow-hidden transition-colors duration-300">
           <div class="p-4">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
                 <span class="text-lg">&#9813;</span>
                 <span id="tier-meter-title" class="text-base font-extrabold tracking-wide uppercase">RED VVIP</span>
               </div>
-              <span class="w-5 h-5 rounded-full bg-white text-[#E31C25] text-xs font-extrabold flex items-center justify-center">i</span>
+              <button type="button" onclick="openTierModal()" aria-label="View All BPI Rewards Tiers" class="w-6 h-6 rounded-full bg-white text-[#1D1E20] text-xs font-extrabold flex items-center justify-center shadow-sm hover:scale-105 transition-transform">
+                i
+              </button>
             </div>
 
-            <!-- Tier Demo Pills (Classic / VIP / Red VVIP) -->
-            <div class="flex items-center gap-1.5 mt-2">
-              <button type="button" onclick="setDemoTierPoints(4500)" class="px-2 py-0.5 rounded-full bg-white/15 hover:bg-white/25 text-[9px] font-bold">Classic</button>
-              <button type="button" onclick="setDemoTierPoints(18000)" class="px-2 py-0.5 rounded-full bg-white/15 hover:bg-white/25 text-[9px] font-bold">VIP</button>
-              <button type="button" onclick="setDemoTierPoints(36942)" class="px-2 py-0.5 rounded-full bg-white/25 text-[9px] font-extrabold">Red VVIP</button>
+            <!-- 4 Tier Demo Switcher Pills (Classic / Premium / VIP / Red VVIP) -->
+            <div class="flex items-center gap-1.5 mt-2.5 flex-wrap">
+              <button type="button" onclick="setDemoTierPoints(2500)" class="px-2 py-0.5 rounded-full bg-black/15 hover:bg-black/25 text-[9px] font-bold">Classic (0–4k)</button>
+              <button type="button" onclick="setDemoTierPoints(8500)" class="px-2 py-0.5 rounded-full bg-black/15 hover:bg-black/25 text-[9px] font-bold">Premium (4k–12k)</button>
+              <button type="button" onclick="setDemoTierPoints(18000)" class="px-2 py-0.5 rounded-full bg-black/15 hover:bg-black/25 text-[9px] font-bold">VIP (12k–26k)</button>
+              <button type="button" onclick="setDemoTierPoints(36942)" class="px-2 py-0.5 rounded-full bg-black/25 hover:bg-black/35 text-[9px] font-extrabold">Red VVIP (26k+)</button>
             </div>
 
             <div class="mt-3 grid grid-cols-2 items-center gap-3">
@@ -325,19 +328,19 @@
                 </svg>
                 <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-2">
                   <strong id="tier-pts-needed" class="text-[11px] font-extrabold leading-tight">0 POINTS</strong>
-                  <span class="text-[9px] text-rose-100 leading-tight mt-0.5">Until Next Tier</span>
+                  <span id="tier-next-label" class="text-[9px] text-white/90 leading-tight mt-0.5">Highest Tier</span>
                 </div>
               </div>
 
               <div class="text-center">
-                <p class="text-xs font-semibold text-rose-100">Total Rewards<br/>Points</p>
+                <p class="text-xs font-semibold text-white/90">Total Rewards<br/>Points</p>
                 <strong id="rewards-big-pts" class="text-2xl font-extrabold block mt-1">36,942</strong>
               </div>
             </div>
           </div>
 
-          <button type="button" onclick="openVybeScreen('myrewards')" class="w-full px-4 py-2.5 border-t border-white/25 flex items-center justify-between text-xs font-extrabold hover:bg-black/10">
-            <span>View My Rewards &amp; Raffle Entries</span>
+          <button type="button" onclick="openTierModal()" class="w-full px-4 py-2.5 border-t border-white/25 flex items-center justify-between text-xs font-extrabold hover:bg-black/10">
+            <span>View All 4 Tier Levels &amp; Ranges</span>
             <span>&rsaquo;</span>
           </button>
         </div>
@@ -375,16 +378,16 @@
           </div>
         </div>
 
-        <!-- REBATES SUMMARY & LIST -->
+        <!-- CASHBACK & RAFFLE REWARDS SUMMARY & LIST -->
         <div class="vybe-card p-4 space-y-3 border-t-4 border-emerald-500">
           <div class="flex items-center justify-between">
             <div>
               <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">MotoLoan Cashback Summary</span>
-              <h2 class="text-sm font-extrabold text-[#1D1E20]">Rebates Earned</h2>
+              <h2 class="text-sm font-extrabold text-[#1D1E20]">Cashback Rewards Earned</h2>
             </div>
             <div class="text-right">
               <strong id="bpi-rew-total-rebates" class="text-base font-extrabold text-emerald-700 block">PHP 0.00</strong>
-              <span id="bpi-rew-rebate-count" class="text-[10px] text-[#6C757D]">0 payments rewarded</span>
+              <span id="bpi-rew-rebate-count" class="text-[10px] text-[#6C757D]">0 stage rewards earned</span>
             </div>
           </div>
 
@@ -422,11 +425,11 @@
     </div>
 
     <!-- =============================================================== -->
-    <!-- SCREEN 3B: MY REWARDS & REBATES (GIFTBOXES + REBATES LIST ONLY) -->
+    <!-- SCREEN 3B: MY REWARDS (GIFTBOXES + CASHBACK & RAFFLE REWARDS)   -->
     <!-- =============================================================== -->
     <div id="vybe-screen-myrewards" class="hidden pb-6">
       <header class="px-5 pt-4 pb-3 bg-white flex items-center justify-center relative">
-        <h1 class="text-base font-extrabold text-[#1D1E20]">My Rewards &amp; Rebates</h1>
+        <h1 class="text-base font-extrabold text-[#1D1E20]">My Rewards</h1>
       </header>
 
       <div class="px-5 pt-4 space-y-6">
@@ -448,10 +451,10 @@
           <div id="myrewards-redeemed-box"></div>
         </div>
 
-        <!-- Rebates List -->
+        <!-- MotoLoan Cashback & Raffle Rewards List -->
         <div class="space-y-2.5 pt-2 border-t border-slate-200">
           <div class="flex items-center justify-between">
-            <h2 class="text-sm font-extrabold text-[#1D1E20]">Cashback Rebates &amp; Raffles</h2>
+            <h2 class="text-sm font-extrabold text-[#1D1E20]">MotoLoan Cashback &amp; Raffles</h2>
             <span id="myrew-raffle-pill" class="text-xs font-bold text-emerald-700">3 Raffle Entries</span>
           </div>
           <div id="myrew-rebates-list" class="vybe-card p-3.5 space-y-2"></div>
@@ -586,7 +589,7 @@
     </div>
 
     <!-- =============================================================== -->
-    <!-- BOTTOM NAVIGATION BAR (HOME | QR | REWARDS & REBATES)           -->
+    <!-- BOTTOM NAVIGATION BAR (HOME | QR | REWARDS)                     -->
     <!-- =============================================================== -->
     <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white border-t border-slate-200 px-5 pt-2 pb-3 flex items-end justify-between z-40">
       <button type="button" onclick="openVybeScreen('home')" id="vnav-home" class="flex-1 flex flex-col items-center gap-1 text-[#E31C25] font-extrabold text-[11px]">
@@ -603,12 +606,50 @@
         </button>
       </div>
 
-      <!-- Bottom-Right Icon -> Opens Giftboxes + Rebates List -->
+      <!-- Bottom-Right Icon -> Opens My Rewards -->
       <button type="button" onclick="openVybeScreen('myrewards')" id="vnav-myrewards" class="flex-1 flex flex-col items-center gap-1 text-[#6C757D] font-bold text-[11px]">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>
-        <span>Rewards &amp; Rebates</span>
+        <span>Rewards</span>
       </button>
     </nav>
+  </div>
+
+  <!-- MODAL 0: BPI REWARDS 4-TIER CAROUSEL POPUP (CLASSIC / PREMIUM / VIP / RED VVIP) -->
+  <div id="vybe-tier-modal" class="fixed inset-0 z-[85] hidden bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-[#F4EFF4] w-full max-w-[360px] rounded-3xl p-6 text-center space-y-4 shadow-2xl relative">
+      <button type="button" onclick="closeTierModal()" class="absolute top-3.5 right-3.5 w-7 h-7 rounded-full bg-black/10 text-[#1D1E20] font-bold text-sm">&times;</button>
+
+      <div class="space-y-1.5 pt-1">
+        <h3 class="text-base font-extrabold text-[#1D1E20]">Earn more points, get more rewards!</h3>
+        <p class="text-xs text-[#4A4A4F] leading-relaxed">
+          Earn more points to unlock new tiers and get exclusive access to exciting rewards.
+        </p>
+      </div>
+
+      <!-- Tier Showcase Card -->
+      <div class="bg-white rounded-2xl p-5 shadow-md space-y-4">
+        <div id="tier-modal-banner" class="w-full py-9 rounded-xl bg-[#E31C25] text-white font-extrabold text-xl tracking-widest uppercase shadow-sm transition-colors duration-200">
+          RED VVIP
+        </div>
+
+        <div class="space-y-1">
+          <p class="text-xs font-bold text-[#1D1E20]">You are at this tier when you have</p>
+          <p id="tier-modal-range" class="text-sm font-extrabold text-[#1D1E20]">26001 to 99999999 points</p>
+        </div>
+
+        <!-- Tier Selector Pills inside Modal -->
+        <div class="grid grid-cols-4 gap-1 pt-1">
+          <button type="button" onclick="selectTierModalSlide(0)" id="tslide-btn-0" class="py-1.5 rounded-lg text-[10px] font-extrabold bg-slate-100 text-[#1D1E20]">Classic</button>
+          <button type="button" onclick="selectTierModalSlide(1)" id="tslide-btn-1" class="py-1.5 rounded-lg text-[10px] font-extrabold bg-slate-100 text-[#1D1E20]">Premium</button>
+          <button type="button" onclick="selectTierModalSlide(2)" id="tslide-btn-2" class="py-1.5 rounded-lg text-[10px] font-extrabold bg-slate-100 text-[#1D1E20]">VIP</button>
+          <button type="button" onclick="selectTierModalSlide(3)" id="tslide-btn-3" class="py-1.5 rounded-lg text-[10px] font-extrabold bg-[#E31C25] text-white">Red VVIP</button>
+        </div>
+      </div>
+
+      <button type="button" onclick="closeTierModal()" class="w-full py-3 rounded-full bg-[#E31C25] hover:bg-red-700 text-white text-xs font-extrabold shadow-md">
+        Learn More
+      </button>
+    </div>
   </div>
 
   <!-- MODAL 1: PAY MOTORCYCLE LOAN VIA VYBE -->
@@ -681,7 +722,7 @@
     </div>
   </div>
 
-  <!-- MODAL 2: CONFETTI REBATE CELEBRATION POPUP -->
+  <!-- MODAL 2: CONFETTI REWARD CELEBRATION POPUP -->
   <div id="vybe-confetti-modal" class="fixed inset-0 z-[80] hidden bg-black/65 flex items-center justify-center p-4">
     <div id="confetti-canvas" class="fixed inset-0 pointer-events-none overflow-hidden"></div>
     <div class="relative bg-white w-full max-w-[370px] rounded-3xl p-6 text-center space-y-4 shadow-2xl border-2 border-amber-300 z-10">
@@ -698,7 +739,7 @@
       </div>
       <div class="grid grid-cols-2 gap-2 pt-1">
         <button type="button" onclick="closeRebateConfettiPopup(); openVybeScreen('myrewards');" class="py-2.5 rounded-full border border-[#E31C25] text-[#E31C25] text-xs font-extrabold">
-          View Rebates
+          View Rewards
         </button>
         <button type="button" onclick="closeRebateConfettiPopup()" class="py-2.5 rounded-full bg-[#E31C25] hover:bg-red-700 text-white text-xs font-extrabold shadow">
           Awesome!
@@ -746,6 +787,49 @@
     const LOGS_KEY = 'bpi_rlg_shared_payments_v3';
     const ACTIVE_CUSTOMER_KEY = 'bpi_rlg_active_customer_id_v3';
     const VYBE_STATE_KEY = 'bpi_vybe_wallet_state_v2';
+
+    // Exact 4 BPI Rewards Tiers
+    const BPI_REWARDS_TIERS = [
+      {
+        name: 'CLASSIC',
+        min: 0,
+        max: 4000,
+        rangeText: '0 to 4000 points',
+        bgClass: 'bg-[#E5B84B]',
+        textClass: 'text-[#1D1E20]'
+      },
+      {
+        name: 'PREMIUM',
+        min: 4001,
+        max: 12000,
+        rangeText: '4001 to 12000 points',
+        bgClass: 'bg-[#1CC4C9]',
+        textClass: 'text-[#1D1E20]'
+      },
+      {
+        name: 'VIP',
+        min: 12001,
+        max: 26000,
+        rangeText: '12001 to 26000 points',
+        bgClass: 'bg-[#74348B]',
+        textClass: 'text-white'
+      },
+      {
+        name: 'RED VVIP',
+        min: 26001,
+        max: 99999999,
+        rangeText: '26001 to 99999999 points',
+        bgClass: 'bg-[#E31C25]',
+        textClass: 'text-white'
+      }
+    ];
+
+    function getTierForPoints(pts) {
+      if (pts >= 26001) return { index: 3, current: BPI_REWARDS_TIERS[3], next: null };
+      if (pts >= 12001) return { index: 2, current: BPI_REWARDS_TIERS[2], next: BPI_REWARDS_TIERS[3] };
+      if (pts >= 4001) return { index: 1, current: BPI_REWARDS_TIERS[1], next: BPI_REWARDS_TIERS[2] };
+      return { index: 0, current: BPI_REWARDS_TIERS[0], next: BPI_REWARDS_TIERS[1] };
+    }
 
     const REWARDS_CATALOG = [
       { id: 'RW-01', title: 'Shell Fuel eVoucher (PHP 200)', points: 2500, merchant: 'Shell Philippines', tag: 'Motorcycle Perk' },
@@ -841,6 +925,34 @@
         : 'w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0';
       t.classList.remove('hidden');
       setTimeout(() => t.classList.add('hidden'), 3600);
+    }
+
+    function openTierModal() {
+      const list = getSharedBorrowers();
+      const activeId = localStorage.getItem(ACTIVE_CUSTOMER_KEY) || list[0].id;
+      const vState = getBorrowerVybeState(activeId);
+      const info = getTierForPoints(Number(vState.rewardPoints) || 0);
+      selectTierModalSlide(info.index);
+      document.getElementById('vybe-tier-modal').classList.remove('hidden');
+    }
+
+    function closeTierModal() {
+      document.getElementById('vybe-tier-modal').classList.add('hidden');
+    }
+
+    function selectTierModalSlide(idx) {
+      const tier = BPI_REWARDS_TIERS[idx] || BPI_REWARDS_TIERS[0];
+      const banner = document.getElementById('tier-modal-banner');
+      banner.textContent = tier.name;
+      banner.className = `w-full py-9 rounded-xl ${tier.bgClass} ${tier.textClass} font-extrabold text-xl tracking-widest uppercase shadow-sm transition-colors duration-200`;
+      document.getElementById('tier-modal-range').textContent = tier.rangeText;
+
+      [0, 1, 2, 3].forEach(i => {
+        const btn = document.getElementById('tslide-btn-' + i);
+        btn.className = i === idx
+          ? 'py-1.5 rounded-lg text-[10px] font-extrabold bg-[#E31C25] text-white'
+          : 'py-1.5 rounded-lg text-[10px] font-extrabold bg-slate-100 text-[#1D1E20]';
+      });
     }
 
     function showRebateConfettiPopup(rebateAmt, rafflesEarned, stageLabel, paidAmt, ref) {
@@ -1076,7 +1188,6 @@
       else if (amount <= 1000) cadenceLabel = 'Daily';
 
       if (wasPastDue30 && target.daysLate === 0) {
-        // Stage 2 (Past Due 30 DPD) -> Stage 3 (Recovered): ₱200 cashback + 5 raffle entries
         totalCashback = 200;
         totalRaffles = 5;
         stageLabel = 'Recovered (30 DPD Cured)';
@@ -1097,7 +1208,6 @@
         totalRaffles = 0;
         stageLabel = 'Past Due (Partial Payment)';
       } else {
-        // Stage 1: Stay Current -> ₱50 cashback + 1 raffle entry
         totalCashback = 50;
         totalRaffles = 1;
         stageLabel = 'Stay Current';
@@ -1114,7 +1224,6 @@
           time: nowTime
         });
 
-        // Stage 4: Sustained Current (3 consecutive months) -> Additional ₱300 cashback + 10 raffle entries
         if (target.currentStreakMonths >= 3) {
           totalCashback += 300;
           totalRaffles += 10;
@@ -1276,7 +1385,7 @@
 
     function buildRebateRowsHtml(rebates) {
       if (!rebates.length) {
-        return `<p class="text-xs text-[#6C757D] text-center py-3">No cashback rebates yet. Pay your BPI Motorcycle Loan via VYBE eWallet to unlock ₱50–₱350 cashback &amp; raffle entries!</p>`;
+        return `<p class="text-xs text-[#6C757D] text-center py-3">No cashback rewards yet. Pay your BPI Motorcycle Loan via VYBE eWallet to unlock ₱50–₱350 cashback &amp; raffle entries!</p>`;
       }
       return rebates.map(r => `
         <div class="flex items-center justify-between py-2 border-b border-slate-100 last:border-0">
@@ -1331,21 +1440,27 @@
         payCta.textContent = 'Pay Loan (₱50 + 1 Raffle)';
       }
 
-      // Tier Progress Meter Logic
+      // Exact 4-Tier Progress Meter Logic (CLASSIC 0-4000 | PREMIUM 4001-12000 | VIP 12001-26000 | RED VVIP 26001+)
       const pts = Number(vState.rewardPoints) || 0;
-      let tierName = 'CLASSIC';
-      let ptsNeeded = 10000 - pts;
-      let progressRatio = Math.min(1, pts / 10000);
-      if (pts >= 30000) {
-        tierName = 'RED VVIP';
-        ptsNeeded = 0;
-        progressRatio = 1;
-      } else if (pts >= 10000) {
-        tierName = 'VIP';
-        ptsNeeded = 30000 - pts;
-        progressRatio = (pts - 10000) / 20000;
+      const tierInfo = getTierForPoints(pts);
+      const cur = tierInfo.current;
+      const nxt = tierInfo.next;
+
+      const tierCard = document.getElementById('tier-card-container');
+      tierCard.className = `rounded-2xl ${cur.bgClass} ${cur.textClass} shadow-lg overflow-hidden transition-colors duration-300`;
+      document.getElementById('tier-meter-title').textContent = cur.name;
+
+      let ptsNeeded = 0;
+      let progressRatio = 1;
+      if (nxt) {
+        ptsNeeded = Math.max(0, nxt.min - pts);
+        const span = Math.max(1, nxt.min - cur.min);
+        progressRatio = Math.min(1, Math.max(0, (pts - cur.min) / span));
+        document.getElementById('tier-next-label').textContent = `Until ${nxt.name}`;
+      } else {
+        document.getElementById('tier-next-label').textContent = 'Top Tier Unlocked';
       }
-      document.getElementById('tier-meter-title').textContent = tierName;
+
       document.getElementById('tier-pts-needed').textContent = `${ptsNeeded.toLocaleString('en-PH')} POINTS`;
       const circumference = 263.89;
       document.getElementById('tier-ring-circle').style.strokeDashoffset = (circumference * (1 - progressRatio)).toFixed(2);
@@ -1380,7 +1495,7 @@
       document.getElementById('setting-rebate-amt').textContent = isPastDue30 ? '+PHP 200.00 + 5 Raffles' : '+PHP 50.00 + 1 Raffle';
       document.getElementById('setting-wallet-bal').textContent = php(vState.walletBalance);
 
-      // Rebates Summary & List on BPI Rewards Screen
+      // Cashback & Raffle Summary & List on BPI Rewards Screen
       const totalRebatePhp = vState.rebates.reduce((sum, r) => sum + r.rebateAmount, 0);
       const rebateRowsHtml = buildRebateRowsHtml(vState.rebates);
 
@@ -1388,10 +1503,10 @@
       document.getElementById('bpi-rew-rebate-count').textContent = `${vState.rebates.length} stage rewards earned`;
       document.getElementById('bpi-rew-rebates-list').innerHTML = rebateRowsHtml;
 
-      // Rebates List on Bottom-Right Giftboxes Screen
+      // Cashback & Raffle List on Bottom-Right My Rewards Screen
       document.getElementById('myrew-rebates-list').innerHTML = rebateRowsHtml;
 
-      // Giftboxes on Bottom-Right My Rewards & Rebates Screen
+      // Giftboxes on Bottom-Right My Rewards Screen
       const activeBox = document.getElementById('myrewards-active-box');
       if (vState.redeemedRewards.length) {
         activeBox.innerHTML = vState.redeemedRewards.map(rv => `
