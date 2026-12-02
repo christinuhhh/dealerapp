@@ -52,12 +52,12 @@
   <div class="device-shell overflow-x-hidden">
 
     <!-- Toast -->
-    <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[90] hidden max-w-[380px] w-[90%] bg-[#1D292A] text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2">
-      <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+    <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[95] hidden max-w-[380px] w-[90%] bg-[#1D292A] text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2">
+      <span id="toast-dot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
       <span id="toast-msg">Updated</span>
     </div>
 
- <!-- TOP DEMO SWITCHER BAR -->
+    <!-- TOP DEMO SWITCHER BAR -->
     <div class="bg-[#1D292A] text-white px-4 py-2 border-b border-slate-700 space-y-1">
       <div class="flex items-center justify-between gap-2">
         <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Demo Switcher</span>
@@ -76,7 +76,6 @@
     <!-- TAB 1: ACCOUNTS (EXACT BPI MOBILE SCREENSHOT LAYOUT)            -->
     <!-- =============================================================== -->
     <div id="bpi-tab-accounts" class="pb-4">
-      <!-- Greeting Header -->
       <header class="px-5 pt-5 pb-3 flex items-start justify-between">
         <div>
           <p class="text-[13px] font-medium text-[#5F6D6E]">Good afternoon,</p>
@@ -147,7 +146,7 @@
         </div>
       </section>
 
-      <!-- PILL VIEW 1: DEPOSITS (Default Active View Matching Actual BPI App) -->
+      <!-- PILL VIEW 1: DEPOSITS -->
       <section id="subview-deposits" class="px-5 mt-5 space-y-3.5">
         <h2 class="text-[17px] font-extrabold text-[#1D292A]">Deposits</h2>
 
@@ -180,21 +179,20 @@
         </div>
       </section>
 
-      <!-- PILL VIEW 2: LOANS (4th Pill Position Matching Actual BPI App) -->
+      <!-- PILL VIEW 2: LOANS (PRESS LOAN CARD -> CUSTOMER JOURNEY + PAY) -->
       <section id="subview-loans" class="hidden px-5 mt-5 space-y-3.5">
         <div class="flex items-center justify-between">
           <h2 class="text-[17px] font-extrabold text-[#1D292A]">Loans</h2>
           <span id="loan-status-badge" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">Current</span>
         </div>
 
-        <!-- BPI Auto / Motorcycle Loan Card -->
-        <div class="bpi-card p-4 space-y-3">
+        <div onclick="openLoanJourney()" class="bpi-card p-4 space-y-3 cursor-pointer hover:ring-2 hover:ring-[#C8102E]/30 transition-all">
           <div class="flex items-start justify-between">
             <div>
               <p class="text-[13px] font-extrabold uppercase tracking-wide text-[#1D292A]">BPI MOTORCYCLE LOAN</p>
               <p id="loan-acct-num" class="text-xs text-[#5F6D6E] font-medium mt-0.5">LN-2026-9001 &bull; Yamaha NMAX 155 ABS</p>
             </div>
-            <span id="loan-handler-tag" class="text-[10px] font-bold text-[#0E7C7B]">Motortrade</span>
+            <span class="text-xs font-extrabold text-[#0E7C7B]">View Journey &rsaquo;</span>
           </div>
 
           <div class="pt-1 flex items-end justify-between">
@@ -211,26 +209,18 @@
             </div>
           </div>
 
-          <!-- Progress -->
           <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
             <div id="loan-progress-fill" class="h-full bg-[#C8102E] rounded-full" style="width: 28%"></div>
           </div>
 
-          <!-- Pay Loan Button -->
-          <div class="pt-1">
-            <button type="button" onclick="openPayModal()" class="w-full py-2.5 rounded-xl bg-[#C8102E] hover:bg-red-800 text-white text-xs font-bold transition-colors">
+          <div class="pt-1 grid grid-cols-2 gap-2">
+            <button type="button" onclick="event.stopPropagation(); openLoanJourney()" class="py-2.5 rounded-xl border border-slate-300 bg-white text-[#1D292A] text-xs font-bold">
+              Customer Journey
+            </button>
+            <button type="button" onclick="event.stopPropagation(); openPayModal()" class="py-2.5 rounded-xl bg-[#C8102E] hover:bg-red-800 text-white text-xs font-bold">
               Pay Loan
             </button>
           </div>
-        </div>
-
-        <!-- Recent Loan Payments -->
-        <div class="bpi-card p-4 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <p class="text-xs font-extrabold text-[#1D292A]">Recent Loan Transactions</p>
-            <span class="text-[11px] font-bold text-[#0E7C7B]">Synced</span>
-          </div>
-          <div id="loan-tx-list" class="space-y-2"></div>
         </div>
       </section>
 
@@ -244,18 +234,75 @@
     </div>
 
     <!-- =============================================================== -->
+    <!-- DEDICATED LOAN DETAIL & CUSTOMER JOURNEY SCREEN                 -->
+    <!-- =============================================================== -->
+    <div id="bpi-screen-loan-journey" class="hidden px-5 pt-4 pb-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <button type="button" onclick="closeLoanJourney()" class="flex items-center gap-1.5 text-xs font-extrabold text-[#0E7C7B]">
+          <span>&larr;</span> Back to Loans
+        </button>
+        <span id="journey-status-pill" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">Current</span>
+      </div>
+
+      <!-- Loan Summary Header Card -->
+      <div class="bpi-card p-4 space-y-3">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-[#5F6D6E]">BPI Motorcycle Loan Account</p>
+          <h2 id="journey-unit-title" class="text-base font-extrabold text-[#1D292A] mt-0.5">Yamaha NMAX 155 ABS</h2>
+          <p id="journey-acct-sub" class="text-xs text-[#5F6D6E]">LN-2026-9001 &bull; Motortrade &bull; Makati</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-1 border-t border-slate-100 text-xs">
+          <div>
+            <span class="text-[10px] text-[#5F6D6E] block">Outstanding Balance</span>
+            <strong id="journey-bal" class="text-base font-extrabold text-[#1D292A]">PHP 108,810.00</strong>
+          </div>
+          <div class="text-right">
+            <span class="text-[10px] text-[#5F6D6E] block">Semi-Monthly / Monthly</span>
+            <strong id="journey-sched" class="text-xs font-extrabold text-[#0E7C7B]">PHP 3,040.00 / PHP 6,080.00</strong>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button type="button" onclick="openPayModal()" class="py-3 rounded-xl bg-[#C8102E] hover:bg-red-800 text-white text-xs font-extrabold shadow-sm">
+            Pay Loan Now
+          </button>
+          <a href="vybe.html" class="py-3 rounded-xl bg-[#E31C25]/10 border border-[#E31C25]/30 text-[#E31C25] text-xs font-extrabold text-center">
+            Open VYBE (1% Rebate)
+          </a>
+        </div>
+      </div>
+
+      <!-- Customer Journey Stepper -->
+      <div class="bpi-card p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold text-[#1D292A]">Your Loan Customer Journey</h3>
+          <span class="text-[10px] font-bold text-[#0E7C7B]">End-to-End Lifecycle</span>
+        </div>
+        <div id="journey-steps-container" class="space-y-3"></div>
+      </div>
+
+      <!-- Recent Loan Payments -->
+      <div class="bpi-card p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <p class="text-xs font-extrabold text-[#1D292A]">Loan Payment Ledger</p>
+          <span class="text-[10px] font-bold text-[#0E7C7B]">BPI &bull; Dealer &bull; VYBE Synced</span>
+        </div>
+        <div id="loan-tx-list" class="space-y-2"></div>
+      </div>
+    </div>
+
+    <!-- =============================================================== -->
     <!-- TAB 2: MOVE MONEY                                               -->
     <!-- =============================================================== -->
     <div id="bpi-tab-move" class="hidden px-5 pt-5 space-y-3.5">
-      <div class="flex items-center justify-between">
-        <h1 class="text-[22px] font-extrabold text-[#1D292A]">Move money</h1>
-      </div>
+      <h1 class="text-[22px] font-extrabold text-[#1D292A]">Move money</h1>
 
       <div onclick="openPayModal()" class="bpi-card p-4 flex items-center gap-3.5 cursor-pointer hover:bg-slate-50/70">
         <div class="w-10 h-10 rounded-xl bg-emerald-50 text-[#0E7C7B] flex items-center justify-center font-extrabold text-sm shrink-0">₱</div>
         <div>
           <p class="text-sm font-extrabold text-[#1D292A]">Pay bills &amp; BPI Loans</p>
-          <p class="text-xs text-[#5F6D6E]">Motorcycle loan, utilities, credit cards, and more</p>
+          <p class="text-xs text-[#5F6D6E]">Pay via BPI Deposit or VYBE eWallet (1% Cashback)</p>
         </div>
       </div>
 
@@ -267,33 +314,17 @@
         </div>
       </div>
 
-      <div class="bpi-card p-4 flex items-center gap-3.5">
-        <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-extrabold text-sm shrink-0">&uarr;</div>
+      <a href="vybe.html" class="bpi-card p-4 flex items-center gap-3.5">
+        <div class="w-10 h-10 rounded-xl bg-rose-50 text-[#E31C25] flex items-center justify-center font-extrabold text-sm shrink-0">&uarr;</div>
         <div>
-          <p class="text-sm font-extrabold text-[#1D292A]">Load e-wallet</p>
-          <p class="text-xs text-[#5F6D6E]">VYBE, Easytrip, AutoSweep RFID, and more</p>
+          <p class="text-sm font-extrabold text-[#1D292A]">Load VYBE e-wallet</p>
+          <p class="text-xs text-[#5F6D6E]">Open VYBE app for auto-debit &amp; 1% loan rebates</p>
         </div>
-      </div>
-
-      <div class="bpi-card p-4 flex items-center gap-3.5">
-        <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-extrabold text-sm shrink-0">&#9742;</div>
-        <div>
-          <p class="text-sm font-extrabold text-[#1D292A]">Load prepaid phone</p>
-          <p class="text-xs text-[#5F6D6E]">Globe, Smart, DITO, and other networks</p>
-        </div>
-      </div>
-
-      <div class="bpi-card p-4 flex items-center gap-3.5">
-        <div class="w-10 h-10 rounded-xl bg-yellow-50 text-yellow-700 flex items-center justify-center font-extrabold text-sm shrink-0">&#127760;</div>
-        <div>
-          <p class="text-sm font-extrabold text-[#1D292A]">BPI Remit</p>
-          <p class="text-xs text-[#5F6D6E]">Send and receive funds from abroad</p>
-        </div>
-      </div>
+      </a>
     </div>
 
     <!-- =============================================================== -->
-    <!-- TAB 3: PRODUCTS                                                 -->
+    <!-- TAB 3: PRODUCTS (APPLY FOR LOAN -> EXISTING LOAN -> BPI WEB)    -->
     <!-- =============================================================== -->
     <div id="bpi-tab-products" class="hidden px-5 pt-5 space-y-3">
       <h1 class="text-[22px] font-extrabold text-[#1D292A]">Products</h1>
@@ -318,9 +349,15 @@
         <div class="w-10 h-10 rounded-xl bg-rose-50 text-[#C8102E] flex items-center justify-center font-extrabold text-xs">&#8962;</div>
         <p class="text-sm font-extrabold text-[#1D292A]">Apply for a housing loan</p>
       </div>
-      <div onclick="openPayModal()" class="bpi-card p-4 flex items-center gap-3.5 cursor-pointer">
-        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-[#0E7C7B] flex items-center justify-center font-extrabold text-xs">&#128663;</div>
-        <p class="text-sm font-extrabold text-[#1D292A]">Apply for an auto / motorcycle loan</p>
+      <div onclick="openApplyLoanWebNotice()" class="bpi-card p-4 flex items-center justify-between gap-3.5 cursor-pointer hover:ring-2 hover:ring-[#0E7C7B]/40">
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-[#0E7C7B] flex items-center justify-center font-extrabold text-xs">&#128663;</div>
+          <div>
+            <p class="text-sm font-extrabold text-[#1D292A]">Apply for an auto / motorcycle loan</p>
+            <p class="text-[11px] text-[#5F6D6E]">Continues on official BPI website</p>
+          </div>
+        </div>
+        <span class="text-xs font-extrabold text-[#0E7C7B]">&nearr;</span>
       </div>
     </div>
 
@@ -340,9 +377,9 @@
             <div class="w-10 h-10 rounded-xl bg-rose-50 text-[#C8102E] flex items-center justify-center font-extrabold text-sm">₱</div>
             <span class="text-[11px] font-bold text-[#1D292A] leading-tight">Pay Loan</span>
           </button>
-          <button type="button" onclick="openInboxModal()" class="bpi-card p-3 flex flex-col items-center gap-1.5">
-            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-extrabold text-sm">&#9993;</div>
-            <span class="text-[11px] font-bold text-[#1D292A] leading-tight">Notices &amp; Advisories</span>
+          <button type="button" onclick="openApplyLoanWebNotice()" class="bpi-card p-3 flex flex-col items-center gap-1.5">
+            <div class="w-10 h-10 rounded-xl bg-teal-50 text-[#0E7C7B] flex items-center justify-center font-extrabold text-sm">&nearr;</div>
+            <span class="text-[11px] font-bold text-[#1D292A] leading-tight">Apply on BPI Web</span>
           </button>
         </div>
       </div>
@@ -364,7 +401,6 @@
         <span class="nav-underline hidden w-10 h-0.5 bg-[#C8102E] rounded-full"></span>
       </button>
 
-      <!-- Floating Center Red QR Scan Button -->
       <div class="px-2 -mt-7">
         <button type="button" onclick="openPayModal()" aria-label="QR Pay" class="w-14 h-14 rounded-full bg-[#C8102E] text-white shadow-lg flex items-center justify-center border-4 border-[#F7F8F8]">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -387,7 +423,7 @@
     </nav>
   </div>
 
-  <!-- PAY LOAN MODAL -->
+  <!-- MODAL 1: PAY LOAN MODAL (WITH BPI DEPOSIT OR VYBE eWALLET) -->
   <div id="pay-modal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-end justify-center">
     <div class="bg-white w-full max-w-[430px] rounded-t-3xl p-5 space-y-4">
       <div class="flex items-center justify-between">
@@ -396,6 +432,23 @@
           <h3 class="text-base font-extrabold text-[#1D292A]" id="modal-cust-title">Carlo Mendoza</h3>
         </div>
         <button type="button" onclick="closePayModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold text-sm">&times;</button>
+      </div>
+
+      <div>
+        <label class="block text-[11px] font-extrabold uppercase tracking-wider text-[#5F6D6E] mb-1.5">Pay From</label>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="src-bpi-btn" onclick="selectPaymentSource('bpi')" class="p-2.5 rounded-xl border-2 border-[#C8102E] bg-rose-50/50 text-left">
+            <span class="block text-xs font-extrabold text-[#1D292A]">BPI Deposit</span>
+            <span class="block text-[10px] text-[#5F6D6E]">Payroll ••••5668</span>
+          </button>
+          <button type="button" id="src-vybe-btn" onclick="selectPaymentSource('vybe')" class="p-2.5 rounded-xl border border-slate-200 bg-white text-left">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-[#E31C25]">VYBE eWallet</span>
+              <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[9px] font-extrabold">+1% Rebate</span>
+            </div>
+            <span id="modal-vybe-bal" class="block text-[10px] font-bold text-[#5F6D6E] mt-0.5">Bal: PHP 88.00</span>
+          </button>
+        </div>
       </div>
 
       <div class="grid grid-cols-3 gap-2">
@@ -425,13 +478,44 @@
       </div>
 
       <div>
-        <label class="block text-xs font-bold text-[#5F6D6E] mb-1">Amount (PHP)</label>
+        <div class="flex items-center justify-between mb-1">
+          <label class="text-xs font-bold text-[#5F6D6E]">Amount (PHP)</label>
+          <span id="modal-rebate-note" class="hidden text-[11px] font-extrabold text-emerald-700">+1% VYBE Cashback credited</span>
+        </div>
         <input id="pay-amount-input" type="number" step="0.01" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base font-extrabold text-[#1D292A]" />
       </div>
 
       <button type="button" onclick="confirmCustomerPayment()" class="w-full py-3.5 rounded-xl bg-[#C8102E] hover:bg-red-800 text-white font-bold text-sm">
         Confirm Payment
       </button>
+    </div>
+  </div>
+
+  <!-- MODAL 2: EXISTING LOAN NOTICE BEFORE REDIRECTING TO BPI WEBSITE -->
+  <div id="apply-web-modal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-end justify-center">
+    <div class="bg-white w-full max-w-[430px] rounded-t-3xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-extrabold uppercase">Existing Loan Detected</span>
+          <h3 class="text-base font-extrabold text-[#1D292A] mt-1">BPI Auto / Motorcycle Loan Application</h3>
+        </div>
+        <button type="button" onclick="document.getElementById('apply-web-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold text-sm">&times;</button>
+      </div>
+
+      <div id="existing-loan-summary-box" class="p-3.5 rounded-2xl bg-[#F7F8F8] border border-slate-200 space-y-1.5 text-xs"></div>
+
+      <p class="text-xs text-[#5F6D6E] leading-relaxed">
+        New loan applications are processed outside the mobile app on the official <strong>BPI Loans Web Portal</strong>. Your existing loan record above will be evaluated alongside your new application.
+      </p>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" onclick="document.getElementById('apply-web-modal').classList.add('hidden')" class="py-3 rounded-xl border border-slate-300 text-xs font-extrabold text-[#1D292A]">
+          Cancel
+        </button>
+        <a href="https://www.bpi.com.ph/personal/loans/auto-loan" target="_blank" rel="noopener noreferrer" onclick="document.getElementById('apply-web-modal').classList.add('hidden')" class="py-3 rounded-xl bg-[#C8102E] hover:bg-red-800 text-white text-xs font-extrabold text-center">
+          Continue to BPI Website &nearr;
+        </a>
+      </div>
     </div>
   </div>
 
@@ -450,7 +534,10 @@
     const STORAGE_KEY = 'bpi_rlg_shared_borrowers_v3';
     const LOGS_KEY = 'bpi_rlg_shared_payments_v3';
     const ACTIVE_CUSTOMER_KEY = 'bpi_rlg_active_customer_id_v3';
+    const VYBE_STATE_KEY = 'bpi_vybe_wallet_state_v1';
+
     let hideBalances = false;
+    let selectedPaySource = 'bpi';
 
     function computeAccountState(b) {
       const redemptionYears = b.clientType === 'Corporate' ? '1.5 Years' : '1 Year';
@@ -507,13 +594,39 @@
       return JSON.parse(localStorage.getItem(LOGS_KEY) || '[]');
     }
 
+    function getBorrowerVybeState(id) {
+      const map = JSON.parse(localStorage.getItem(VYBE_STATE_KEY) || '{}');
+      if (!map[id]) {
+        map[id] = {
+          walletBalance: 88.00,
+          rewardPoints: 36942,
+          autoDebitEnabled: false,
+          autoDebitFreq: 'semi',
+          rebates: [],
+          redeemedRewards: [],
+          notifications: []
+        };
+        localStorage.setItem(VYBE_STATE_KEY, JSON.stringify(map));
+      }
+      return map[id];
+    }
+
+    function saveBorrowerVybeState(id, state) {
+      const map = JSON.parse(localStorage.getItem(VYBE_STATE_KEY) || '{}');
+      map[id] = state;
+      localStorage.setItem(VYBE_STATE_KEY, JSON.stringify(map));
+    }
+
     const php = (n) => 'PHP ' + Number(n).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-    function showToast(msg) {
+    function showToast(msg, isError = false) {
       const t = document.getElementById('toast');
       document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-dot').className = isError
+        ? 'w-2 h-2 rounded-full bg-rose-500 shrink-0'
+        : 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
       t.classList.remove('hidden');
-      setTimeout(() => t.classList.add('hidden'), 3200);
+      setTimeout(() => t.classList.add('hidden'), 3400);
     }
 
     function toggleBalancesVisibility() {
@@ -522,6 +635,7 @@
     }
 
     function switchMainNav(tab) {
+      document.getElementById('bpi-screen-loan-journey').classList.add('hidden');
       ['accounts', 'move', 'products', 'more'].forEach(t => {
         document.getElementById('bpi-tab-' + t).classList.toggle('hidden', t !== tab);
         const btn = document.getElementById('nav-' + t);
@@ -537,6 +651,9 @@
     }
 
     function selectAccountPill(pill) {
+      document.getElementById('bpi-screen-loan-journey').classList.add('hidden');
+      document.getElementById('bpi-tab-accounts').classList.remove('hidden');
+
       ['deposits', 'investments', 'cards', 'loans', 'track'].forEach(p => {
         const btn = document.getElementById('pill-' + p);
         btn.className = p === pill
@@ -556,6 +673,45 @@
       }
     }
 
+    function openLoanJourney() {
+      document.getElementById('bpi-tab-accounts').classList.add('hidden');
+      document.getElementById('bpi-screen-loan-journey').classList.remove('hidden');
+      renderCustomerApp();
+    }
+
+    function closeLoanJourney() {
+      document.getElementById('bpi-screen-loan-journey').classList.add('hidden');
+      document.getElementById('bpi-tab-accounts').classList.remove('hidden');
+      selectAccountPill('loans');
+    }
+
+    function openApplyLoanWebNotice() {
+      const list = getSharedBorrowers();
+      const activeId = localStorage.getItem(ACTIVE_CUSTOMER_KEY) || list[0].id;
+      const b = list.find(item => item.id === activeId) || list[0];
+      const state = computeAccountState(b);
+
+      document.getElementById('existing-loan-summary-box').innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="text-[#5F6D6E]">Active Loan Account:</span>
+          <strong class="font-mono text-[#1D292A]">${b.id}</strong>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-[#5F6D6E]">Financed Unit:</span>
+          <strong class="text-[#1D292A]">${b.unit}</strong>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-[#5F6D6E]">Outstanding Balance:</span>
+          <strong class="text-[#C8102E]">${php(b.outstanding)}</strong>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-[#5F6D6E]">Account Status:</span>
+          <strong class="text-[#0E7C7B]">${state.statusBadge}</strong>
+        </div>
+      `;
+      document.getElementById('apply-web-modal').classList.remove('hidden');
+    }
+
     function switchCustomerAccount(id) {
       localStorage.setItem(ACTIVE_CUSTOMER_KEY, id);
       renderCustomerApp();
@@ -573,22 +729,39 @@
           <p class="font-extrabold text-[#1D292A]">${state.noticeTitle}</p>
           <p class="text-[#5F6D6E] leading-relaxed">${state.noticeBody}</p>
         </div>
-        <div class="p-3.5 rounded-xl bg-[#F7F8F8] space-y-1">
-          <p class="font-extrabold text-[#1D292A]">Rate Reduction Status</p>
-          <p class="text-[#5F6D6E]">${b.rateReductionStatus || 'Eligible'}</p>
-        </div>
       `;
       document.getElementById('inbox-modal').classList.remove('hidden');
+    }
+
+    function selectPaymentSource(source) {
+      selectedPaySource = source;
+      const bpiBtn = document.getElementById('src-bpi-btn');
+      const vybeBtn = document.getElementById('src-vybe-btn');
+      const note = document.getElementById('modal-rebate-note');
+
+      if (source === 'vybe') {
+        vybeBtn.className = 'p-2.5 rounded-xl border-2 border-[#E31C25] bg-rose-50/50 text-left';
+        bpiBtn.className = 'p-2.5 rounded-xl border border-slate-200 bg-white text-left';
+        note.classList.remove('hidden');
+      } else {
+        bpiBtn.className = 'p-2.5 rounded-xl border-2 border-[#C8102E] bg-rose-50/50 text-left';
+        vybeBtn.className = 'p-2.5 rounded-xl border border-slate-200 bg-white text-left';
+        note.classList.add('hidden');
+      }
     }
 
     function openPayModal() {
       const list = getSharedBorrowers();
       const activeId = localStorage.getItem(ACTIVE_CUSTOMER_KEY) || list[0].id;
       const b = list.find(item => item.id === activeId) || list[0];
+      const vState = getBorrowerVybeState(b.id);
+
       document.getElementById('modal-cust-title').textContent = `${b.name} (${b.id})`;
+      document.getElementById('modal-vybe-bal').textContent = `Bal: ${php(vState.walletBalance)}`;
       document.getElementById('modal-semi-amt').textContent = php(b.semiDue);
       document.getElementById('modal-monthly-amt').textContent = php(b.semiDue * 2);
       document.getElementById('pay-amount-input').value = b.semiDue.toFixed(2);
+      selectPaymentSource(selectedPaySource);
       document.getElementById('pay-modal').classList.remove('hidden');
     }
 
@@ -618,7 +791,41 @@
       const target = list.find(b => b.id === activeId);
       if (!target) return;
 
-      const ref = 'BPI-APP-' + Math.floor(10000 + Math.random() * 89999);
+      const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      let ref = 'BPI-APP-' + Math.floor(10000 + Math.random() * 89999);
+      let channelLabel = 'BPI Mobile App';
+      let rebateText = '';
+
+      if (selectedPaySource === 'vybe') {
+        const vState = getBorrowerVybeState(target.id);
+        if (vState.walletBalance < amt) {
+          showToast(`Insufficient VYBE eWallet balance (${php(vState.walletBalance)}). Top up in VYBE app first.`, true);
+          return;
+        }
+        const rebate = Math.round(amt * 0.01 * 100) / 100;
+        vState.walletBalance = Math.round((vState.walletBalance - amt + rebate) * 100) / 100;
+        vState.rewardPoints += Math.max(1, Math.round(amt / 20));
+        ref = 'VYBE-BPI-' + Math.floor(10000 + Math.random() * 89999);
+        channelLabel = 'VYBE eWallet (via BPI App)';
+        rebateText = ` • +${php(rebate)} (1% VYBE cashback)`;
+
+        vState.rebates.unshift({
+          ref,
+          amountPaid: amt,
+          rebateAmount: rebate,
+          cadence: 'BPI App Pay',
+          source: 'BPI Mobile → VYBE',
+          time: nowTime
+        });
+        vState.notifications.unshift({
+          type: 'success',
+          title: 'BPI Loan Paid via VYBE + 1% Cashback!',
+          body: `Paid ${php(amt)} for ${target.id}. Earned ${php(rebate)} (1% cashback rebate) in your VYBE eWallet.`,
+          time: nowTime
+        });
+        saveBorrowerVybeState(target.id, vState);
+      }
+
       target.outstanding = Math.max(0, Math.round((target.outstanding - amt) * 100) / 100);
       if (amt >= target.semiDue * 0.85) {
         target.daysLate = 0;
@@ -634,16 +841,16 @@
         ref,
         borrowerId: target.id,
         buyer: target.name,
-        dealer: 'BPI Mobile App',
+        dealer: channelLabel,
         location: target.location,
         amount: amt,
         remainingAfter: target.outstanding,
-        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        time: nowTime
       });
       localStorage.setItem(LOGS_KEY, JSON.stringify(logs));
 
       closePayModal();
-      showToast(`Paid ${php(amt)} • Ref: ${ref}`);
+      showToast(`Paid ${php(amt)}${rebateText} • Ref: ${ref}`);
       renderCustomerApp();
     }
 
@@ -661,7 +868,6 @@
 
       document.getElementById('cust-first-name').textContent = b.name.split(' ')[0];
       document.getElementById('loan-acct-num').textContent = `${b.id} • ${b.unit}`;
-      document.getElementById('loan-handler-tag').textContent = state.handler;
 
       const badgeEl = document.getElementById('loan-status-badge');
       badgeEl.textContent = state.statusBadge;
@@ -696,7 +902,67 @@
       const paidPct = Math.min(100, Math.max(0, Math.round(((b.totalLoan - b.outstanding) / b.totalLoan) * 100)));
       document.getElementById('loan-progress-fill').style.width = `${paidPct}%`;
 
-      const logs = getSharedLogs().filter(l => l.borrowerId === b.id).slice(0, 5);
+      // Customer Journey View Population
+      document.getElementById('journey-status-pill').textContent = state.statusBadge;
+      document.getElementById('journey-status-pill').className = badgeEl.className;
+      document.getElementById('journey-unit-title').textContent = b.unit;
+      document.getElementById('journey-acct-sub').textContent = `${b.id} • ${b.dealer} • ${b.location}`;
+      document.getElementById('journey-bal').textContent = php(b.outstanding);
+      document.getElementById('journey-sched').textContent = `${php(b.semiDue)} / ${php(b.semiDue * 2)}`;
+
+      const currentStage = b.outstanding <= 0 ? 4 : (b.daysLate > 0 ? 3 : 2);
+      const redemptionYears = b.clientType === 'Corporate' ? '1.5 Years' : '1 Year';
+      const steps = [
+        {
+          num: 1,
+          title: 'Dealer Application & Unit Release',
+          desc: `Booked via ${b.dealer} (${b.location}) with ${b.dpPct || 20}% downpayment (${php((b.srp || 0) * ((b.dpPct || 20) / 100))}).`,
+          status: 'Completed'
+        },
+        {
+          num: 2,
+          title: 'Active Amortization (Daily / Semi-Monthly / Monthly)',
+          desc: `Pay via BPI Deposit, Dealer OTC, or VYBE eWallet (with 1% cashback rebate & optional Auto-Debit). Paid ${paidPct}% of total contract.`,
+          status: currentStage === 2 ? 'Current Stage' : 'Completed'
+        },
+        {
+          num: 3,
+          title: 'Aging & Collections Handling',
+          desc: b.daysLate <= 0
+            ? 'Account is current. 1–60d routes to H.O. Collections; 61–90d routes to Handling Unit for FDL; 91–120d+ triggers NPL / foreclosure.'
+            : `${state.noticeTitle}: ${state.noticeBody}`,
+          status: currentStage === 3 ? 'Action Required' : 'Standby'
+        },
+        {
+          num: 4,
+          title: 'Full Payoff & Encumbrance Release',
+          desc: b.outstanding <= 0
+            ? 'Loan fully paid! Original OR/CR and Cancellation of Chattel Mortgage ready for release.'
+            : `Upon zero balance, original CR is released (or within ${redemptionYears} statutory redemption window if foreclosed).`,
+          status: currentStage === 4 ? 'Completed' : 'Upcoming'
+        }
+      ];
+
+      document.getElementById('journey-steps-container').innerHTML = steps.map(s => {
+        const isCurrent = (s.num === currentStage);
+        const dotClass = isCurrent
+          ? 'bg-[#C8102E] text-white'
+          : (s.num < currentStage ? 'bg-[#0E7C7B] text-white' : 'bg-slate-200 text-[#5F6D6E]');
+        return `
+          <div class="flex items-start gap-3 p-3 rounded-xl ${isCurrent ? 'bg-rose-50/60 border border-rose-200' : 'bg-[#F7F8F8]'}">
+            <span class="w-6 h-6 rounded-full ${dotClass} text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${s.num}</span>
+            <div class="flex-1 space-y-0.5">
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-xs font-extrabold text-[#1D292A]">${s.title}</p>
+                <span class="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white text-[#5F6D6E] shrink-0">${s.status}</span>
+              </div>
+              <p class="text-[11px] text-[#5F6D6E] leading-relaxed">${s.desc}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const logs = getSharedLogs().filter(l => l.borrowerId === b.id).slice(0, 6);
       const txEl = document.getElementById('loan-tx-list');
       txEl.innerHTML = logs.length
         ? logs.map(l => `
@@ -712,7 +978,7 @@
     }
 
     window.addEventListener('storage', (e) => {
-      if (e.key === STORAGE_KEY || e.key === LOGS_KEY || e.key === ACTIVE_CUSTOMER_KEY) {
+      if (e.key === STORAGE_KEY || e.key === LOGS_KEY || e.key === ACTIVE_CUSTOMER_KEY || e.key === VYBE_STATE_KEY) {
         renderCustomerApp();
       }
     });
