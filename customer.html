@@ -258,9 +258,9 @@
           <button type="button" onclick="openPayModal()" class="py-3 rounded-xl bg-[#C8102E] hover:bg-red-800 text-white text-xs font-extrabold shadow-sm">
             Pay Loan Now
           </button>
-          <a href="vybe.html" class="py-3 rounded-xl bg-[#E31C25]/10 border border-[#E31C25]/30 text-[#E31C25] text-xs font-extrabold text-center">
-            Open VYBE Rewards
-          </a>
+          <button type="button" onclick="openWalletLinkModal('vybe')" class="py-3 rounded-xl bg-[#E31C25]/10 border border-[#E31C25]/30 text-[#E31C25] text-xs font-extrabold text-center">
+            Connect VYBE / GCash
+          </button>
         </div>
       </div>
 
@@ -314,14 +314,17 @@
         </div>
       </div>
 
-      <!-- Load e-wallet -->
-      <a href="vybe.html" class="bpi-card p-4 flex items-center gap-3.5 active:scale-[0.99] transition-transform">
-        <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-extrabold text-sm shrink-0">&uarr;</div>
-        <div>
-          <p class="text-sm font-extrabold text-[#1D292A]">Load e-wallet</p>
-          <p class="text-xs text-[#5F6D6E]">VYBE, Easytrip, AutoSweep RFID, and more</p>
+      <!-- Load e-wallet (Opens Connect VYBE / GCash Modal) -->
+      <div onclick="openWalletLinkModal('vybe')" class="bpi-card p-4 flex items-center justify-between gap-3.5 cursor-pointer active:scale-[0.99] transition-transform">
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-extrabold text-sm shrink-0">&uarr;</div>
+          <div>
+            <p class="text-sm font-extrabold text-[#1D292A]">Load e-wallet</p>
+            <p class="text-xs text-[#5F6D6E]">Connect VYBE or GCash using Mobile &amp; Loan #</p>
+          </div>
         </div>
-      </a>
+        <span class="text-xs font-extrabold text-[#0E7C7B]">&rsaquo;</span>
+      </div>
 
       <!-- Load prepaid phone (Decoy) -->
       <div onclick="showToast('Load prepaid phone — BPI Mobile Demo')" class="bpi-card p-4 flex items-center gap-3.5 cursor-pointer active:scale-[0.99] transition-transform">
@@ -420,7 +423,7 @@
     </div>
 
     <!-- =============================================================== -->
-    <!-- TAB 4: MORE (ALL BPI MOBILE GRID SECTIONS + LOAN SERVICES)      -->
+    <!-- TAB 4: MORE (LINKED WALLETS + LOAN SERVICES + BPI GRID)         -->
     <!-- =============================================================== -->
     <div id="bpi-tab-more" class="hidden px-5 pt-5 pb-6 space-y-5">
       <div class="flex items-center justify-between">
@@ -430,7 +433,37 @@
         </button>
       </div>
 
-      <!-- Loan & Account Services (Existing Functional Buttons) -->
+      <!-- Linked e-Wallets Management Card -->
+      <div class="bpi-card p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <p class="text-xs font-extrabold text-[#1D292A]">Linked Payment e-Wallets</p>
+          <span class="text-[10px] font-bold text-[#5F6D6E]">Type Mobile &amp; Loan #</span>
+        </div>
+
+        <div class="space-y-2 text-xs">
+          <div class="p-2.5 rounded-xl bg-[#F7F8F8] flex items-center justify-between">
+            <div>
+              <p class="font-extrabold text-[#E31C25]">VYBE by BPI</p>
+              <p id="more-vybe-status" class="text-[11px] text-[#5F6D6E]">Not linked yet</p>
+            </div>
+            <button type="button" id="more-vybe-btn" onclick="openWalletLinkModal('vybe')" class="px-3 py-1.5 rounded-lg bg-[#E31C25] text-white text-[11px] font-extrabold">
+              Connect
+            </button>
+          </div>
+
+          <div class="p-2.5 rounded-xl bg-[#F7F8F8] flex items-center justify-between">
+            <div>
+              <p class="font-extrabold text-sky-600">GCash</p>
+              <p id="more-gcash-status" class="text-[11px] text-[#5F6D6E]">Not linked yet</p>
+            </div>
+            <button type="button" id="more-gcash-btn" onclick="openWalletLinkModal('gcash')" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-[11px] font-extrabold">
+              Connect
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loan & Account Services -->
       <div class="space-y-2.5">
         <p class="text-xs font-extrabold text-[#1D292A]">Loan &amp; Account Services</p>
         <div class="grid grid-cols-2 gap-2.5 text-center">
@@ -606,7 +639,7 @@
   </div>
 
   <!-- =============================================================== -->
-  <!-- MODAL 1: PAY LOAN MODAL (4 PAYMENT CHANNELS)                    -->
+  <!-- MODAL 1: PAY LOAN MODAL (WITH MANDATORY VYBE/GCASH LINKING)     -->
   <!-- =============================================================== -->
   <div id="pay-modal" class="fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-50 hidden bg-black/60 flex items-end justify-center">
     <div class="bg-white w-full rounded-t-3xl p-5 space-y-3.5 max-h-[90vh] overflow-y-auto">
@@ -630,14 +663,17 @@
           <button type="button" id="src-vybe-btn" onclick="selectPaymentSource('vybe')" class="p-2.5 rounded-xl border border-slate-200 bg-white text-left">
             <div class="flex items-center justify-between">
               <span class="text-xs font-extrabold text-[#E31C25]">VYBE</span>
-              <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[9px] font-extrabold">Rewards</span>
+              <span id="vybe-link-badge" class="px-1.5 py-0.5 rounded bg-slate-100 text-[#5F6D6E] text-[9px] font-extrabold">Not Linked</span>
             </div>
-            <span id="modal-vybe-bal" class="block text-[10px] font-bold text-[#5F6D6E] mt-0.5">Bal: PHP 88.00</span>
+            <span id="modal-vybe-bal" class="block text-[10px] font-bold text-[#5F6D6E] mt-0.5">Tap to connect</span>
           </button>
 
           <button type="button" id="src-gcash-btn" onclick="selectPaymentSource('gcash')" class="p-2.5 rounded-xl border border-slate-200 bg-white text-left">
-            <span class="block text-xs font-extrabold text-sky-600">GCash</span>
-            <span class="block text-[10px] text-[#5F6D6E]">Instant e-wallet pay</span>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-sky-600">GCash</span>
+              <span id="gcash-link-badge" class="px-1.5 py-0.5 rounded bg-slate-100 text-[#5F6D6E] text-[9px] font-extrabold">Not Linked</span>
+            </div>
+            <span id="modal-gcash-sub" class="block text-[10px] font-bold text-[#5F6D6E] mt-0.5">Tap to connect</span>
           </button>
 
           <button type="button" id="src-otc-btn" onclick="selectPaymentSource('otc')" class="p-2.5 rounded-xl border border-slate-200 bg-white text-left">
@@ -656,16 +692,55 @@
         </select>
       </div>
 
-      <!-- CHANNEL-SPECIFIC PANEL B: GCASH DETAILS -->
-      <div id="channel-panel-gcash" class="hidden p-3 rounded-xl bg-sky-50 border border-sky-200 text-xs space-y-1">
+      <!-- CHANNEL-SPECIFIC PANEL: CONNECT VYBE OR GCASH FIRST (MANUAL INPUT ONLY) -->
+      <div id="channel-panel-connect-wallet" class="hidden p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5 text-xs">
         <div class="flex items-center justify-between">
-          <span class="font-extrabold text-sky-900">GCash Bills Payment (BPI Loans)</span>
-          <span class="px-2 py-0.5 rounded bg-white text-sky-700 text-[10px] font-extrabold">Real-Time Posting</span>
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-wider text-[#C8102E]" id="connect-wallet-kicker">Link e-Wallet Required</p>
+            <h4 class="text-sm font-extrabold text-[#1D292A]" id="connect-wallet-heading">Connect VYBE to BPI Mobile</h4>
+          </div>
+          <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-extrabold">One-Time Setup</span>
         </div>
-        <p class="text-[11px] text-sky-800">Linked Mobile: <strong>+63 917 &bull;&bull;&bull; &bull;482</strong> &bull; Zero convenience fee for BPI MotoLoan.</p>
+
+        <p class="text-[11px] text-[#5F6D6E] leading-relaxed">
+          Not all BPI users have <strong id="connect-wallet-name-inline">VYBE</strong> linked yet. Type your registered mobile number and your exact BPI Loan Account Number below to connect.
+        </p>
+
+        <div class="space-y-2">
+          <div>
+            <label class="block text-[11px] font-bold text-[#1D292A] mb-1">Registered Mobile Number (Type manually)</label>
+            <input id="inline-wallet-mobile" type="tel" autocomplete="off" placeholder="e.g. 09171234567" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-[#1D292A]" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-[#1D292A] mb-1">BPI Loan Account Number (Type manually)</label>
+            <input id="inline-wallet-loan" type="text" autocomplete="off" placeholder="e.g. LN-2026-9001" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-mono font-bold uppercase text-[#1D292A]" />
+          </div>
+        </div>
+
+        <button type="button" onclick="submitInlineWalletLink()" class="w-full py-2.5 rounded-xl bg-[#0E7C7B] hover:bg-teal-800 text-white text-xs font-extrabold">
+          Verify &amp; Connect e-Wallet
+        </button>
       </div>
 
-      <!-- CHANNEL-SPECIFIC PANEL C: OTC (OVER-THE-COUNTER) LOAN ACCOUNT NUMBER & BRANCH GUIDE -->
+      <!-- CHANNEL-SPECIFIC PANEL B: LINKED VYBE DETAILS -->
+      <div id="channel-panel-vybe-linked" class="hidden p-3 rounded-xl bg-rose-50/70 border border-rose-200 text-xs space-y-1">
+        <div class="flex items-center justify-between">
+          <span class="font-extrabold text-[#E31C25]">VYBE eWallet Connected</span>
+          <button type="button" onclick="unlinkWallet(activeBorrowerId, 'vybe')" class="text-[10px] font-bold text-[#5F6D6E] underline">Unlink</button>
+        </div>
+        <p class="text-[11px] text-[#1D292A]">Mobile: <strong id="linked-vybe-mobile">0917•••••••</strong> &bull; Loan #: <strong id="linked-vybe-loan">LN-2026-9001</strong></p>
+      </div>
+
+      <!-- CHANNEL-SPECIFIC PANEL C: LINKED GCASH DETAILS -->
+      <div id="channel-panel-gcash" class="hidden p-3 rounded-xl bg-sky-50 border border-sky-200 text-xs space-y-1">
+        <div class="flex items-center justify-between">
+          <span class="font-extrabold text-sky-900">GCash Bills Payment Connected</span>
+          <button type="button" onclick="unlinkWallet(activeBorrowerId, 'gcash')" class="text-[10px] font-bold text-sky-700 underline">Unlink</button>
+        </div>
+        <p class="text-[11px] text-sky-800">Mobile: <strong id="linked-gcash-mobile">0917•••••••</strong> &bull; Loan #: <strong id="linked-gcash-loan">LN-2026-9001</strong></p>
+      </div>
+
+      <!-- CHANNEL-SPECIFIC PANEL D: OTC (OVER-THE-COUNTER) LOAN ACCOUNT NUMBER & BRANCH GUIDE -->
       <div id="channel-panel-otc" class="hidden p-3.5 rounded-2xl bg-teal-50/70 border border-teal-200 space-y-2.5 text-xs">
         <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-teal-200">
           <div>
@@ -688,7 +763,7 @@
         </div>
       </div>
 
-      <!-- AMOUNT SECTION (SHOWN FOR DIGITAL CHANNELS: BPI DEBIT, VYBE, GCASH) -->
+      <!-- AMOUNT SECTION (SHOWN ONLY WHEN CHOSEN DIGITAL CHANNEL IS CONNECTED) -->
       <div id="digital-amount-section" class="space-y-3">
         <div class="grid grid-cols-3 gap-2">
           <button type="button" onclick="setPayAmount(250)" class="p-2 rounded-xl border border-slate-200 bg-[#F7F8F8] text-center">
@@ -735,7 +810,50 @@
     </div>
   </div>
 
-  <!-- MODAL 2: INBOX / NOTIFICATIONS -->
+  <!-- =============================================================== -->
+  <!-- MODAL 2: STANDALONE CONNECT VYBE / GCASH MODAL                  -->
+  <!-- =============================================================== -->
+  <div id="wallet-link-modal" class="fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-50 hidden bg-black/60 flex items-end justify-center">
+    <div class="bg-white w-full rounded-t-3xl p-5 space-y-3.5">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-wider text-[#0E7C7B]">e-Wallet Connection</p>
+          <h3 class="text-base font-extrabold text-[#1D292A]">Connect VYBE or GCash</h3>
+        </div>
+        <button type="button" onclick="closeWalletLinkModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold text-sm">&times;</button>
+      </div>
+
+      <p class="text-xs text-[#5F6D6E] leading-relaxed">
+        Not all BPI users have VYBE or GCash connected. Choose which e-wallet to link, then <strong>type</strong> your mobile number and BPI loan account number.
+      </p>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" id="wmodal-tab-vybe" onclick="selectWalletModalProvider('vybe')" class="py-2.5 rounded-xl border-2 border-[#E31C25] bg-rose-50 text-xs font-extrabold text-[#E31C25]">
+          VYBE by BPI
+        </button>
+        <button type="button" id="wmodal-tab-gcash" onclick="selectWalletModalProvider('gcash')" class="py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-extrabold text-sky-600">
+          GCash
+        </button>
+      </div>
+
+      <div class="space-y-2.5">
+        <div>
+          <label class="block text-xs font-bold text-[#1D292A] mb-1">Mobile Number (Type manually)</label>
+          <input id="wmodal-mobile-input" type="tel" autocomplete="off" placeholder="0917XXXXXXX" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs font-bold text-[#1D292A]" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#1D292A] mb-1">Loan Account Number (Type manually)</label>
+          <input id="wmodal-loan-input" type="text" autocomplete="off" placeholder="LN-2026-XXXX" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs font-mono font-bold uppercase text-[#1D292A]" />
+        </div>
+      </div>
+
+      <button type="button" onclick="submitStandaloneWalletLink()" class="w-full py-3.5 rounded-xl bg-[#C8102E] hover:bg-red-800 text-white text-xs font-extrabold">
+        Connect e-Wallet to BPI Mobile
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 3: INBOX / NOTIFICATIONS -->
   <div id="inbox-modal" class="fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-50 hidden bg-black/60 flex items-end justify-center">
     <div class="bg-white w-full rounded-t-3xl p-5 space-y-3 max-h-[82vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
@@ -746,7 +864,7 @@
     </div>
   </div>
 
-  <!-- MODAL 3: APPLY FOR LOAN WEB REDIRECT NOTICE -->
+  <!-- MODAL 4: APPLY FOR LOAN WEB REDIRECT NOTICE -->
   <div id="web-apply-modal" class="fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-50 hidden bg-black/60 flex items-center justify-center p-5">
     <div class="bg-white w-full rounded-2xl p-5 space-y-3.5 shadow-xl">
       <div class="flex items-center justify-between">
@@ -769,10 +887,12 @@
     const LOGS_KEY = 'bpi_rlg_shared_payments_v3';
     const VYBE_KEY = 'bpi_rlg_vybe_state_v1';
     const BALANCES_KEY = 'bpi_mobile_deposit_balances_v1';
+    const WALLET_LINKS_KEY = 'bpi_mobile_wallet_links_v1';
 
     let activeBorrowerId = 'LN-2026-9001';
     let hideBalances = false;
     let selectedPaySource = 'bpi';
+    let modalLinkProvider = 'vybe';
 
     const DEFAULT_BORROWERS = [
       { id: 'LN-2026-9001', name: 'Carlo Mendoza', clientType: 'Individual', unit: 'Yamaha NMAX 155 ABS', dealer: 'Motortrade', location: 'Makati', srp: 151900, dpPct: 20, totalLoan: 145920, semiDue: 3040, outstanding: 108810, daysLate: 0, isAL: false },
@@ -835,6 +955,55 @@
 
     function saveDepositBalances(b) {
       localStorage.setItem(BALANCES_KEY, JSON.stringify(b));
+    }
+
+    function getAllWalletLinks() {
+      return JSON.parse(localStorage.getItem(WALLET_LINKS_KEY) || '{}');
+    }
+
+    function getBorrowerWallets(borrowerId) {
+      const all = getAllWalletLinks();
+      return all[borrowerId] || { vybe: null, gcash: null };
+    }
+
+    function validateAndSaveWalletLink(borrowerId, provider, rawMobile, rawLoanNum) {
+      const b = getActiveBorrower();
+      const cleanMobile = rawMobile.replace(/\s+/g, '');
+      const cleanLoan = rawLoanNum.trim().toUpperCase();
+
+      if (!/^(09|\+639)\d{9}$/.test(cleanMobile)) {
+        showToast('Enter a valid 11-digit PH mobile number (e.g. 09171234567).', true);
+        return false;
+      }
+      if (!cleanLoan) {
+        showToast('Please type your BPI Loan Account Number.', true);
+        return false;
+      }
+      if (cleanLoan !== b.id.toUpperCase()) {
+        showToast(`Loan # does not match your active account (${b.id}).`, true);
+        return false;
+      }
+
+      const all = getAllWalletLinks();
+      if (!all[borrowerId]) all[borrowerId] = { vybe: null, gcash: null };
+      all[borrowerId][provider] = {
+        mobile: cleanMobile,
+        loanNumber: cleanLoan,
+        linkedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      };
+      localStorage.setItem(WALLET_LINKS_KEY, JSON.stringify(all));
+      return true;
+    }
+
+    function unlinkWallet(borrowerId, provider) {
+      const all = getAllWalletLinks();
+      if (all[borrowerId]) {
+        all[borrowerId][provider] = null;
+        localStorage.setItem(WALLET_LINKS_KEY, JSON.stringify(all));
+      }
+      renderCustomerApp();
+      refreshPayModalChannelUI();
+      showToast(`${provider === 'vybe' ? 'VYBE' : 'GCash'} unlinked.`);
     }
 
     const fmtNum = (n) => Number(n).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -929,13 +1098,46 @@
       document.getElementById('web-apply-modal').classList.add('hidden');
     }
 
+    // Standalone Wallet Link Modal
+    function openWalletLinkModal(provider = 'vybe') {
+      selectWalletModalProvider(provider);
+      document.getElementById('wmodal-mobile-input').value = '';
+      document.getElementById('wmodal-loan-input').value = '';
+      document.getElementById('wallet-link-modal').classList.remove('hidden');
+    }
+
+    function closeWalletLinkModal() {
+      document.getElementById('wallet-link-modal').classList.add('hidden');
+    }
+
+    function selectWalletModalProvider(provider) {
+      modalLinkProvider = provider;
+      const vybeTab = document.getElementById('wmodal-tab-vybe');
+      const gcashTab = document.getElementById('wmodal-tab-gcash');
+      if (provider === 'vybe') {
+        vybeTab.className = 'py-2.5 rounded-xl border-2 border-[#E31C25] bg-rose-50 text-xs font-extrabold text-[#E31C25]';
+        gcashTab.className = 'py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-extrabold text-sky-600';
+      } else {
+        vybeTab.className = 'py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-extrabold text-[#E31C25]';
+        gcashTab.className = 'py-2.5 rounded-xl border-2 border-sky-600 bg-sky-50 text-xs font-extrabold text-sky-600';
+      }
+    }
+
+    function submitStandaloneWalletLink() {
+      const mobile = document.getElementById('wmodal-mobile-input').value;
+      const loanNum = document.getElementById('wmodal-loan-input').value;
+      if (!validateAndSaveWalletLink(activeBorrowerId, modalLinkProvider, mobile, loanNum)) return;
+
+      closeWalletLinkModal();
+      renderCustomerApp();
+      showToast(`${modalLinkProvider === 'vybe' ? 'VYBE' : 'GCash'} connected successfully!`);
+    }
+
     function openPayModal() {
       const b = getActiveBorrower();
-      const vybe = getVybeState();
       const dep = getDepositBalances();
 
       document.getElementById('modal-cust-title').textContent = `${b.name} (${b.id})`;
-      document.getElementById('modal-vybe-bal').textContent = `Bal: ${php(vybe.walletBalance)}`;
       document.getElementById('modal-semi-amt').textContent = php(b.semiDue);
       document.getElementById('modal-monthly-amt').textContent = php(b.semiDue * 2);
       document.getElementById('otc-loan-acct-num').textContent = b.id;
@@ -955,6 +1157,79 @@
       document.getElementById('pay-modal').classList.add('hidden');
     }
 
+    function refreshPayModalChannelUI() {
+      const wallets = getBorrowerWallets(activeBorrowerId);
+      const vybe = getVybeState();
+
+      // Update channel card badges
+      const vybeBadge = document.getElementById('vybe-link-badge');
+      const vybeSub = document.getElementById('modal-vybe-bal');
+      if (wallets.vybe) {
+        vybeBadge.textContent = 'Linked';
+        vybeBadge.className = 'px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[9px] font-extrabold';
+        vybeSub.textContent = `Bal: ${php(vybe.walletBalance)}`;
+      } else {
+        vybeBadge.textContent = 'Not Linked';
+        vybeBadge.className = 'px-1.5 py-0.5 rounded bg-slate-100 text-[#5F6D6E] text-[9px] font-extrabold';
+        vybeSub.textContent = 'Tap to connect';
+      }
+
+      const gcashBadge = document.getElementById('gcash-link-badge');
+      const gcashSub = document.getElementById('modal-gcash-sub');
+      if (wallets.gcash) {
+        gcashBadge.textContent = 'Linked';
+        gcashBadge.className = 'px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[9px] font-extrabold';
+        gcashSub.textContent = wallets.gcash.mobile;
+      } else {
+        gcashBadge.textContent = 'Not Linked';
+        gcashBadge.className = 'px-1.5 py-0.5 rounded bg-slate-100 text-[#5F6D6E] text-[9px] font-extrabold';
+        gcashSub.textContent = 'Tap to connect';
+      }
+
+      // Reset all channel panels
+      document.getElementById('channel-panel-bpi').classList.add('hidden');
+      document.getElementById('channel-panel-connect-wallet').classList.add('hidden');
+      document.getElementById('channel-panel-vybe-linked').classList.add('hidden');
+      document.getElementById('channel-panel-gcash').classList.add('hidden');
+      document.getElementById('channel-panel-otc').classList.add('hidden');
+      document.getElementById('digital-amount-section').classList.add('hidden');
+      document.getElementById('otc-footer-section').classList.add('hidden');
+
+      if (selectedPaySource === 'bpi') {
+        document.getElementById('channel-panel-bpi').classList.remove('hidden');
+        document.getElementById('digital-amount-section').classList.remove('hidden');
+      } else if (selectedPaySource === 'vybe') {
+        if (!wallets.vybe) {
+          document.getElementById('connect-wallet-heading').textContent = 'Connect VYBE to BPI Mobile';
+          document.getElementById('connect-wallet-name-inline').textContent = 'VYBE';
+          document.getElementById('inline-wallet-mobile').value = '';
+          document.getElementById('inline-wallet-loan').value = '';
+          document.getElementById('channel-panel-connect-wallet').classList.remove('hidden');
+        } else {
+          document.getElementById('linked-vybe-mobile').textContent = wallets.vybe.mobile;
+          document.getElementById('linked-vybe-loan').textContent = wallets.vybe.loanNumber;
+          document.getElementById('channel-panel-vybe-linked').classList.remove('hidden');
+          document.getElementById('digital-amount-section').classList.remove('hidden');
+        }
+      } else if (selectedPaySource === 'gcash') {
+        if (!wallets.gcash) {
+          document.getElementById('connect-wallet-heading').textContent = 'Connect GCash to BPI Mobile';
+          document.getElementById('connect-wallet-name-inline').textContent = 'GCash';
+          document.getElementById('inline-wallet-mobile').value = '';
+          document.getElementById('inline-wallet-loan').value = '';
+          document.getElementById('channel-panel-connect-wallet').classList.remove('hidden');
+        } else {
+          document.getElementById('linked-gcash-mobile').textContent = wallets.gcash.mobile;
+          document.getElementById('linked-gcash-loan').textContent = wallets.gcash.loanNumber;
+          document.getElementById('channel-panel-gcash').classList.remove('hidden');
+          document.getElementById('digital-amount-section').classList.remove('hidden');
+        }
+      } else if (selectedPaySource === 'otc') {
+        document.getElementById('channel-panel-otc').classList.remove('hidden');
+        document.getElementById('otc-footer-section').classList.remove('hidden');
+      }
+    }
+
     function selectPaymentSource(src) {
       selectedPaySource = src;
       const buttons = {
@@ -972,13 +1247,17 @@
         }
       });
 
-      document.getElementById('channel-panel-bpi').classList.toggle('hidden', src !== 'bpi');
-      document.getElementById('channel-panel-gcash').classList.toggle('hidden', src !== 'gcash');
-      document.getElementById('channel-panel-otc').classList.toggle('hidden', src !== 'otc');
+      refreshPayModalChannelUI();
+    }
 
-      const isOtc = src === 'otc';
-      document.getElementById('digital-amount-section').classList.toggle('hidden', isOtc);
-      document.getElementById('otc-footer-section').classList.toggle('hidden', !isOtc);
+    function submitInlineWalletLink() {
+      const mobile = document.getElementById('inline-wallet-mobile').value;
+      const loanNum = document.getElementById('inline-wallet-loan').value;
+      if (!validateAndSaveWalletLink(activeBorrowerId, selectedPaySource, mobile, loanNum)) return;
+
+      renderCustomerApp();
+      refreshPayModalChannelUI();
+      showToast(`${selectedPaySource === 'vybe' ? 'VYBE' : 'GCash'} connected! You can now pay.`);
     }
 
     function copyLoanAccountNumber() {
@@ -1006,6 +1285,7 @@
       if (idx === -1) return;
 
       const b = list[idx];
+      const wallets = getBorrowerWallets(b.id);
       let amt = parseFloat(document.getElementById('pay-amount-input').value);
       if (isNaN(amt) || amt <= 0) {
         showToast('Enter a valid amount.', true);
@@ -1028,6 +1308,7 @@
         saveDepositBalances(dep);
         channelLabel = `BPI Mobile • ${acctChoice}`;
       } else if (selectedPaySource === 'vybe') {
+        if (!wallets.vybe) { showToast('Please connect your VYBE account first.', true); return; }
         const vybe = getVybeState();
         if (vybe.walletBalance < amt) {
           showToast('Insufficient VYBE balance. Top up in VYBE App.', true);
@@ -1050,9 +1331,10 @@
           time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
         });
         saveVybeState(vybe);
-        channelLabel = `VYBE eWallet (+₱${cashback} cashback)`;
+        channelLabel = `VYBE (${wallets.vybe.mobile} • +₱${cashback} cashback)`;
       } else if (selectedPaySource === 'gcash') {
-        channelLabel = 'GCash Bills Payment';
+        if (!wallets.gcash) { showToast('Please connect your GCash account first.', true); return; }
+        channelLabel = `GCash (${wallets.gcash.mobile})`;
       }
 
       b.outstanding = Math.max(0, Number((b.outstanding - amt).toFixed(2)));
@@ -1081,7 +1363,7 @@
       const b = getActiveBorrower();
       const box = document.getElementById('inbox-messages-list');
       const items = [
-        { tag: 'Advisory', title: 'Updated Online Banking Terms & Conditions', desc: 'Your BPI Mobile and VYBE linked repayment channels remain active with zero convenience fee.' }
+        { tag: 'Advisory', title: 'Updated Online Banking Terms & Conditions', desc: 'Connect VYBE or GCash using your mobile number and loan account number to pay amortizations.' }
       ];
 
       if (b.daysLate > 60) {
@@ -1094,7 +1376,7 @@
         items.unshift({
           tag: 'VYBE Offer',
           title: `Unlock ₱200 VYBE Cashback + 5 Raffle Entries`,
-          desc: `Your account is ${b.daysLate} DPD. Settle via VYBE today to restore Current status and claim your recovery reward.`
+          desc: `Your account is ${b.daysLate} DPD. Connect VYBE and settle today to restore Current status and claim your recovery reward.`
         });
       }
 
@@ -1121,6 +1403,36 @@
       const b = getActiveBorrower();
       activeBorrowerId = b.id;
       switcher.value = b.id;
+
+      // Update More -> Linked e-Wallets status
+      const wallets = getBorrowerWallets(b.id);
+      const moreVybeStatus = document.getElementById('more-vybe-status');
+      const moreVybeBtn = document.getElementById('more-vybe-btn');
+      if (wallets.vybe) {
+        moreVybeStatus.textContent = `Connected: ${wallets.vybe.mobile} (${wallets.vybe.loanNumber})`;
+        moreVybeBtn.textContent = 'Unlink';
+        moreVybeBtn.onclick = () => unlinkWallet(b.id, 'vybe');
+        moreVybeBtn.className = 'px-3 py-1.5 rounded-lg bg-slate-200 text-[#1D292A] text-[11px] font-extrabold';
+      } else {
+        moreVybeStatus.textContent = 'Not linked yet';
+        moreVybeBtn.textContent = 'Connect';
+        moreVybeBtn.onclick = () => openWalletLinkModal('vybe');
+        moreVybeBtn.className = 'px-3 py-1.5 rounded-lg bg-[#E31C25] text-white text-[11px] font-extrabold';
+      }
+
+      const moreGcashStatus = document.getElementById('more-gcash-status');
+      const moreGcashBtn = document.getElementById('more-gcash-btn');
+      if (wallets.gcash) {
+        moreGcashStatus.textContent = `Connected: ${wallets.gcash.mobile} (${wallets.gcash.loanNumber})`;
+        moreGcashBtn.textContent = 'Unlink';
+        moreGcashBtn.onclick = () => unlinkWallet(b.id, 'gcash');
+        moreGcashBtn.className = 'px-3 py-1.5 rounded-lg bg-slate-200 text-[#1D292A] text-[11px] font-extrabold';
+      } else {
+        moreGcashStatus.textContent = 'Not linked yet';
+        moreGcashBtn.textContent = 'Connect';
+        moreGcashBtn.onclick = () => openWalletLinkModal('gcash');
+        moreGcashBtn.className = 'px-3 py-1.5 rounded-lg bg-sky-600 text-white text-[11px] font-extrabold';
+      }
 
       const dep = getDepositBalances();
       document.getElementById('cust-first-name').textContent = b.name.split(' ')[0];
@@ -1248,7 +1560,7 @@
     }
 
     window.addEventListener('storage', (e) => {
-      if (e.key === STORAGE_KEY || e.key === LOGS_KEY || e.key === VYBE_KEY || e.key === BALANCES_KEY) {
+      if (e.key === STORAGE_KEY || e.key === LOGS_KEY || e.key === VYBE_KEY || e.key === BALANCES_KEY || e.key === WALLET_LINKS_KEY) {
         renderCustomerApp();
       }
     });
