@@ -76,10 +76,9 @@
     </div>
 
     <!-- =============================================================== -->
-    <!-- SCREEN 1: VYBE HOME (MATCHING SCREENSHOT 1)                     -->
+    <!-- SCREEN 1: VYBE HOME                                             -->
     <!-- =============================================================== -->
     <div id="vybe-screen-home" class="pb-4">
-      <!-- Top Bar: Profile Icon | VYBE Logo | Bell with Badge -->
       <header class="px-5 pt-4 pb-3 bg-white flex items-center justify-between">
         <button type="button" onclick="openVybeScreen('profile')" class="w-9 h-9 rounded-full border-2 border-[#E31C25] text-[#E31C25] flex items-center justify-center" aria-label="Profile & Settings">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -87,7 +86,6 @@
           </svg>
         </button>
 
-        <!-- VYBE Triangle Logo + Wordmark -->
         <div class="flex items-center gap-2">
           <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none">
             <polygon points="4,6 18,30 13,6" fill="#E31C25"/>
@@ -105,7 +103,7 @@
         </button>
       </header>
 
-      <!-- Dual Summary Cards: VYBE eWallet & BPI Rewards -->
+      <!-- Dual Summary Cards -->
       <section class="px-4 pt-3 grid grid-cols-2 gap-3">
         <div onclick="openVybeScreen('wallet')" class="vybe-card p-3.5 cursor-pointer hover:ring-2 hover:ring-[#E31C25]/30 transition-all">
           <p class="text-xs font-extrabold text-[#1D1E20] text-center">VYBE eWallet</p>
@@ -119,8 +117,8 @@
           </div>
         </div>
 
-        <div onclick="openVybeScreen('rewards')" class="vybe-card p-3.5 cursor-pointer hover:ring-2 hover:ring-[#E31C25]/30 transition-all">
-          <p class="text-xs font-extrabold text-[#1D1E20] text-center">BPI Rewards</p>
+        <div onclick="openVybeScreen('myrewards'); switchRewardsRebatesTab('rewards');" class="vybe-card p-3.5 cursor-pointer hover:ring-2 hover:ring-[#E31C25]/30 transition-all">
+          <p class="text-xs font-extrabold text-[#1D1E20] text-center">Rewards &amp; Rebates</p>
           <div class="mt-2.5 flex items-center justify-between">
             <div class="flex items-center gap-2">
               <span class="w-6 h-6 rounded-full border-2 border-[#C9A227] text-[#C9A227] text-[11px] font-extrabold flex items-center justify-center">&#9733;</span>
@@ -160,7 +158,7 @@
         </div>
       </section>
 
-      <!-- Promo Banner (Matching Screenshot 1) -->
+      <!-- Promo Banner -->
       <section class="px-4 mt-4">
         <div onclick="openLoanPayModal()" class="rounded-2xl bg-gradient-to-r from-[#0077B6] via-[#0096C7] to-[#00B4D8] p-4 text-white shadow-md cursor-pointer relative overflow-hidden">
           <div class="flex items-center justify-between">
@@ -168,7 +166,7 @@
             <span class="text-xs font-extrabold">1% CASHBACK</span>
           </div>
           <h3 class="text-base font-extrabold mt-2 leading-snug">EARN 1% INSTANT REBATE ON EVERY LOAN PAYMENT</h3>
-          <p class="text-[11px] text-sky-100 mt-1">Pay daily, semi-monthly, or monthly via VYBE eWallet and get 1% cashback credited straight to your wallet.</p>
+          <p class="text-[11px] text-sky-100 mt-1">Pay daily, semi-monthly, or monthly via VYBE eWallet and view your rebates &amp; rewards anytime.</p>
         </div>
       </section>
 
@@ -179,47 +177,27 @@
           <span class="text-[#E31C25] font-extrabold text-base">&rarr;</span>
         </div>
         <div class="flex gap-3 overflow-x-auto no-scrollbar pr-4 pb-1">
-          <div onclick="openLoanPayModal()" class="shrink-0 w-36 rounded-2xl bg-gradient-to-br from-rose-600 to-amber-500 p-3 text-white cursor-pointer">
+          <div onclick="openVybeScreen('myrewards'); switchRewardsRebatesTab('rebates');" class="shrink-0 w-36 rounded-2xl bg-gradient-to-br from-rose-600 to-amber-500 p-3 text-white cursor-pointer">
             <span class="text-[9px] font-extrabold bg-white/20 px-1.5 py-0.5 rounded">1% REBATE</span>
             <p class="text-xs font-extrabold mt-2">Loan Cashback</p>
-            <p class="text-[10px] text-rose-100 mt-0.5">Auto-credited on every payment</p>
+            <p class="text-[10px] text-rose-100 mt-0.5">Tap to view rebate ledger</p>
           </div>
-          <div class="shrink-0 w-36 rounded-2xl bg-gradient-to-br from-indigo-600 to-sky-500 p-3 text-white">
+          <div onclick="openVybeScreen('myrewards'); switchRewardsRebatesTab('rewards');" class="shrink-0 w-36 rounded-2xl bg-gradient-to-br from-indigo-600 to-sky-500 p-3 text-white cursor-pointer">
             <span class="text-[9px] font-extrabold bg-white/20 px-1.5 py-0.5 rounded">1,750 PTS</span>
             <p class="text-xs font-extrabold mt-2">ALL POINTS ABOARD</p>
             <p class="text-[10px] text-sky-100 mt-0.5">BPI Rewards Cruise Raffle</p>
           </div>
-          <div class="shrink-0 w-36 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 p-3 text-white">
+          <div onclick="openVybeScreen('myrewards'); switchRewardsRebatesTab('rewards');" class="shrink-0 w-36 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 p-3 text-white cursor-pointer">
             <span class="text-[9px] font-extrabold bg-white/20 px-1.5 py-0.5 rounded">GIFT CARD</span>
             <p class="text-xs font-extrabold mt-2">IKEA eGift</p>
             <p class="text-[10px] text-amber-100 mt-0.5">Redeem with VYBE points</p>
           </div>
         </div>
       </section>
-
-      <!-- Featured Rewards -->
-      <section class="pl-4 mt-5">
-        <div class="pr-4 flex items-center justify-between mb-2.5">
-          <h3 class="text-base font-extrabold text-[#1D1E20]">Featured Rewards</h3>
-          <span class="text-[#E31C25] font-extrabold text-base">&rarr;</span>
-        </div>
-        <div class="flex gap-3 overflow-x-auto no-scrollbar pr-4 pb-1">
-          <div class="shrink-0 w-44 rounded-2xl bg-[#1D1E20] p-3.5 text-white">
-            <span class="text-[9px] font-bold text-amber-300 uppercase">Partner Perk</span>
-            <p class="text-sm font-extrabold mt-1">POWER MAC CENTER</p>
-            <p class="text-[10px] text-slate-300 mt-0.5">Redeem eVouchers with BPI Rewards</p>
-          </div>
-          <div class="shrink-0 w-44 rounded-2xl bg-[#E31C25] p-3.5 text-white">
-            <span class="text-[9px] font-bold text-amber-200 uppercase">Motorcycle Care</span>
-            <p class="text-sm font-extrabold mt-1">SHELL FUEL VOUCHER</p>
-            <p class="text-[10px] text-rose-100 mt-0.5">Use your 1% loan cashback</p>
-          </div>
-        </div>
-      </section>
     </div>
 
     <!-- =============================================================== -->
-    <!-- SCREEN 2: VYBE eWALLET DETAIL (MATCHING SCREENSHOT 2)           -->
+    <!-- SCREEN 2: VYBE eWALLET DETAIL                                   -->
     <!-- =============================================================== -->
     <div id="vybe-screen-wallet" class="hidden pb-6">
       <header class="px-5 pt-4 pb-3 bg-white flex items-center justify-between">
@@ -243,7 +221,6 @@
         </button>
       </div>
 
-      <!-- 6-Action Grid Matching Screenshot 2 -->
       <div class="px-4 mt-6">
         <div class="vybe-card p-4 grid grid-cols-4 gap-y-4 gap-x-2 text-center">
           <button type="button" onclick="openAddMoneyModal()" class="flex flex-col items-center gap-1.5">
@@ -273,10 +250,9 @@
         </div>
       </div>
 
-      <!-- Recent Activities (Showing Loan Payments + 1% Cashback Rebates) -->
       <div class="px-4 mt-5 space-y-2.5">
         <div class="flex items-center justify-between">
-          <h3 class="text-base font-extrabold text-[#1D1E20]">Recent Activities</h3>
+          <h3 class="text-base font-extrabold text-[#1D292A]">Recent Activities</h3>
           <span class="text-[11px] font-bold text-[#E31C25]">1% Rebate Active</span>
         </div>
         <div id="vybe-activity-list" class="vybe-card p-3.5 space-y-2.5 text-xs"></div>
@@ -284,59 +260,62 @@
     </div>
 
     <!-- =============================================================== -->
-    <!-- SCREEN 3: BPI REWARDS (MATCHING SCREENSHOT 5)                   -->
-    <!-- =============================================================== -->
-    <div id="vybe-screen-rewards" class="hidden pb-6">
-      <header class="px-5 pt-4 pb-3 bg-white flex items-center justify-between">
-        <button type="button" onclick="openVybeScreen('home')" class="text-[#E31C25] font-extrabold text-xl">&larr;</button>
-        <h1 class="text-base font-extrabold text-[#1D1E20]">BPI Rewards</h1>
-        <button type="button" onclick="openVybeScreen('myrewards')" class="text-[10px] font-extrabold text-[#E31C25]">My Rewards</button>
-      </header>
-
-      <div class="px-4 pt-4 space-y-4">
-        <div class="rounded-2xl bg-[#E31C25] p-5 text-white shadow-lg space-y-4">
-          <div class="flex items-center justify-between">
-            <span class="text-sm font-extrabold tracking-wide">&#9813; RED VVIP</span>
-            <span class="w-5 h-5 rounded-full bg-white text-[#E31C25] text-xs font-extrabold flex items-center justify-center">i</span>
-          </div>
-          <div class="flex items-center justify-between gap-4">
-            <div class="w-24 h-24 rounded-full border-4 border-white flex flex-col items-center justify-center text-center p-2 shrink-0">
-              <span class="text-[9px] font-extrabold">0 POINTS</span>
-              <span class="text-[8px] text-rose-100">Until Next Tier</span>
-            </div>
-            <div class="text-right">
-              <p class="text-sm font-bold text-rose-100">Total Rewards Points</p>
-              <p id="rewards-big-pts" class="text-3xl font-extrabold mt-1">36,942</p>
-            </div>
-          </div>
-          <div class="pt-2 border-t border-white/25 flex items-center justify-between text-xs font-bold">
-            <span>1% Cashback Rebates Earned</span>
-            <span id="rewards-total-rebates">PHP 0.00</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- =============================================================== -->
-    <!-- SCREEN 4: MY REWARDS / REBATE VOUCHERS (MATCHING SCREENSHOT 3)  -->
+    <!-- SCREEN 3: REWARDS & REBATES HUB (SELECT REWARDS OR REBATES)     -->
     <!-- =============================================================== -->
     <div id="vybe-screen-myrewards" class="hidden pb-6">
-      <header class="px-5 pt-4 pb-3 bg-white text-center">
-        <h1 class="text-base font-extrabold text-[#1D1E20]">My Rewards &amp; 1% Cashback</h1>
+      <header class="px-5 pt-4 pb-3 bg-white flex items-center justify-between">
+        <button type="button" onclick="openVybeScreen('home')" class="text-[#E31C25] font-extrabold text-xl">&larr;</button>
+        <h1 class="text-base font-extrabold text-[#1D1E20]">Rewards &amp; Rebates</h1>
+        <span class="w-5"></span>
       </header>
 
       <div class="px-4 pt-4 space-y-4">
-        <div class="flex items-center justify-between">
-          <h2 class="text-sm font-extrabold text-[#1D1E20]">Earned 1% Loan Cashback Rebates</h2>
-          <span id="rebate-count-badge" class="text-xs font-extrabold text-[#E31C25]">0 rebates</span>
+        <!-- Summary Header Banner -->
+        <div class="rounded-2xl bg-[#E31C25] p-4 text-white shadow-md grid grid-cols-2 gap-3">
+          <div class="border-r border-white/25 pr-2">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-rose-100 block">BPI Rewards Points</span>
+            <strong id="rewards-big-pts" class="text-xl font-extrabold">36,942 pts</strong>
+            <span class="text-[10px] text-rose-100 block mt-0.5">&#9813; RED VVIP Tier</span>
+          </div>
+          <div class="pl-1">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-rose-100 block">1% Loan Rebates</span>
+            <strong id="rewards-total-rebates" class="text-xl font-extrabold">PHP 0.00</strong>
+            <span id="rebate-count-badge" class="text-[10px] text-rose-100 block mt-0.5">0 rebates earned</span>
+          </div>
         </div>
 
-        <div id="rebate-vouchers-list" class="space-y-2.5"></div>
+        <!-- Selector Pills: View Rebates vs View Rewards -->
+        <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-slate-200/80">
+          <button type="button" id="rr-tab-rebates" onclick="switchRewardsRebatesTab('rebates')" class="py-2.5 rounded-xl bg-white text-[#E31C25] text-xs font-extrabold shadow-sm transition-all">
+            View Rebates (1%)
+          </button>
+          <button type="button" id="rr-tab-rewards" onclick="switchRewardsRebatesTab('rewards')" class="py-2.5 rounded-xl text-[#6C757D] text-xs font-extrabold transition-all">
+            View Rewards
+          </button>
+        </div>
+
+        <!-- SUBVIEW A: REBATES LIST -->
+        <div id="rr-panel-rebates" class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold text-[#1D1E20]">1% Cashback Rebate History</h2>
+            <span class="text-[11px] font-bold text-emerald-700">Auto-credited to Wallet</span>
+          </div>
+          <div id="rebate-vouchers-list" class="space-y-2.5"></div>
+        </div>
+
+        <!-- SUBVIEW B: REWARDS LIST -->
+        <div id="rr-panel-rewards" class="hidden space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold text-[#1D1E20]">Available BPI &amp; VYBE Rewards</h2>
+            <span class="text-[11px] font-bold text-[#E31C25]">Redeemable</span>
+          </div>
+          <div id="rewards-catalog-list" class="space-y-2.5"></div>
+        </div>
       </div>
     </div>
 
     <!-- =============================================================== -->
-    <!-- SCREEN 5: PROFILE (MATCHING SCREENSHOT 4)                       -->
+    <!-- SCREEN 4: PROFILE                                               -->
     <!-- =============================================================== -->
     <div id="vybe-screen-profile" class="hidden pb-6">
       <div class="bg-[#E31C25] text-white px-5 pt-4 pb-16 relative">
@@ -348,7 +327,6 @@
       </div>
 
       <div class="px-5 -mt-12 space-y-4">
-        <!-- Floating White Profile Card -->
         <div class="vybe-card p-4 text-center max-w-[230px] mx-auto space-y-1">
           <div class="w-14 h-14 rounded-full bg-[#1D1E20] text-white mx-auto flex items-center justify-center text-xl font-extrabold">
             &#128100;
@@ -357,7 +335,6 @@
           <p id="profile-loan-id" class="text-xs font-bold text-[#6C757D]">LN-2026-9001</p>
         </div>
 
-        <!-- Tier Stepper: Lite — Regular — Pro -->
         <div class="px-4 pt-1 flex items-center justify-between text-[11px] font-bold">
           <div class="flex flex-col items-center gap-1 text-[#E31C25]">
             <span class="w-5 h-5 rounded-full border-2 border-[#E31C25] flex items-center justify-center text-[10px]">&#10003;</span>
@@ -375,7 +352,6 @@
           </div>
         </div>
 
-        <!-- Menu Cards Matching Screenshot 4 -->
         <div class="vybe-card divide-y divide-slate-100">
           <div class="p-3.5 flex items-center justify-between">
             <span class="text-xs font-extrabold text-[#1D1E20]">Referral Code : <strong id="profile-ref-code">CAR9001VYB</strong></span>
@@ -405,7 +381,7 @@
     </div>
 
     <!-- =============================================================== -->
-    <!-- SCREEN 6: SETTINGS — AUTO-DEBIT CONFIGURATION & SIMULATION      -->
+    <!-- SCREEN 5: SETTINGS — AUTO-DEBIT CONFIGURATION & SIMULATION      -->
     <!-- =============================================================== -->
     <div id="vybe-screen-settings" class="hidden pb-6">
       <header class="px-5 pt-4 pb-3 bg-white flex items-center justify-between">
@@ -415,7 +391,6 @@
       </header>
 
       <div class="px-4 pt-4 space-y-4">
-        <!-- Auto-Debit Toggle Card -->
         <div class="vybe-card p-4 space-y-3.5">
           <div class="flex items-center justify-between">
             <div>
@@ -453,7 +428,6 @@
           </div>
         </div>
 
-        <!-- Due-Date Event Simulator (Tests Auto-Debit Success, Insufficient Funds, or Missed Payment Alert) -->
         <div class="vybe-card p-4 space-y-2.5">
           <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#6C757D]">Test Scheduled Due Date</h3>
           <p class="text-[11px] text-[#6C757D] leading-relaxed">
@@ -467,16 +441,16 @@
     </div>
 
     <!-- =============================================================== -->
-    <!-- BOTTOM NAVIGATION BAR (MATCHING SCREENSHOT 1 & 3)               -->
+    <!-- BOTTOM NAVIGATION BAR (HOME | QR | REWARDS & REBATES)           -->
     <!-- =============================================================== -->
-    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white border-t border-slate-200 px-6 pt-2 pb-3 flex items-end justify-between z-40">
-      <button type="button" onclick="openVybeScreen('home')" id="vnav-home" class="flex flex-col items-center gap-1 text-[#E31C25] font-extrabold text-[11px]">
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white border-t border-slate-200 px-5 pt-2 pb-3 flex items-end justify-between z-40">
+      <button type="button" onclick="openVybeScreen('home')" id="vnav-home" class="flex-1 flex flex-col items-center gap-1 text-[#E31C25] font-extrabold text-[11px]">
         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
         <span>Home</span>
       </button>
 
       <!-- Floating Center Red QR Scan Button -->
-      <div class="-mt-7">
+      <div class="px-3 -mt-7">
         <button type="button" onclick="openLoanPayModal()" aria-label="QR Pay Loan" class="w-14 h-14 rounded-full bg-[#E31C25] text-white shadow-lg flex items-center justify-center border-4 border-[#F8F9FA]">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3M8 8h2v2H8V8zm6 0h2v2h-2V8zm-6 6h2v2H8v-2zm6 2h2v-2h-2v2z"/>
@@ -484,16 +458,14 @@
         </button>
       </div>
 
-      <button type="button" onclick="openVybeScreen('myrewards')" id="vnav-myrewards" class="flex flex-col items-center gap-1 text-[#6C757D] font-bold text-[11px]">
+      <button type="button" onclick="openVybeScreen('myrewards')" id="vnav-myrewards" class="flex-1 flex flex-col items-center gap-1 text-[#6C757D] font-bold text-[11px]">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>
-        <span>My Rewards</span>
+        <span>Rewards &amp; Rebates</span>
       </button>
     </nav>
   </div>
 
-  <!-- =============================================================== -->
-  <!-- MODAL 1: PAY MOTORCYCLE LOAN VIA VYBE (DAILY / SEMI / MONTHLY)  -->
-  <!-- =============================================================== -->
+  <!-- MODAL 1: PAY MOTORCYCLE LOAN VIA VYBE -->
   <div id="vybe-pay-modal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-end justify-center">
     <div class="bg-white w-full max-w-[430px] rounded-t-3xl p-5 space-y-4">
       <div class="flex items-center justify-between">
@@ -512,7 +484,6 @@
         </div>
       </div>
 
-      <!-- Daily Presets -->
       <div>
         <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#6C757D] mb-1.5">Daily Micro-Payments</p>
         <div class="grid grid-cols-3 gap-2">
@@ -534,7 +505,6 @@
         </div>
       </div>
 
-      <!-- Semi-Monthly & Monthly Presets -->
       <div>
         <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#6C757D] mb-1.5">Scheduled Amortization</p>
         <div class="grid grid-cols-2 gap-2">
@@ -565,9 +535,7 @@
     </div>
   </div>
 
-  <!-- =============================================================== -->
-  <!-- MODAL 2: ADD MONEY TO VYBE eWALLET                              -->
-  <!-- =============================================================== -->
+  <!-- MODAL 2: ADD MONEY TO VYBE eWALLET -->
   <div id="vybe-addmoney-modal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-end justify-center">
     <div class="bg-white w-full max-w-[430px] rounded-t-3xl p-5 space-y-4">
       <div class="flex items-center justify-between">
@@ -590,9 +558,7 @@
     </div>
   </div>
 
-  <!-- =============================================================== -->
-  <!-- MODAL 3: VYBE NOTIFICATIONS INBOX (BELL ICON)                   -->
-  <!-- =============================================================== -->
+  <!-- MODAL 3: VYBE NOTIFICATIONS INBOX -->
   <div id="vybe-notif-modal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-end justify-center">
     <div class="bg-white w-full max-w-[430px] rounded-t-3xl p-5 space-y-3 max-h-[80vh] flex flex-col">
       <div class="flex items-center justify-between">
@@ -608,6 +574,16 @@
     const LOGS_KEY = 'bpi_rlg_shared_payments_v3';
     const ACTIVE_CUSTOMER_KEY = 'bpi_rlg_active_customer_id_v3';
     const VYBE_STATE_KEY = 'bpi_vybe_wallet_state_v1';
+
+    let activeRewardsRebatesTab = 'rebates';
+
+    const REWARDS_CATALOG = [
+      { id: 'RW-01', title: 'Shell Fuel eVoucher (PHP 200)', points: 2500, merchant: 'Shell Philippines', tag: 'Motorcycle Perk' },
+      { id: 'RW-02', title: 'All Points Aboard Cruise Raffle Entry', points: 1750, merchant: 'BPI Rewards', tag: 'Limited Time' },
+      { id: 'RW-03', title: 'Power Mac Center PHP 500 eGift', points: 6000, merchant: 'Power Mac Center', tag: 'Featured' },
+      { id: 'RW-04', title: 'IKEA Gift Card (PHP 500)', points: 5500, merchant: 'IKEA Pasay', tag: 'Trending Deal' },
+      { id: 'RW-05', title: 'Payless 10% OFF Footwear Voucher', points: 1000, merchant: 'Payless ShoeSource', tag: 'Partner Deal' }
+    ];
 
     function getSharedBorrowers() {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -634,11 +610,12 @@
       const map = getVybeStateMap();
       if (!map[id]) {
         map[id] = {
-          walletBalance: 88.00, // Starts at PHP 88.00 matching screenshot so user can test top-up or insufficient auto-debit
+          walletBalance: 88.00,
           rewardPoints: 36942,
           autoDebitEnabled: false,
-          autoDebitFreq: 'semi', // 'daily' | 'semi' | 'monthly'
+          autoDebitFreq: 'semi',
           rebates: [],
+          redeemedRewards: [],
           notifications: [
             {
               type: 'info',
@@ -650,6 +627,7 @@
         };
         localStorage.setItem(VYBE_STATE_KEY, JSON.stringify(map));
       }
+      if (!map[id].redeemedRewards) map[id].redeemedRewards = [];
       return map[id];
     }
 
@@ -677,19 +655,61 @@
     }
 
     function openVybeScreen(screen) {
-      ['home', 'wallet', 'rewards', 'myrewards', 'profile', 'settings'].forEach(s => {
+      ['home', 'wallet', 'myrewards', 'profile', 'settings'].forEach(s => {
         document.getElementById('vybe-screen-' + s).classList.toggle('hidden', s !== screen);
       });
 
       const homeBtn = document.getElementById('vnav-home');
       const rewBtn = document.getElementById('vnav-myrewards');
       homeBtn.className = screen === 'home'
-        ? 'flex flex-col items-center gap-1 text-[#E31C25] font-extrabold text-[11px]'
-        : 'flex flex-col items-center gap-1 text-[#6C757D] font-bold text-[11px]';
+        ? 'flex-1 flex flex-col items-center gap-1 text-[#E31C25] font-extrabold text-[11px]'
+        : 'flex-1 flex flex-col items-center gap-1 text-[#6C757D] font-bold text-[11px]';
       rewBtn.className = screen === 'myrewards'
-        ? 'flex flex-col items-center gap-1 text-[#E31C25] font-extrabold text-[11px]'
-        : 'flex flex-col items-center gap-1 text-[#6C757D] font-bold text-[11px]';
+        ? 'flex-1 flex flex-col items-center gap-1 text-[#E31C25] font-extrabold text-[11px]'
+        : 'flex-1 flex flex-col items-center gap-1 text-[#6C757D] font-bold text-[11px]';
 
+      renderVybeApp();
+    }
+
+    function switchRewardsRebatesTab(tab) {
+      activeRewardsRebatesTab = tab;
+      const rebBtn = document.getElementById('rr-tab-rebates');
+      const rewBtn = document.getElementById('rr-tab-rewards');
+
+      if (tab === 'rebates') {
+        rebBtn.className = 'py-2.5 rounded-xl bg-white text-[#E31C25] text-xs font-extrabold shadow-sm transition-all';
+        rewBtn.className = 'py-2.5 rounded-xl text-[#6C757D] text-xs font-extrabold transition-all';
+        document.getElementById('rr-panel-rebates').classList.remove('hidden');
+        document.getElementById('rr-panel-rewards').classList.add('hidden');
+      } else {
+        rewBtn.className = 'py-2.5 rounded-xl bg-white text-[#E31C25] text-xs font-extrabold shadow-sm transition-all';
+        rebBtn.className = 'py-2.5 rounded-xl text-[#6C757D] text-xs font-extrabold transition-all';
+        document.getElementById('rr-panel-rewards').classList.remove('hidden');
+        document.getElementById('rr-panel-rebates').classList.add('hidden');
+      }
+    }
+
+    function redeemCatalogReward(rewardId) {
+      const reward = REWARDS_CATALOG.find(r => r.id === rewardId);
+      if (!reward) return;
+      const list = getSharedBorrowers();
+      const activeId = localStorage.getItem(ACTIVE_CUSTOMER_KEY) || list[0].id;
+      const vState = getBorrowerVybeState(activeId);
+
+      if (vState.rewardPoints < reward.points) {
+        showToast('Insufficient BPI Rewards points.', true);
+        return;
+      }
+
+      vState.rewardPoints -= reward.points;
+      vState.redeemedRewards.unshift({
+        title: reward.title,
+        points: reward.points,
+        code: 'VCH-' + Math.floor(100000 + Math.random() * 899999),
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      });
+      saveBorrowerVybeState(activeId, vState);
+      showToast(`Redeemed ${reward.title}!`);
       renderVybeApp();
     }
 
@@ -772,7 +792,6 @@
       const ref = (isAutoDebit ? 'VYBE-AUTO-' : 'VYBE-PAY-') + Math.floor(10000 + Math.random() * 89999);
       const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-      // Deduct payment and immediately credit 1% cashback rebate back to VYBE eWallet
       vState.walletBalance = Math.round((vState.walletBalance - amount + rebate) * 100) / 100;
       vState.rewardPoints += pointsEarned;
 
@@ -798,7 +817,6 @@
       });
       saveBorrowerVybeState(borrower.id, vState);
 
-      // Update shared borrower loan balance
       const allBorrowers = getSharedBorrowers();
       const target = allBorrowers.find(item => item.id === borrower.id);
       if (target) {
@@ -813,7 +831,6 @@
         saveSharedBorrowers(allBorrowers);
       }
 
-      // Sync to shared payment ledger (dealer.html, customer.html, dashboard.html)
       const logs = getSharedLogs();
       logs.unshift({
         ref,
@@ -871,7 +888,6 @@
       const vState = getBorrowerVybeState(b.id);
       const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-      // Case 1: No Auto-Debit set up -> Notify missed payment
       if (!vState.autoDebitEnabled) {
         b.daysLate = (b.daysLate || 0) + 15;
         saveSharedBorrowers(list);
@@ -888,12 +904,10 @@
         return;
       }
 
-      // Determine scheduled amount from Settings
       let dueAmount = b.semiDue;
       if (vState.autoDebitFreq === 'daily') dueAmount = 500;
       else if (vState.autoDebitFreq === 'monthly') dueAmount = Math.round(b.semiDue * 2 * 100) / 100;
 
-      // Case 2: Auto-Debit enabled, but insufficient money in VYBE wallet -> Notify unsuccessful auto-debit
       if (vState.walletBalance < dueAmount) {
         vState.notifications.unshift({
           type: 'failed',
@@ -907,7 +921,6 @@
         return;
       }
 
-      // Case 3: Auto-Debit enabled & sufficient wallet funds -> Debit + 1% Cashback Rebate
       const res = processVybePayment(b, dueAmount, true);
       showToast(`Auto-Debit succeeded (${php(dueAmount)}) + ${php(res.rebate)} 1% rebate!`);
       renderVybeApp();
@@ -944,20 +957,17 @@
       const b = list.find(item => item.id === activeId) || list[0];
       const vState = getBorrowerVybeState(b.id);
 
-      // Account Switcher
       const switcher = document.getElementById('vybe-cust-switcher');
       switcher.innerHTML = list.map(item => `
         <option value="${item.id}" ${item.id === b.id ? 'selected' : ''} class="text-black">${item.name} (${item.id})</option>
       `).join('');
 
-      // Home & Wallet Balances
       document.getElementById('home-wallet-bal').textContent = Number(vState.walletBalance).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       document.getElementById('wallet-detail-bal').textContent = Number(vState.walletBalance).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       document.getElementById('home-rewards-pts').textContent = vState.rewardPoints;
-      document.getElementById('rewards-big-pts').textContent = Number(vState.rewardPoints).toLocaleString('en-PH');
+      document.getElementById('rewards-big-pts').textContent = `${Number(vState.rewardPoints).toLocaleString('en-PH')} pts`;
       document.getElementById('notif-badge').textContent = vState.notifications.length;
 
-      // Loan Card on Home
       document.getElementById('home-loan-unit').textContent = `${b.id} • ${b.unit}`;
       document.getElementById('home-loan-bal').textContent = php(b.outstanding);
 
@@ -970,7 +980,6 @@
         adPill.className = 'px-2 py-0.5 rounded-full bg-slate-100 text-[#6C757D] text-[10px] font-bold';
       }
 
-      // Profile & Settings
       document.getElementById('profile-full-name').textContent = b.name.toUpperCase();
       document.getElementById('profile-loan-id').textContent = `${b.id} • ${b.location}`;
       document.getElementById('profile-ref-code').textContent = `${b.name.slice(0, 3).toUpperCase()}${b.id.slice(-4)}VYB`;
@@ -989,10 +998,10 @@
       document.getElementById('setting-rebate-amt').textContent = `+${php(schedAmt * 0.01)}`;
       document.getElementById('setting-wallet-bal').textContent = php(vState.walletBalance);
 
-      // Rebates & Rewards
+      // Rebates & Rewards Hub
       const totalRebatePhp = vState.rebates.reduce((sum, r) => sum + r.rebateAmount, 0);
       document.getElementById('rewards-total-rebates').textContent = php(totalRebatePhp);
-      document.getElementById('rebate-count-badge').textContent = `${vState.rebates.length} rebates (${php(totalRebatePhp)})`;
+      document.getElementById('rebate-count-badge').textContent = `${vState.rebates.length} rebates earned`;
 
       const rebateListEl = document.getElementById('rebate-vouchers-list');
       rebateListEl.innerHTML = vState.rebates.length
@@ -1008,10 +1017,42 @@
           `).join('')
         : `<div class="vybe-card p-8 text-center space-y-2">
             <p class="text-sm font-extrabold text-[#1D1E20]">No 1% Cashback Rebates Yet</p>
-            <p class="text-xs text-[#6C757D]">Pay your BPI Motorcycle Loan via VYBE eWallet to earn 1% instant cashback on every payment.</p>
+            <p class="text-xs text-[#6C757D]">Pay your BPI Motorcycle Loan via VYBE eWallet (in VYBE, BPI App, or Dealer Portal) to earn 1% instant cashback on every payment.</p>
           </div>`;
 
-      // Recent Wallet Activities
+      const rewardsCatEl = document.getElementById('rewards-catalog-list');
+      rewardsCatEl.innerHTML = REWARDS_CATALOG.map(rw => `
+        <div class="vybe-card p-3.5 flex items-center justify-between gap-2">
+          <div>
+            <span class="px-2 py-0.5 rounded bg-rose-50 text-[#E31C25] text-[9px] font-extrabold uppercase">${rw.tag}</span>
+            <p class="text-xs font-extrabold text-[#1D1E20] mt-1">${rw.title}</p>
+            <p class="text-[10px] text-[#6C757D]">${rw.merchant} &bull; ${rw.points.toLocaleString()} pts</p>
+          </div>
+          <button type="button" onclick="redeemCatalogReward('${rw.id}')" class="px-3 py-1.5 rounded-full bg-[#E31C25] hover:bg-red-700 text-white text-[10px] font-extrabold shrink-0">
+            Redeem
+          </button>
+        </div>
+      `).join('');
+
+      if (vState.redeemedRewards.length) {
+        rewardsCatEl.innerHTML += `
+          <div class="pt-2">
+            <p class="text-xs font-extrabold text-[#1D1E20] mb-2">Redeemed Vouchers (${vState.redeemedRewards.length})</p>
+            <div class="space-y-2">
+              ${vState.redeemedRewards.map(rv => `
+                <div class="vybe-card p-3 flex items-center justify-between bg-amber-50/50 border border-amber-200">
+                  <div>
+                    <p class="text-xs font-extrabold text-[#1D1E20]">${rv.title}</p>
+                    <p class="text-[10px] text-[#6C757D]">Code: <strong class="font-mono text-[#E31C25]">${rv.code}</strong> &bull; ${rv.time}</p>
+                  </div>
+                  <span class="text-[10px] font-extrabold text-amber-800">-${rv.points.toLocaleString()} pts</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
       const actEl = document.getElementById('vybe-activity-list');
       actEl.innerHTML = vState.rebates.length
         ? vState.rebates.map(r => `
