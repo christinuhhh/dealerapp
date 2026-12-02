@@ -105,7 +105,7 @@
             <span class="text-slate-300">&rarr;</span>
             <div id="step-2-pill" class="flex items-center gap-1 text-slate-400">
               <span class="w-4 h-4 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-[9px]">2</span>
-              <span>Check Tenure</span>
+              <span>Tenure</span>
             </div>
             <span class="text-slate-300">&rarr;</span>
             <div id="step-3-pill" class="flex items-center gap-1 text-slate-400">
@@ -115,7 +115,7 @@
             <span class="text-slate-300">&rarr;</span>
             <div id="step-4-pill" class="flex items-center gap-1 text-slate-400">
               <span class="w-4 h-4 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-[9px]">4</span>
-              <span>Earn Rebate</span>
+              <span>Rewards</span>
             </div>
           </div>
         </div>
@@ -123,7 +123,7 @@
 
       <!-- MAIN DYNAMIC JOURNEY CONTAINER -->
       <main id="vybe-journey-body" class="px-5 py-4 space-y-4">
-        <!-- Populated dynamically: Step 1 (Enter Loan #) OR Linked Motorcycle Loan Journey -->
+        <!-- Populated dynamically -->
       </main>
     </div>
 
@@ -140,51 +140,9 @@
     const VYBE_WALLET_KEY = 'bpi_vybe_wallet_state_v1';
 
     const FALLBACK_BORROWERS = [
-      {
-        id: 'LN-2026-9001',
-        name: 'Carlo Mendoza',
-        clientType: 'Individual',
-        unit: 'Yamaha NMAX 155 ABS',
-        dealer: 'Motortrade',
-        location: 'Makati',
-        srp: 151900,
-        dpPct: 20,
-        totalLoan: 145920,
-        semiDue: 3040,
-        outstanding: 108810,
-        daysLate: 0,
-        isAL: false
-      },
-      {
-        id: 'LN-2026-9002',
-        name: 'Bianca Reyes',
-        clientType: 'Individual',
-        unit: 'Honda PCX 160 ABS',
-        dealer: 'Wheeltek',
-        location: 'Quezon City',
-        srp: 149900,
-        dpPct: 20,
-        totalLoan: 144000,
-        semiDue: 3000,
-        outstanding: 126000,
-        daysLate: 38,
-        isAL: false
-      },
-      {
-        id: 'LN-2026-9003',
-        name: 'Jerome Villanueva',
-        clientType: 'Individual',
-        unit: 'Yamaha Aerox 155 S',
-        dealer: 'Sumisho Motor',
-        location: 'Makati',
-        srp: 145000,
-        dpPct: 15,
-        totalLoan: 147840,
-        semiDue: 3080,
-        outstanding: 135520,
-        daysLate: 74,
-        isAL: true
-      }
+      { id: 'LN-2026-9001', name: 'Carlo Mendoza', clientType: 'Individual', unit: 'Yamaha NMAX 155 ABS', dealer: 'Motortrade', location: 'Makati', srp: 151900, dpPct: 20, totalLoan: 145920, semiDue: 3040, outstanding: 108810, daysLate: 0, isAL: false },
+      { id: 'LN-2026-9002', name: 'Bianca Reyes', clientType: 'Individual', unit: 'Honda PCX 160 ABS', dealer: 'Wheeltek', location: 'Quezon City', srp: 149900, dpPct: 20, totalLoan: 144000, semiDue: 3000, outstanding: 126000, daysLate: 38, isAL: false },
+      { id: 'LN-2026-9003', name: 'Jerome Villanueva', clientType: 'Individual', unit: 'Yamaha Aerox 155 S', dealer: 'Sumisho Motor', location: 'Makati', srp: 145000, dpPct: 15, totalLoan: 147840, semiDue: 3080, outstanding: 135520, daysLate: 74, isAL: true }
     ];
 
     function getSharedBorrowers() {
@@ -246,7 +204,7 @@
       const entered = (inputEl.value || '').trim().toUpperCase();
 
       if (!entered) {
-        errorEl.textContent = 'Please enter your BPI Motorcycle Loan Account Number.';
+        errorEl.textContent = 'Please type your BPI Motorcycle Loan Account Number.';
         errorEl.classList.remove('hidden');
         return;
       }
@@ -255,7 +213,7 @@
       const match = list.find(b => b.id.toUpperCase() === entered);
 
       if (!match) {
-        errorEl.textContent = `Loan Account "${entered}" was not found. Check your BPI Disclosure Statement or Dealer Release Slip.`;
+        errorEl.textContent = `Loan Account "${entered}" was not found. Please verify your account number and try again.`;
         errorEl.classList.remove('hidden');
         return;
       }
@@ -271,7 +229,6 @@
     }
 
     function computeTenureProgress(borrower) {
-      // Standard BPI RLG Motorcycle Loan: semi-monthly installments (2 payments = 1 month), 24-month (48 semi-monthly) standard term
       const totalLoan = Math.max(1, Number(borrower.totalLoan || 144000));
       const outstanding = Math.max(0, Number(borrower.outstanding || 0));
       const semiDue = Math.max(1, Number(borrower.semiDue || 3000));
@@ -283,7 +240,6 @@
       const paidInstallments = Math.min(totalInstallments, Math.round(paidAmount / semiDue));
       const remainingInstallments = Math.max(0, totalInstallments - paidInstallments);
 
-      // Display clean months paid & months remaining (using 1 decimal only if half-month, otherwise whole integer)
       const formatMonths = (inst) => {
         const m = inst / 2;
         return Number.isInteger(m) ? String(m) : m.toFixed(1);
@@ -297,8 +253,6 @@
         totalMonths,
         monthsPaidText,
         monthsLeftText,
-        paidInstallments,
-        totalInstallments,
         pctPaid
       };
     }
@@ -359,14 +313,12 @@
 
       const perk = getCustomerRewardTier(b);
 
-      // Deduct payment & credit cashback
       wallet.balance = Number((wallet.balance - payAmt + perk.cashback).toFixed(2));
       wallet.points += Math.round(payAmt / 20);
       wallet.raffles += perk.raffles;
       wallet.totalCashback += perk.cashback;
       saveWalletState(wallet);
 
-      // Update borrower balance & delinquency status
       b.outstanding = Math.max(0, Number((b.outstanding - payAmt).toFixed(2)));
       if (payAmt >= totalDueNow || b.outstanding === 0) {
         b.daysLate = 0;
@@ -377,7 +329,6 @@
       list[idx] = b;
       saveSharedBorrowers(list);
 
-      // Push live payment log to Collections Dashboard & BPI Mobile
       const logs = getSharedLogs();
       logs.unshift({
         borrowerId: b.id,
@@ -434,8 +385,8 @@
         document.getElementById('header-greeting').textContent = 'Link Your BPI Loan';
         updateJourneyStepper(false, false);
 
+        // STRICT TYPE-ONLY INPUT: No dropdowns, no lists, no selectable chips
         container.innerHTML = `
-          <!-- STEP 1: SELF-SERVICE LOAN NUMBER ENTRY (NO DROPDOWN OF OTHER CUSTOMERS) -->
           <section class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200 space-y-3.5">
             <div class="flex items-start gap-3">
               <div class="w-10 h-10 rounded-2xl bg-rose-50 text-[#C8102E] flex items-center justify-center font-extrabold text-sm shrink-0">
@@ -443,14 +394,14 @@
               </div>
               <div>
                 <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#C8102E]">Step 1 of 4 &bull; Account Verification</span>
-                <h2 class="text-sm font-extrabold text-[#161B22] mt-0.5">Enter Your Motorcycle Loan Number</h2>
+                <h2 class="text-sm font-extrabold text-[#161B22] mt-0.5">Type Your Motorcycle Loan Number</h2>
                 <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">
-                  Type your 12-character BPI Retail Loan Account Number found on your Disclosure Statement or SMS billing notice to view your loan tenure and pay via VYBE.
+                  Enter your BPI Retail Loan Account Number from your Disclosure Statement or billing notice to access your loan schedule and pay via VYBE.
                 </p>
               </div>
             </div>
 
-            <form onsubmit="lookupAndLinkLoan(event)" class="space-y-2.5">
+            <form onsubmit="lookupAndLinkLoan(event)" class="space-y-3">
               <div>
                 <label for="loan-number-input" class="block text-[11px] font-extrabold text-[#161B22] mb-1">
                   BPI Motorcycle Loan Account No.
@@ -458,34 +409,36 @@
                 <input
                   id="loan-number-input"
                   type="text"
-                  placeholder="e.g., LN-2026-9001"
+                  name="loanAccountNumber"
                   autocomplete="off"
+                  autocorrect="off"
+                  spellcheck="false"
+                  placeholder="Type your Loan Account No."
                   class="w-full rounded-xl border border-slate-300 bg-[#F4F6F9] px-3.5 py-2.5 text-sm font-mono font-extrabold uppercase tracking-wider text-[#161B22] placeholder:font-sans placeholder:font-normal placeholder:normal-case placeholder:tracking-normal focus:bg-white focus:border-[#E31C25] focus:outline-none"
                 />
                 <p id="lookup-error" class="hidden text-[11px] font-bold text-[#C8102E] mt-1.5"></p>
               </div>
 
               <button type="submit" class="w-full py-3 rounded-xl bg-[#E31C25] hover:bg-red-700 text-white text-xs font-extrabold shadow-sm transition-colors">
-                Verify &amp; Link My Motorcycle Loan
+                Continue to My Loan
               </button>
             </form>
           </section>
 
-          <!-- CUSTOMER JOURNEY OVERVIEW PREVIEW -->
           <section class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200 space-y-2.5">
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#161B22]">Why Link Your Loan in VYBE?</h3>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#161B22]">Your Digital Loan Journey</h3>
             <div class="space-y-2 text-xs text-slate-600">
               <div class="flex items-start gap-2.5">
                 <span class="w-5 h-5 rounded-full bg-teal-50 text-[#0E7C7B] font-extrabold text-[11px] flex items-center justify-center shrink-0">1</span>
-                <p><strong class="text-[#161B22]">Track Remaining Months:</strong> See exact months paid and remaining installments in real time.</p>
+                <p><strong class="text-[#161B22]">Private Lookup:</strong> Only your account details appear once you verify your loan number.</p>
               </div>
               <div class="flex items-start gap-2.5">
                 <span class="w-5 h-5 rounded-full bg-teal-50 text-[#0E7C7B] font-extrabold text-[11px] flex items-center justify-center shrink-0">2</span>
-                <p><strong class="text-[#161B22]">Zero-Fee Instant Posting:</strong> Payments reflect immediately on your BPI RLG loan ledger.</p>
+                <p><strong class="text-[#161B22]">Tenure Progress:</strong> Track how many months you have paid and how many months remain.</p>
               </div>
               <div class="flex items-start gap-2.5">
                 <span class="w-5 h-5 rounded-full bg-teal-50 text-[#0E7C7B] font-extrabold text-[11px] flex items-center justify-center shrink-0">3</span>
-                <p><strong class="text-[#161B22]">Cashback &amp; Raffle Perks:</strong> Earn ₱50–₱300 VYBE cashback and raffle entries every payment.</p>
+                <p><strong class="text-[#161B22]">Instant Posting &amp; Cashback:</strong> Pay from your VYBE E-Wallet and earn instant cashback &amp; raffle perks.</p>
               </div>
             </div>
           </section>
@@ -493,7 +446,6 @@
         return;
       }
 
-      // LINKED CUSTOMER VIEW (STEPS 2–4)
       const firstName = borrower.name.split(' ')[0];
       document.getElementById('header-greeting').textContent = `Hi, ${firstName}!`;
       updateJourneyStepper(true, justPaid);
@@ -523,7 +475,7 @@
               <p class="text-[11px] text-slate-500">${borrower.dealer} &bull; ${borrower.location} Branch</p>
             </div>
             <button type="button" onclick="unlinkLoanAccount()" class="text-[10px] font-extrabold text-slate-500 hover:text-[#C8102E] underline shrink-0">
-              Switch Loan
+              Log Out Loan
             </button>
           </div>
 
@@ -534,12 +486,10 @@
               <strong class="text-base font-extrabold text-[#161B22]">${php(borrower.outstanding)}</strong>
             </div>
 
-            <!-- Tenure Progress Bar -->
             <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
               <div class="h-full bg-[#0E7C7B] rounded-full transition-all duration-300" style="width: ${tenure.pctPaid}%"></div>
             </div>
 
-            <!-- Small explicit text showing how many months paid and how many months more -->
             <div class="flex items-center justify-between text-[11px] pt-0.5">
               <span class="font-bold text-[#0E7C7B]">
                 ${tenure.monthsPaidText} of ${tenure.totalMonths} mos paid (${tenure.pctPaid}%)
@@ -565,7 +515,7 @@
           </div>
         </section>
 
-        <!-- STEP 3: VYBE REWARD BANNER + ONE-TAP PAYMENT OPTIONS -->
+        <!-- STEP 3: VYBE REWARD BANNER + PAYMENT OPTIONS -->
         <section class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200 space-y-3">
           <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-2.5">
             <span class="px-1.5 py-0.5 rounded bg-amber-400 text-[#161B22] text-[9px] font-extrabold uppercase shrink-0 mt-0.5">
