@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VYBE by BPI — Motorcycle Loan Customer Journey</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>VYBE by BPI</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,10 +16,11 @@
           colors: {
             vybe: {
               red: '#E31C25',
-              dark: '#161B22',
-              card: '#FFFFFF',
-              bg: '#F3F5F8',
-              teal: '#0E7C7B'
+              coral: '#FF4B3E',
+              dark: '#1D292A',
+              muted: '#5F6D6E',
+              gold: '#F59E0B',
+              bg: '#F7F8F8'
             }
           }
         }
@@ -27,119 +28,311 @@
     };
   </script>
   <style>
-    body { background-color: #E9EEF4; margin: 0; }
-    .phone-frame {
-      max-width: 420px;
+    body { background-color: #18181b; margin: 0; -webkit-tap-highlight-color: transparent; }
+    .device-shell {
+      max-width: 430px;
+      min-height: 100vh;
       margin: 0 auto;
-      min-height: calc(100vh - 42px);
-      background: #F4F6F9;
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.14);
+      background: #F7F8F8;
+      position: relative;
+      padding-bottom: 92px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.55);
+    }
+    .vybe-hero {
+      background: linear-gradient(135deg, #E31C25 0%, #FF473A 100%);
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+    }
+    .vybe-card {
+      background: #FFFFFF;
+      border-radius: 18px;
+      box-shadow: 0 4px 16px rgba(29, 41, 42, 0.06);
     }
   </style>
 </head>
-<body class="font-sans text-[#161B22] antialiased">
+<body class="font-sans text-[#1D292A] antialiased">
 
-  <!-- Toast -->
-  <div id="toast" class="fixed top-12 left-1/2 -translate-x-1/2 z-[95] hidden w-[90%] max-w-[380px] bg-[#161B22] text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5">
-    <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-    <span id="toast-msg">Payment posted</span>
-  </div>
+  <div class="device-shell overflow-x-hidden">
 
-  <!-- TOP DEMO SWITCHER BAR -->
-  <div class="bg-[#1D292A] text-white px-4 py-2 border-b border-slate-700 flex items-center justify-between gap-2">
-    <div class="flex items-center gap-2">
-      <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Demo Switcher</span>
-      <span class="text-[11px] text-slate-300 hidden sm:inline">VYBE by BPI &bull; Self-Service Loan Journey</span>
+    <!-- Toast -->
+    <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[95] hidden max-w-[380px] w-[90%] bg-[#1D292A] text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2">
+      <span id="toast-dot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+      <span id="toast-msg">Updated</span>
     </div>
-    <div class="flex items-center gap-1.5">
-      <a href="dealer.html" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-[10px] font-bold text-white">Dealer</a>
-      <a href="dashboard.html" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-[10px] font-bold text-white">Collections</a>
-      <a href="customer.html" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-[10px] font-bold text-white">BPI Mobile</a>
-    </div>
-  </div>
 
-  <!-- MOBILE APP SHELL -->
-  <div class="phone-frame flex flex-col justify-between">
-    <div>
-      <!-- VYBE APP HEADER -->
-      <header class="bg-gradient-to-br from-[#E31C25] via-[#C8102E] to-[#990B21] text-white px-5 pt-5 pb-7 rounded-b-[28px] shadow-md">
+    <!-- TOP DEMO SWITCHER BAR -->
+    <div class="bg-[#1D292A] text-white px-4 py-2 border-b border-slate-700 space-y-1">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Demo Switcher</span>
+        <div class="flex items-center gap-1.5">
+          <a href="customer.html" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[10px] font-bold text-white">BPI App</a>
+          <a href="dealer.html" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[10px] font-bold text-white">Dealer</a>
+          <a href="dashboard.html" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[10px] font-bold text-white">RLG</a>
+        </div>
+      </div>
+      <p class="text-[9.5px] text-slate-300 leading-tight">
+        <strong class="text-amber-300">Disclaimer:</strong> Demo switcher &amp; account selector are strictly for demo purposes and do not appear in the actual separated apps.
+      </p>
+    </div>
+
+    <!-- =============================================================== -->
+    <!-- TAB 1: VYBE HOME                                                -->
+    <!-- =============================================================== -->
+    <div id="vybe-tab-home" class="space-y-4 pb-4">
+      <!-- VYBE Signature Red/Coral Header + Wallet Card -->
+      <div class="vybe-hero px-5 pt-5 pb-6 text-white space-y-4">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-2xl bg-white text-[#E31C25] flex items-center justify-center font-extrabold text-sm tracking-tight shadow-sm">
-              VYBE
+            <div class="w-9 h-9 rounded-full bg-white text-[#E31C25] font-black text-base flex items-center justify-center shadow-sm">
+              V
             </div>
             <div>
-              <span class="text-[10px] uppercase tracking-widest text-rose-100 font-bold block">by BPI</span>
-              <h1 id="header-greeting" class="text-sm font-extrabold leading-tight">Welcome to VYBE</h1>
+              <div class="flex items-center gap-1.5">
+                <span class="text-base font-extrabold tracking-tight">VYBE</span>
+                <span class="text-[10px] font-semibold bg-white/20 px-1.5 py-0.5 rounded">by BPI</span>
+              </div>
+              <p id="vybe-user-greeting" class="text-xs text-white/90 font-medium">Hi, Carlo!</p>
             </div>
           </div>
 
-          <div class="text-right">
-            <span class="text-[10px] text-rose-100 block">VYBE Rewards</span>
-            <span id="vybe-points-pill" class="inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] font-extrabold">
-              1,250 pts &bull; 2 Raffles
-            </span>
-          </div>
+          <select id="vybe-cust-switcher" onchange="switchVybeAccount(this.value)" aria-label="Demo Account Switcher" class="rounded-full bg-white/20 border border-white/30 px-2.5 py-1 text-[10px] font-bold text-white focus:outline-none">
+          </select>
         </div>
 
-        <!-- VYBE WALLET BALANCE CARD -->
-        <div class="mt-4 p-3.5 rounded-2xl bg-white/12 backdrop-blur-xs border border-white/20 flex items-center justify-between">
-          <div>
-            <span class="text-[10px] uppercase tracking-wider text-rose-100 font-bold">VYBE E-Wallet Balance</span>
-            <strong id="wallet-balance" class="text-xl font-extrabold block tracking-tight mt-0.5">PHP 18,500.00</strong>
+        <!-- Wallet Balance Box -->
+        <div class="bg-white/15 backdrop-blur-sm border border-white/25 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-white/90">VYBE e-Wallet Balance</span>
+            <button type="button" onclick="toggleVybeBalance()" class="p-1 rounded-full bg-white/15 hover:bg-white/25" aria-label="Toggle balance">
+              <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+            </button>
           </div>
-          <button type="button" onclick="topUpWallet()" class="px-3 py-1.5 rounded-xl bg-white text-[#C8102E] hover:bg-rose-50 text-xs font-extrabold shadow-xs">
-            + Cash In
+
+          <div class="flex items-baseline gap-1.5">
+            <span class="text-sm font-bold text-white/90">PHP</span>
+            <span id="vybe-wallet-bal" class="text-[28px] font-extrabold tracking-tight">88.00</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <button type="button" onclick="openCashInModal()" class="py-2.5 rounded-xl bg-white text-[#E31C25] text-xs font-extrabold shadow-sm active:scale-[0.98] transition-transform">
+              + Add Money
+            </button>
+            <button type="button" onclick="openPayLoanVybeModal()" class="py-2.5 rounded-xl bg-[#1D292A] text-white text-xs font-extrabold shadow-sm active:scale-[0.98] transition-transform">
+              Pay BPI Loan
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Action Grid (Authentic VYBE Icons) -->
+      <section class="px-5">
+        <div class="vybe-card p-4 grid grid-cols-4 gap-2 text-center">
+          <button type="button" onclick="openCashInModal()" class="flex flex-col items-center gap-1.5">
+            <div class="w-11 h-11 rounded-2xl bg-rose-50 text-[#E31C25] flex items-center justify-center font-extrabold text-base">+</div>
+            <span class="text-[11px] font-bold text-[#1D292A]">Cash In</span>
           </button>
-        </div>
-      </header>
 
-      <!-- CUSTOMER JOURNEY STEP INDICATOR -->
-      <section class="px-5 -mt-3.5">
-        <div class="bg-white rounded-2xl p-3 shadow-xs border border-slate-200/80">
-          <div class="flex items-center justify-between text-[10px] font-extrabold">
-            <div id="step-1-pill" class="flex items-center gap-1 text-[#C8102E]">
-              <span class="w-4 h-4 rounded-full bg-[#C8102E] text-white flex items-center justify-center text-[9px]">1</span>
-              <span>Link Loan</span>
-            </div>
-            <span class="text-slate-300">&rarr;</span>
-            <div id="step-2-pill" class="flex items-center gap-1 text-slate-400">
-              <span class="w-4 h-4 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-[9px]">2</span>
-              <span>Tenure</span>
-            </div>
-            <span class="text-slate-300">&rarr;</span>
-            <div id="step-3-pill" class="flex items-center gap-1 text-slate-400">
-              <span class="w-4 h-4 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-[9px]">3</span>
-              <span>Pay Due</span>
-            </div>
-            <span class="text-slate-300">&rarr;</span>
-            <div id="step-4-pill" class="flex items-center gap-1 text-slate-400">
-              <span class="w-4 h-4 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-[9px]">4</span>
-              <span>Rewards</span>
-            </div>
-          </div>
+          <button type="button" onclick="openPayLoanVybeModal()" class="flex flex-col items-center gap-1.5">
+            <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-extrabold text-base">&#8369;</div>
+            <span class="text-[11px] font-bold text-[#1D292A]">Pay Bills</span>
+          </button>
+
+          <button type="button" onclick="showToast('Send Money — VYBE Demo')" class="flex flex-col items-center gap-1.5">
+            <div class="w-11 h-11 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center font-extrabold text-base">&rarr;</div>
+            <span class="text-[11px] font-bold text-[#1D292A]">Send</span>
+          </button>
+
+          <button type="button" onclick="switchVybeNav('rewards')" class="flex flex-col items-center gap-1.5">
+            <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center font-extrabold text-base">&#9733;</div>
+            <span class="text-[11px] font-bold text-[#1D292A]">Rewards</span>
+          </button>
         </div>
       </section>
 
-      <!-- MAIN DYNAMIC JOURNEY CONTAINER -->
-      <main id="vybe-journey-body" class="px-5 py-4 space-y-4">
-        <!-- Populated dynamically -->
-      </main>
+      <!-- BPI Rewards Points & Raffle Strip -->
+      <section class="px-5">
+        <div onclick="switchVybeNav('rewards')" class="vybe-card p-4 flex items-center justify-between cursor-pointer hover:ring-2 hover:ring-amber-400/50">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center font-black text-base shadow-sm">
+              &#9733;
+            </div>
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-[#5F6D6E]">BPI Rewards &amp; VYBE Perks</p>
+              <p class="text-sm font-extrabold text-[#1D292A]"><span id="vybe-points-val">420</span> pts &bull; <span id="vybe-raffle-val" class="text-[#E31C25]">3 Raffle Entries</span></p>
+              <p class="text-[11px] text-emerald-700 font-bold">Total Cashback Earned: <span id="vybe-cashback-val">PHP 250.00</span></p>
+            </div>
+          </div>
+          <span class="text-sm font-extrabold text-[#5F6D6E]">&rsaquo;</span>
+        </div>
+      </section>
+
+      <!-- Linked BPI Motorcycle Loan Promo & Repayment Card -->
+      <section class="px-5">
+        <div class="vybe-card p-4 space-y-3 border border-rose-100">
+          <div class="flex items-start justify-between">
+            <div>
+              <span id="vybe-promo-pill" class="inline-block px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-extrabold">
+                On-Time Rebate Active
+              </span>
+              <h2 class="text-sm font-extrabold text-[#1D292A] mt-1">BPI Motorcycle Loan &bull; <span id="vybe-loan-id">LN-2026-9001</span></h2>
+              <p id="vybe-loan-unit" class="text-xs text-[#5F6D6E]">Yamaha NMAX 155 ABS</p>
+            </div>
+            <div class="text-right">
+              <span class="text-[10px] text-[#5F6D6E] block">Balance</span>
+              <strong id="vybe-loan-bal" class="text-sm font-extrabold text-[#1D292A]">PHP 108,810.00</strong>
+            </div>
+          </div>
+
+          <p id="vybe-incentive-copy" class="text-xs text-[#5F6D6E] bg-[#F7F8F8] p-2.5 rounded-xl leading-relaxed">
+            Pay your semi-monthly amortization (<strong id="vybe-semi-due">PHP 3,040.00</strong>) via VYBE to get <strong class="text-emerald-700">₱50 instant cashback</strong> + <strong class="text-[#E31C25]">1 raffle entry</strong>.
+          </p>
+
+          <button type="button" onclick="openPayLoanVybeModal()" class="w-full py-3 rounded-xl bg-[#E31C25] hover:bg-red-700 text-white text-xs font-extrabold shadow-sm">
+            Pay Amortization &amp; Claim Cashback
+          </button>
+        </div>
+      </section>
+
+      <!-- Recent VYBE Activity -->
+      <section class="px-5">
+        <div class="vybe-card p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#5F6D6E]">Recent VYBE Activity</h3>
+            <span class="text-[10px] font-bold text-[#E31C25]">Live Sync</span>
+          </div>
+          <div id="vybe-history-list" class="space-y-2"></div>
+        </div>
+      </section>
     </div>
 
-    <!-- APP FOOTER -->
-    <footer class="px-5 py-3 text-center text-[10px] text-slate-400 border-t border-slate-200/70 bg-white">
-      BPI Retail Loans Group &bull; VYBE Digital Repayment &amp; Rewards Channel
-    </footer>
+    <!-- =============================================================== -->
+    <!-- TAB 2: REWARDS & VOUCHERS                                       -->
+    <!-- =============================================================== -->
+    <div id="vybe-tab-rewards" class="hidden px-5 pt-5 pb-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h1 class="text-[22px] font-extrabold text-[#1D292A]">VYBE Rewards</h1>
+        <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold"><span id="rewards-pts-badge">420</span> pts</span>
+      </div>
+
+      <div class="vybe-hero p-5 rounded-2xl text-white space-y-2">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-white/80">MotoLoan Good-Payer Raffle</p>
+        <h2 class="text-lg font-extrabold">Win Free 1-Month Amortization or ₱10,000 VYBE Credits</h2>
+        <p class="text-xs text-white/90">You currently have <strong id="rewards-raffle-count">3 raffle entries</strong>. Every on-time VYBE loan payment earns +1 entry (or +5 entries when curing 30+ DPD).</p>
+      </div>
+
+      <div class="space-y-2.5">
+        <p class="text-xs font-extrabold text-[#1D292A]">Redeem BPI Rewards eVouchers</p>
+
+        <div class="vybe-card p-4 flex items-center justify-between">
+          <div>
+            <p class="text-sm font-extrabold text-[#1D292A]">₱100 Petron / Shell Fuel Voucher</p>
+            <p class="text-xs text-[#5F6D6E]">200 BPI Rewards Points</p>
+          </div>
+          <button type="button" onclick="redeemVoucher('₱100 Fuel Voucher', 200)" class="px-3.5 py-2 rounded-xl bg-[#E31C25] text-white text-xs font-extrabold">
+            Redeem
+          </button>
+        </div>
+
+        <div class="vybe-card p-4 flex items-center justify-between">
+          <div>
+            <p class="text-sm font-extrabold text-[#1D292A]">₱50 VYBE Wallet Credit</p>
+            <p class="text-xs text-[#5F6D6E]">150 BPI Rewards Points</p>
+          </div>
+          <button type="button" onclick="redeemVoucher('₱50 VYBE Credit', 150, 50)" class="px-3.5 py-2 rounded-xl bg-[#E31C25] text-white text-xs font-extrabold">
+            Redeem
+          </button>
+        </div>
+
+        <div class="vybe-card p-4 flex items-center justify-between">
+          <div>
+            <p class="text-sm font-extrabold text-[#1D292A]">₱100 Jollibee / GrabFood eGift</p>
+            <p class="text-xs text-[#5F6D6E]">250 BPI Rewards Points</p>
+          </div>
+          <button type="button" onclick="redeemVoucher('₱100 Food eGift', 250)" class="px-3.5 py-2 rounded-xl bg-[#E31C25] text-white text-xs font-extrabold">
+            Redeem
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =============================================================== -->
+    <!-- BOTTOM NAVIGATION BAR                                           -->
+    <!-- =============================================================== -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white border-t border-slate-200 px-3 pt-2 pb-3 flex items-end justify-between z-40">
+      <button type="button" onclick="switchVybeNav('home')" id="vnav-home" class="flex-1 flex flex-col items-center gap-1 text-[#E31C25] font-bold text-[11px]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>
+        <span>Home</span>
+      </button>
+
+      <div class="px-3 -mt-7">
+        <button type="button" onclick="openPayLoanVybeModal()" aria-label="Pay QR" class="w-14 h-14 rounded-full bg-[#E31C25] text-white shadow-lg flex items-center justify-center border-4 border-[#F7F8F8]">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3M8 8h2v2H8V8zm6 0h2v2h-2V8zm-6 6h2v2H8v-2zm6 2h2v-2h-2v2z"/>
+          </svg>
+        </button>
+      </div>
+
+      <button type="button" onclick="switchVybeNav('rewards')" id="vnav-rewards" class="flex-1 flex flex-col items-center gap-1 text-[#5F6D6E] font-medium text-[11px]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>
+        <span>Rewards</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL 1: CASH IN TO VYBE -->
+  <div id="cashin-modal" class="fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-50 hidden bg-black/60 flex items-end justify-center">
+    <div class="bg-white w-full rounded-t-3xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-[#1D292A]">Add Money to VYBE</h3>
+        <button type="button" onclick="closeCashInModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold text-sm">&times;</button>
+      </div>
+      <p class="text-xs text-[#5F6D6E]">Instant top-up from linked BPI Deposit Account (Zero Fee).</p>
+      <div class="grid grid-cols-3 gap-2">
+        <button type="button" onclick="topUpVybe(1000)" class="py-3 rounded-xl border border-slate-200 font-extrabold text-xs hover:border-[#E31C25]">+₱1,000</button>
+        <button type="button" onclick="topUpVybe(3500)" class="py-3 rounded-xl border border-slate-200 font-extrabold text-xs hover:border-[#E31C25]">+₱3,500</button>
+        <button type="button" onclick="topUpVybe(7000)" class="py-3 rounded-xl border border-slate-200 font-extrabold text-xs hover:border-[#E31C25]">+₱7,000</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: PAY LOAN VIA VYBE -->
+  <div id="vybe-pay-modal" class="fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-50 hidden bg-black/60 flex items-end justify-center">
+    <div class="bg-white w-full rounded-t-3xl p-5 space-y-3.5">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-wider text-[#E31C25]">VYBE Bills Payment</p>
+          <h3 id="vmodal-title" class="text-base font-extrabold text-[#1D292A]">BPI Motorcycle Loan</h3>
+        </div>
+        <button type="button" onclick="closePayLoanVybeModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold text-sm">&times;</button>
+      </div>
+
+      <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900" id="vmodal-reward-banner">
+        Eligible for <strong>₱50 Instant Cashback</strong> + <strong>1 Raffle Entry</strong>!
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-[#5F6D6E] mb-1">Amount to Pay from VYBE Wallet (PHP)</label>
+        <input id="vybe-pay-input" type="number" step="0.01" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base font-extrabold text-[#1D292A]" />
+      </div>
+
+      <button type="button" onclick="submitVybeLoanPayment()" class="w-full py-3.5 rounded-xl bg-[#E31C25] hover:bg-red-700 text-white text-xs font-extrabold shadow-md">
+        Pay with VYBE &amp; Claim Cashback
+      </button>
+    </div>
   </div>
 
   <script>
     const STORAGE_KEY = 'bpi_rlg_shared_borrowers_v3';
     const LOGS_KEY = 'bpi_rlg_shared_payments_v3';
-    const VYBE_SESSION_KEY = 'bpi_vybe_linked_loan_id_v1';
-    const VYBE_WALLET_KEY = 'bpi_vybe_wallet_state_v1';
+    const VYBE_KEY = 'bpi_rlg_vybe_state_v1';
 
-    const FALLBACK_BORROWERS = [
+    let activeBorrowerId = 'LN-2026-9001';
+    let hideVybeBal = false;
+
+    const DEFAULT_BORROWERS = [
       { id: 'LN-2026-9001', name: 'Carlo Mendoza', clientType: 'Individual', unit: 'Yamaha NMAX 155 ABS', dealer: 'Motortrade', location: 'Makati', srp: 151900, dpPct: 20, totalLoan: 145920, semiDue: 3040, outstanding: 108810, daysLate: 0, isAL: false },
       { id: 'LN-2026-9002', name: 'Bianca Reyes', clientType: 'Individual', unit: 'Honda PCX 160 ABS', dealer: 'Wheeltek', location: 'Quezon City', srp: 149900, dpPct: 20, totalLoan: 144000, semiDue: 3000, outstanding: 126000, daysLate: 38, isAL: false },
       { id: 'LN-2026-9003', name: 'Jerome Villanueva', clientType: 'Individual', unit: 'Yamaha Aerox 155 S', dealer: 'Sumisho Motor', location: 'Makati', srp: 145000, dpPct: 15, totalLoan: 147840, semiDue: 3080, outstanding: 135520, daysLate: 74, isAL: true }
@@ -148,8 +341,8 @@
     function getSharedBorrowers() {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(FALLBACK_BORROWERS));
-        return FALLBACK_BORROWERS;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_BORROWERS));
+        return DEFAULT_BORROWERS;
       }
       return JSON.parse(raw);
     }
@@ -166,415 +359,232 @@
       localStorage.setItem(LOGS_KEY, JSON.stringify(logs));
     }
 
-    function getWalletState() {
-      const raw = localStorage.getItem(VYBE_WALLET_KEY);
+    function getVybeState() {
+      const raw = localStorage.getItem(VYBE_KEY);
       if (!raw) {
-        const init = { balance: 18500, points: 1250, raffles: 2, totalCashback: 0 };
-        localStorage.setItem(VYBE_WALLET_KEY, JSON.stringify(init));
+        const init = {
+          walletBalance: 88.00,
+          cashbackEarned: 250.00,
+          vybePoints: 420,
+          raffleEntries: 3,
+          history: [
+            { title: 'On-Time MotoLoan Rebate', amount: 50, points: 40, raffles: 1, time: 'Mar 15' }
+          ]
+        };
+        localStorage.setItem(VYBE_KEY, JSON.stringify(init));
         return init;
       }
       return JSON.parse(raw);
     }
 
-    function saveWalletState(state) {
-      localStorage.setItem(VYBE_WALLET_KEY, JSON.stringify(state));
+    function saveVybeState(v) {
+      localStorage.setItem(VYBE_KEY, JSON.stringify(v));
     }
 
-    const php = (n) => 'PHP ' + Number(n).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmtNum = (n) => Number(n).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const php = (n) => 'PHP ' + fmtNum(n);
 
-    function showToast(msg) {
+    function showToast(msg, isAlert = false) {
       const t = document.getElementById('toast');
       document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-dot').className = `w-2 h-2 rounded-full shrink-0 ${isAlert ? 'bg-amber-400' : 'bg-emerald-400'}`;
       t.classList.remove('hidden');
-      setTimeout(() => t.classList.add('hidden'), 3400);
+      setTimeout(() => t.classList.add('hidden'), 3200);
     }
 
-    function topUpWallet() {
-      const w = getWalletState();
-      w.balance += 5000;
-      saveWalletState(w);
-      showToast('Added PHP 5,000.00 to VYBE E-Wallet');
-      renderVybeApp();
-    }
-
-    function lookupAndLinkLoan(event) {
-      if (event) event.preventDefault();
-      const inputEl = document.getElementById('loan-number-input');
-      const errorEl = document.getElementById('lookup-error');
-      const entered = (inputEl.value || '').trim().toUpperCase();
-
-      if (!entered) {
-        errorEl.textContent = 'Please type your BPI Motorcycle Loan Account Number.';
-        errorEl.classList.remove('hidden');
-        return;
-      }
-
+    function getActiveBorrower() {
       const list = getSharedBorrowers();
-      const match = list.find(b => b.id.toUpperCase() === entered);
+      return list.find(b => b.id === activeBorrowerId) || list[0];
+    }
 
-      if (!match) {
-        errorEl.textContent = `Loan Account "${entered}" was not found. Please verify your account number and try again.`;
-        errorEl.classList.remove('hidden');
-        return;
-      }
-
-      localStorage.setItem(VYBE_SESSION_KEY, match.id);
-      showToast(`Linked ${match.id} (${match.unit})`);
+    function switchVybeAccount(id) {
+      activeBorrowerId = id;
       renderVybeApp();
     }
 
-    function unlinkLoanAccount() {
-      localStorage.removeItem(VYBE_SESSION_KEY);
+    function toggleVybeBalance() {
+      hideVybeBal = !hideVybeBal;
       renderVybeApp();
     }
 
-    function computeTenureProgress(borrower) {
-      const totalLoan = Math.max(1, Number(borrower.totalLoan || 144000));
-      const outstanding = Math.max(0, Number(borrower.outstanding || 0));
-      const semiDue = Math.max(1, Number(borrower.semiDue || 3000));
-
-      const totalInstallments = Math.max(2, Math.round(totalLoan / semiDue));
-      const totalMonths = Math.max(1, Math.round(totalInstallments / 2));
-
-      const paidAmount = Math.max(0, totalLoan - outstanding);
-      const paidInstallments = Math.min(totalInstallments, Math.round(paidAmount / semiDue));
-      const remainingInstallments = Math.max(0, totalInstallments - paidInstallments);
-
-      const formatMonths = (inst) => {
-        const m = inst / 2;
-        return Number.isInteger(m) ? String(m) : m.toFixed(1);
-      };
-
-      const monthsPaidText = formatMonths(paidInstallments);
-      const monthsLeftText = formatMonths(remainingInstallments);
-      const pctPaid = Math.min(100, Math.max(0, Math.round((paidAmount / totalLoan) * 100)));
-
-      return {
-        totalMonths,
-        monthsPaidText,
-        monthsLeftText,
-        pctPaid
-      };
+    function switchVybeNav(tab) {
+      ['home', 'rewards'].forEach(t => {
+        document.getElementById('vybe-tab-' + t).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById('vnav-' + t);
+        if (t === tab) {
+          btn.classList.remove('text-[#5F6D6E]', 'font-medium');
+          btn.classList.add('text-[#E31C25]', 'font-bold');
+        } else {
+          btn.classList.remove('text-[#E31C25]', 'font-bold');
+          btn.classList.add('text-[#5F6D6E]', 'font-medium');
+        }
+      });
     }
 
-    function getCustomerRewardTier(borrower) {
-      if (borrower.daysLate <= 0) {
-        return {
-          badge: 'On-Time Payer Perk',
-          cashback: 50,
-          raffles: 1,
-          headline: 'Pay on or before due date to earn ₱50 VYBE Cashback + 1 Raffle Entry!'
-        };
-      }
-      if (borrower.daysLate <= 60) {
-        return {
-          badge: 'Account Cure Incentive',
-          cashback: 200,
-          raffles: 5,
-          headline: `Cure your ${borrower.daysLate}-day past-due balance today to unlock ₱200 Cashback + 5 Raffle Entries!`
-        };
-      }
-      return {
-        badge: 'Priority Restructuring & Cure',
-        cashback: 300,
-        raffles: 5,
-        headline: `Settle overdue balance (${borrower.daysLate} DPD) now to lift FDL/Legal hold & earn ₱300 Cashback!`
-      };
+    function openCashInModal() {
+      document.getElementById('cashin-modal').classList.remove('hidden');
     }
 
-    function payMotorcycleLoan(loanId, mode) {
+    function closeCashInModal() {
+      document.getElementById('cashin-modal').classList.add('hidden');
+    }
+
+    function topUpVybe(amt) {
+      const v = getVybeState();
+      v.walletBalance = Number((v.walletBalance + amt).toFixed(2));
+      saveVybeState(v);
+      closeCashInModal();
+      renderVybeApp();
+      showToast(`Added ${php(amt)} to VYBE Wallet`);
+    }
+
+    function openPayLoanVybeModal() {
+      const b = getActiveBorrower();
+      document.getElementById('vmodal-title').textContent = `${b.name} (${b.id})`;
+      const due = b.daysLate > 0 ? Math.min(b.outstanding, b.semiDue * 2) : Math.min(b.outstanding, b.semiDue);
+      document.getElementById('vybe-pay-input').value = due.toFixed(2);
+      document.getElementById('vmodal-reward-banner').innerHTML = b.daysLate >= 30
+        ? `30+ DPD Cure Bonus: Get <strong>₱200 Instant Cashback</strong> + <strong>5 Raffle Entries</strong>!`
+        : `On-Time Reward: Get <strong>₱50 Instant Cashback</strong> + <strong>1 Raffle Entry</strong>!`;
+      document.getElementById('vybe-pay-modal').classList.remove('hidden');
+    }
+
+    function closePayLoanVybeModal() {
+      document.getElementById('vybe-pay-modal').classList.add('hidden');
+    }
+
+    function submitVybeLoanPayment() {
       const list = getSharedBorrowers();
-      const idx = list.findIndex(b => b.id === loanId);
+      const idx = list.findIndex(b => b.id === activeBorrowerId);
       if (idx === -1) return;
 
       const b = list[idx];
-      if (b.outstanding <= 0) {
-        showToast('Your motorcycle loan is already fully paid!');
+      let amt = parseFloat(document.getElementById('vybe-pay-input').value);
+      if (isNaN(amt) || amt <= 0) {
+        showToast('Enter a valid amount.', true);
+        return;
+      }
+      if (amt > b.outstanding) amt = b.outstanding;
+
+      const vybe = getVybeState();
+      if (vybe.walletBalance < amt) {
+        showToast('Insufficient VYBE balance. Tap + Add Money first.', true);
         return;
       }
 
-      const customInput = document.getElementById('custom-pay-amount');
-      const overdueCount = b.daysLate > 0 ? Math.max(1, Math.ceil(b.daysLate / 15)) : 1;
-      const totalDueNow = Math.min(b.outstanding, b.semiDue * overdueCount);
+      vybe.walletBalance = Number((vybe.walletBalance - amt).toFixed(2));
+      const wasDelinquent30 = b.daysLate >= 30;
+      const cashback = wasDelinquent30 ? 200 : 50;
+      const pts = Math.max(10, Math.round(amt / 50));
+      const raffles = wasDelinquent30 ? 5 : 1;
 
-      let payAmt = b.semiDue;
-      if (mode === 'DUE_NOW') {
-        payAmt = totalDueNow;
-      } else if (mode === 'CUSTOM' && customInput) {
-        payAmt = Math.min(b.outstanding, Math.max(100, Number(customInput.value || 0)));
+      vybe.walletBalance = Number((vybe.walletBalance + cashback).toFixed(2));
+      vybe.cashbackEarned = Number((vybe.cashbackEarned + cashback).toFixed(2));
+      vybe.vybePoints += pts;
+      vybe.raffleEntries += raffles;
+      vybe.history.unshift({
+        title: wasDelinquent30 ? '30-DPD Recovery Cashback' : 'On-Time MotoLoan Rebate',
+        amount: cashback,
+        points: pts,
+        raffles,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      });
+
+      b.outstanding = Math.max(0, Number((b.outstanding - amt).toFixed(2)));
+      if (amt >= b.semiDue) {
+        b.daysLate = Math.max(0, b.daysLate - 30);
+        if (b.daysLate <= 60) b.isAL = false;
       }
-      payAmt = Math.min(b.outstanding, payAmt);
-
-      const wallet = getWalletState();
-      if (wallet.balance < payAmt) {
-        showToast('Insufficient VYBE Wallet balance. Tap "+ Cash In" above.');
-        return;
-      }
-
-      const perk = getCustomerRewardTier(b);
-
-      wallet.balance = Number((wallet.balance - payAmt + perk.cashback).toFixed(2));
-      wallet.points += Math.round(payAmt / 20);
-      wallet.raffles += perk.raffles;
-      wallet.totalCashback += perk.cashback;
-      saveWalletState(wallet);
-
-      b.outstanding = Math.max(0, Number((b.outstanding - payAmt).toFixed(2)));
-      if (payAmt >= totalDueNow || b.outstanding === 0) {
-        b.daysLate = 0;
-        b.isAL = false;
-      } else {
-        b.daysLate = Math.max(0, b.daysLate - 15);
-      }
-      list[idx] = b;
-      saveSharedBorrowers(list);
 
       const logs = getSharedLogs();
       logs.unshift({
         borrowerId: b.id,
         buyer: b.name,
-        dealer: `${b.dealer} (via VYBE App)`,
-        amount: payAmt,
+        dealer: `${b.dealer} (VYBE eWallet +₱${cashback} cashback)`,
+        amount: amt,
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       });
+
+      saveVybeState(vybe);
+      saveSharedBorrowers(list);
       saveSharedLogs(logs);
-
-      showToast(`Paid ${php(payAmt)}! Earned ₱${perk.cashback} VYBE cashback + ${perk.raffles} raffle(s).`);
-      renderVybeApp(true);
+      closePayLoanVybeModal();
+      renderVybeApp();
+      showToast(`Paid ${php(amt)} + Credited ₱${cashback} Cashback!`);
     }
 
-    function updateJourneyStepper(hasLinkedLoan, justPaid) {
-      const activeCls = 'flex items-center gap-1 text-[#C8102E]';
-      const doneCls = 'flex items-center gap-1 text-emerald-700';
-      const idleCls = 'flex items-center gap-1 text-slate-400';
-
-      const s1 = document.getElementById('step-1-pill');
-      const s2 = document.getElementById('step-2-pill');
-      const s3 = document.getElementById('step-3-pill');
-      const s4 = document.getElementById('step-4-pill');
-
-      if (!hasLinkedLoan) {
-        s1.className = activeCls;
-        s2.className = idleCls;
-        s3.className = idleCls;
-        s4.className = idleCls;
-      } else if (justPaid) {
-        s1.className = doneCls;
-        s2.className = doneCls;
-        s3.className = doneCls;
-        s4.className = activeCls;
-      } else {
-        s1.className = doneCls;
-        s2.className = activeCls;
-        s3.className = activeCls;
-        s4.className = idleCls;
-      }
-    }
-
-    function renderVybeApp(justPaid = false) {
-      const wallet = getWalletState();
-      document.getElementById('wallet-balance').textContent = php(wallet.balance);
-      document.getElementById('vybe-points-pill').textContent = `${wallet.points.toLocaleString()} pts • ${wallet.raffles} Raffles`;
-
-      const linkedId = localStorage.getItem(VYBE_SESSION_KEY);
-      const list = getSharedBorrowers();
-      const borrower = linkedId ? list.find(b => b.id === linkedId) : null;
-      const container = document.getElementById('vybe-journey-body');
-
-      if (!borrower) {
-        document.getElementById('header-greeting').textContent = 'Link Your BPI Loan';
-        updateJourneyStepper(false, false);
-
-        // STRICT TYPE-ONLY INPUT: No dropdowns, no lists, no selectable chips
-        container.innerHTML = `
-          <section class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200 space-y-3.5">
-            <div class="flex items-start gap-3">
-              <div class="w-10 h-10 rounded-2xl bg-rose-50 text-[#C8102E] flex items-center justify-center font-extrabold text-sm shrink-0">
-                #
-              </div>
-              <div>
-                <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#C8102E]">Step 1 of 4 &bull; Account Verification</span>
-                <h2 class="text-sm font-extrabold text-[#161B22] mt-0.5">Type Your Motorcycle Loan Number</h2>
-                <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">
-                  Enter your BPI Retail Loan Account Number from your Disclosure Statement or billing notice to access your loan schedule and pay via VYBE.
-                </p>
-              </div>
-            </div>
-
-            <form onsubmit="lookupAndLinkLoan(event)" class="space-y-3">
-              <div>
-                <label for="loan-number-input" class="block text-[11px] font-extrabold text-[#161B22] mb-1">
-                  BPI Motorcycle Loan Account No.
-                </label>
-                <input
-                  id="loan-number-input"
-                  type="text"
-                  name="loanAccountNumber"
-                  autocomplete="off"
-                  autocorrect="off"
-                  spellcheck="false"
-                  placeholder="Type your Loan Account No."
-                  class="w-full rounded-xl border border-slate-300 bg-[#F4F6F9] px-3.5 py-2.5 text-sm font-mono font-extrabold uppercase tracking-wider text-[#161B22] placeholder:font-sans placeholder:font-normal placeholder:normal-case placeholder:tracking-normal focus:bg-white focus:border-[#E31C25] focus:outline-none"
-                />
-                <p id="lookup-error" class="hidden text-[11px] font-bold text-[#C8102E] mt-1.5"></p>
-              </div>
-
-              <button type="submit" class="w-full py-3 rounded-xl bg-[#E31C25] hover:bg-red-700 text-white text-xs font-extrabold shadow-sm transition-colors">
-                Continue to My Loan
-              </button>
-            </form>
-          </section>
-
-          <section class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200 space-y-2.5">
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#161B22]">Your Digital Loan Journey</h3>
-            <div class="space-y-2 text-xs text-slate-600">
-              <div class="flex items-start gap-2.5">
-                <span class="w-5 h-5 rounded-full bg-teal-50 text-[#0E7C7B] font-extrabold text-[11px] flex items-center justify-center shrink-0">1</span>
-                <p><strong class="text-[#161B22]">Private Lookup:</strong> Only your account details appear once you verify your loan number.</p>
-              </div>
-              <div class="flex items-start gap-2.5">
-                <span class="w-5 h-5 rounded-full bg-teal-50 text-[#0E7C7B] font-extrabold text-[11px] flex items-center justify-center shrink-0">2</span>
-                <p><strong class="text-[#161B22]">Tenure Progress:</strong> Track how many months you have paid and how many months remain.</p>
-              </div>
-              <div class="flex items-start gap-2.5">
-                <span class="w-5 h-5 rounded-full bg-teal-50 text-[#0E7C7B] font-extrabold text-[11px] flex items-center justify-center shrink-0">3</span>
-                <p><strong class="text-[#161B22]">Instant Posting &amp; Cashback:</strong> Pay from your VYBE E-Wallet and earn instant cashback &amp; raffle perks.</p>
-              </div>
-            </div>
-          </section>
-        `;
+    function redeemVoucher(name, costPts, walletCredit = 0) {
+      const v = getVybeState();
+      if (v.vybePoints < costPts) {
+        showToast(`Need ${costPts} pts to redeem ${name}.`, true);
         return;
       }
+      v.vybePoints -= costPts;
+      if (walletCredit > 0) {
+        v.walletBalance = Number((v.walletBalance + walletCredit).toFixed(2));
+      }
+      v.history.unshift({
+        title: `Redeemed: ${name}`,
+        amount: walletCredit,
+        points: -costPts,
+        raffles: 0,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      });
+      saveVybeState(v);
+      renderVybeApp();
+      showToast(`Redeemed ${name}!`);
+    }
 
-      const firstName = borrower.name.split(' ')[0];
-      document.getElementById('header-greeting').textContent = `Hi, ${firstName}!`;
-      updateJourneyStepper(true, justPaid);
+    function renderVybeApp() {
+      const list = getSharedBorrowers();
+      const switcher = document.getElementById('vybe-cust-switcher');
+      switcher.innerHTML = list.map(b => `<option value="${b.id}" class="text-slate-900">${b.name.split(' ')[0]} (${b.id.slice(-4)})</option>`).join('');
 
-      const tenure = computeTenureProgress(borrower);
-      const perk = getCustomerRewardTier(borrower);
-      const overdueCount = borrower.daysLate > 0 ? Math.max(1, Math.ceil(borrower.daysLate / 15)) : 1;
-      const totalDueNow = Math.min(borrower.outstanding, borrower.semiDue * overdueCount);
-      const myLogs = getSharedLogs().filter(l => l.borrowerId === borrower.id);
+      const b = getActiveBorrower();
+      activeBorrowerId = b.id;
+      switcher.value = b.id;
 
-      const statusPill = borrower.outstanding <= 0
-        ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">Fully Paid</span>`
-        : borrower.daysLate <= 0
-          ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">Current &bull; On Track</span>`
-          : `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-[#C8102E] text-[10px] font-extrabold">${borrower.daysLate} Days Past Due</span>`;
+      const v = getVybeState();
+      document.getElementById('vybe-user-greeting').textContent = `Hi, ${b.name.split(' ')[0]}!`;
+      document.getElementById('vybe-wallet-bal').textContent = hideVybeBal ? '••••••' : fmtNum(v.walletBalance);
+      document.getElementById('vybe-points-val').textContent = v.vybePoints;
+      document.getElementById('vybe-raffle-val').textContent = `${v.raffleEntries} Raffle Entries`;
+      document.getElementById('vybe-cashback-val').textContent = php(v.cashbackEarned);
+      document.getElementById('rewards-pts-badge').textContent = v.vybePoints;
+      document.getElementById('rewards-raffle-count').textContent = `${v.raffleEntries} raffle entries`;
 
-      container.innerHTML = `
-        <!-- MOTORCYCLE LOAN CARD WITH MONTHS PAID & MONTHS REMAINING -->
-        <section class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200 space-y-3">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <div class="flex items-center gap-1.5">
-                <span class="text-[10px] font-mono font-extrabold text-slate-500">${borrower.id}</span>
-                ${statusPill}
-              </div>
-              <h2 class="text-sm font-extrabold text-[#161B22] mt-1">${borrower.unit}</h2>
-              <p class="text-[11px] text-slate-500">${borrower.dealer} &bull; ${borrower.location} Branch</p>
-            </div>
-            <button type="button" onclick="unlinkLoanAccount()" class="text-[10px] font-extrabold text-slate-500 hover:text-[#C8102E] underline shrink-0">
-              Log Out Loan
-            </button>
+      document.getElementById('vybe-loan-id').textContent = b.id;
+      document.getElementById('vybe-loan-unit').textContent = b.unit;
+      document.getElementById('vybe-loan-bal').textContent = php(b.outstanding);
+      document.getElementById('vybe-semi-due').textContent = php(b.semiDue);
+
+      const promoPill = document.getElementById('vybe-promo-pill');
+      const copyEl = document.getElementById('vybe-incentive-copy');
+      if (b.daysLate >= 30) {
+        promoPill.textContent = `${b.daysLate} DPD • ₱200 Recovery Promo`;
+        promoPill.className = 'inline-block px-2 py-0.5 rounded bg-rose-50 text-[#E31C25] text-[10px] font-extrabold';
+        copyEl.innerHTML = `Cure your ${b.daysLate}-DPD balance via VYBE today to unlock <strong class="text-emerald-700">₱200 cashback</strong> + <strong class="text-[#E31C25]">5 raffle entries</strong>.`;
+      } else {
+        promoPill.textContent = 'On-Time Rebate Active';
+        promoPill.className = 'inline-block px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-extrabold';
+        copyEl.innerHTML = `Pay your semi-monthly amortization (<strong>${php(b.semiDue)}</strong>) via VYBE to get <strong class="text-emerald-700">₱50 instant cashback</strong> + <strong class="text-[#E31C25]">1 raffle entry</strong>.`;
+      }
+
+      document.getElementById('vybe-history-list').innerHTML = v.history.slice(0, 5).map(h => `
+        <div class="flex items-center justify-between py-1.5 border-b border-slate-100 last:border-0 text-xs">
+          <div>
+            <p class="font-bold text-[#1D292A]">${h.title}</p>
+            <p class="text-[10px] text-[#5F6D6E]">${h.time} &bull; ${h.points >= 0 ? '+' + h.points : h.points} pts</p>
           </div>
-
-          <!-- OUTSTANDING BALANCE + SMALL TENURE PROGRESS TEXT (MONTHS PAID & MONTHS MORE) -->
-          <div class="p-3 rounded-xl bg-[#F4F6F9] border border-slate-200/80 space-y-2">
-            <div class="flex items-baseline justify-between">
-              <span class="text-[11px] font-bold text-slate-500">Remaining Loan Balance</span>
-              <strong class="text-base font-extrabold text-[#161B22]">${php(borrower.outstanding)}</strong>
-            </div>
-
-            <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
-              <div class="h-full bg-[#0E7C7B] rounded-full transition-all duration-300" style="width: ${tenure.pctPaid}%"></div>
-            </div>
-
-            <div class="flex items-center justify-between text-[11px] pt-0.5">
-              <span class="font-bold text-[#0E7C7B]">
-                ${tenure.monthsPaidText} of ${tenure.totalMonths} mos paid (${tenure.pctPaid}%)
-              </span>
-              <span class="font-extrabold text-[#161B22]">
-                ${borrower.outstanding <= 0 ? '0 mos left • Completed' : `${tenure.monthsLeftText} mos more to go`}
-              </span>
-            </div>
-          </div>
-
-          <!-- DUE SUMMARY GRID -->
-          <div class="grid grid-cols-2 gap-2.5 text-xs">
-            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
-              <span class="text-[10px] text-slate-500 block">Semi-Monthly Amortization</span>
-              <strong class="text-xs font-extrabold text-[#161B22]">${php(borrower.semiDue)}</strong>
-            </div>
-            <div class="p-2.5 rounded-xl ${borrower.daysLate > 0 ? 'bg-rose-50/70 border border-rose-200' : 'bg-slate-50 border border-slate-200/70'}">
-              <span class="text-[10px] ${borrower.daysLate > 0 ? 'text-[#C8102E] font-bold' : 'text-slate-500'} block">
-                ${borrower.daysLate > 0 ? `Total Past Due (${overdueCount}x)` : 'Current Amount Due'}
-              </span>
-              <strong class="text-xs font-extrabold ${borrower.daysLate > 0 ? 'text-[#C8102E]' : 'text-[#161B22]'}">${php(totalDueNow)}</strong>
-            </div>
-          </div>
-        </section>
-
-        <!-- STEP 3: VYBE REWARD BANNER + PAYMENT OPTIONS -->
-        <section class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200 space-y-3">
-          <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-2.5">
-            <span class="px-1.5 py-0.5 rounded bg-amber-400 text-[#161B22] text-[9px] font-extrabold uppercase shrink-0 mt-0.5">
-              ${perk.badge}
-            </span>
-            <p class="text-[11px] font-bold text-amber-950 leading-snug">${perk.headline}</p>
-          </div>
-
-          ${borrower.outstanding <= 0
-            ? `<div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-center space-y-1">
-                 <strong class="text-xs font-extrabold text-emerald-800 block">Congratulations, ${firstName}!</strong>
-                 <p class="text-[11px] text-emerald-700">Your motorcycle loan is 100% paid. Your Release of Chattel Mortgage is being prepared.</p>
-               </div>`
-            : `<div class="space-y-2">
-                 <button type="button" onclick="payMotorcycleLoan('${borrower.id}', 'DUE_NOW')" class="w-full py-3 rounded-xl bg-[#E31C25] hover:bg-red-700 text-white text-xs font-extrabold shadow-sm">
-                   Pay ${borrower.daysLate > 0 ? 'Total Past Due' : 'Current Due'} &bull; ${php(totalDueNow)}
-                 </button>
-
-                 ${borrower.daysLate > 0
-                   ? `<button type="button" onclick="payMotorcycleLoan('${borrower.id}', 'SEMI')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#161B22] text-xs font-extrabold">
-                        Pay 1 Semi-Monthly Installment &bull; ${php(Math.min(borrower.outstanding, borrower.semiDue))}
-                      </button>`
-                   : ''}
-
-                 <div class="flex gap-2 pt-1">
-                   <input id="custom-pay-amount" type="number" min="100" max="${borrower.outstanding}" placeholder="Custom PHP amount..." class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold text-[#161B22]" />
-                   <button type="button" onclick="payMotorcycleLoan('${borrower.id}', 'CUSTOM')" class="px-3.5 py-2 rounded-xl bg-[#161B22] hover:bg-black text-white text-xs font-extrabold shrink-0">
-                     Pay Custom
-                   </button>
-                 </div>
-               </div>`}
-        </section>
-
-        <!-- STEP 4: PERSONAL PAYMENT & CASHBACK RECEIPT HISTORY -->
-        <section class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#161B22]">My Payment Receipts</h3>
-            <span class="text-[10px] font-bold text-[#0E7C7B]">Total Cashback: ${php(wallet.totalCashback)}</span>
-          </div>
-
-          <div class="space-y-2 max-h-40 overflow-y-auto">
-            ${myLogs.length
-              ? myLogs.map(item => `
-                  <div class="p-2.5 rounded-xl bg-[#F4F6F9] flex items-center justify-between text-xs">
-                    <div>
-                      <span class="font-extrabold text-[#161B22] block">${php(item.amount)}</span>
-                      <span class="text-[10px] text-slate-500">${item.dealer} &bull; ${item.time}</span>
-                    </div>
-                    <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">Posted</span>
-                  </div>
-                `).join('')
-              : `<p class="text-[11px] text-slate-500 py-1">No payments made in this session yet. Tap a pay button above to complete your journey.</p>`}
-          </div>
-        </section>
-      `;
+          <strong class="${h.amount > 0 ? 'text-emerald-700' : 'text-[#5F6D6E]'} font-extrabold">
+            ${h.amount > 0 ? '+' + php(h.amount) : 'Redeemed'}
+          </strong>
+        </div>
+      `).join('');
     }
 
     window.addEventListener('storage', (e) => {
-      if (e.key === STORAGE_KEY || e.key === LOGS_KEY || e.key === VYBE_WALLET_KEY) {
+      if (e.key === STORAGE_KEY || e.key === LOGS_KEY || e.key === VYBE_KEY) {
         renderVybeApp();
       }
     });
