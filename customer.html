@@ -73,7 +73,7 @@
     </div>
 
     <!-- =============================================================== -->
-    <!-- TAB 1: ACCOUNTS (EXACT BPI MOBILE SCREENSHOT LAYOUT)            -->
+    <!-- TAB 1: ACCOUNTS                                                 -->
     <!-- =============================================================== -->
     <div id="bpi-tab-accounts" class="pb-4">
       <header class="px-5 pt-5 pb-3 flex items-start justify-between">
@@ -116,7 +116,7 @@
         </div>
       </section>
 
-      <!-- Eye Privacy Toggle + EXACT BPI Category Pills -->
+      <!-- Eye Privacy Toggle + Category Pills -->
       <section class="px-5 mt-5 flex items-center gap-2.5">
         <button type="button" onclick="toggleBalancesVisibility()" class="w-9 h-9 rounded-full bg-[#EAEFEF] flex items-center justify-center text-[#1D292A] shrink-0" aria-label="Toggle balance visibility">
           <svg id="eye-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -259,7 +259,7 @@
             Pay Loan Now
           </button>
           <a href="vybe.html" class="py-3 rounded-xl bg-[#E31C25]/10 border border-[#E31C25]/30 text-[#E31C25] text-xs font-extrabold text-center">
-            Open VYBE (1% Rebate)
+            Open VYBE Rewards
           </a>
         </div>
       </div>
@@ -293,7 +293,7 @@
         <div class="w-10 h-10 rounded-xl bg-emerald-50 text-[#0E7C7B] flex items-center justify-center font-extrabold text-sm shrink-0">₱</div>
         <div>
           <p class="text-sm font-extrabold text-[#1D292A]">Pay bills &amp; BPI Loans</p>
-          <p class="text-xs text-[#5F6D6E]">Pay via BPI Deposit or VYBE eWallet (1% Cashback)</p>
+          <p class="text-xs text-[#5F6D6E]">Debit BPI Account, VYBE, GCash, or Over-the-Counter (OTC)</p>
         </div>
       </div>
 
@@ -309,13 +309,13 @@
         <div class="w-10 h-10 rounded-xl bg-rose-50 text-[#E31C25] flex items-center justify-center font-extrabold text-sm shrink-0">&uarr;</div>
         <div>
           <p class="text-sm font-extrabold text-[#1D292A]">Load VYBE e-wallet</p>
-          <p class="text-xs text-[#5F6D6E]">Open VYBE app for auto-debit &amp; 1% loan rebates</p>
+          <p class="text-xs text-[#5F6D6E]">Stay Current for ₱50 cashback + raffle entries</p>
         </div>
       </a>
     </div>
 
     <!-- =============================================================== -->
-    <!-- TAB 3: PRODUCTS (APPLY FOR LOAN -> EXISTING LOAN -> BPI WEB)    -->
+    <!-- TAB 3: PRODUCTS                                                 -->
     <!-- =============================================================== -->
     <div id="bpi-tab-products" class="hidden px-5 pt-5 space-y-3">
       <h1 class="text-[22px] font-extrabold text-[#1D292A]">Products</h1>
@@ -414,9 +414,15 @@
     </nav>
   </div>
 
-  <!-- MODAL 1: PAY LOAN MODAL (WITH BPI DEPOSIT OR VYBE eWALLET) -->
-  <div id="pay-modal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-end justify-center">
-    <div class="bg-white w-full max-w-[430px] rounded-t-3xl p-5 space-y-4">
+  <!-- =============================================================== -->
+  <!-- MODAL 1: PAY LOAN MODAL (4 PAYMENT CHANNELS)                    -->
+  <!-- 1. Debit from Selected BPI Account                              -->
+  <!-- 2. VYBE eWallet                                                 -->
+  <!-- 3. GCash                                                        -->
+  <!-- 4. OTC (Over-the-Counter) with Loan Acct # & Branch Guide       -->
+  <!-- =============================================================== -->
+  <div id="pay-modal" class="fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-50 hidden bg-black/60 flex items-end justify-center">
+    <div class="bg-white w-full rounded-t-3xl p-5 space-y-3.5 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <div>
           <p class="text-[10px] font-bold uppercase tracking-wider text-[#C8102E]">BPI Loan Payment</p>
@@ -425,66 +431,129 @@
         <button type="button" onclick="closePayModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold text-sm">&times;</button>
       </div>
 
+      <!-- 4 Payment Channels Grid -->
       <div>
-        <label class="block text-[11px] font-extrabold uppercase tracking-wider text-[#5F6D6E] mb-1.5">Pay From</label>
+        <label class="block text-[11px] font-extrabold uppercase tracking-wider text-[#5F6D6E] mb-1.5">Select Payment Channel</label>
         <div class="grid grid-cols-2 gap-2">
           <button type="button" id="src-bpi-btn" onclick="selectPaymentSource('bpi')" class="p-2.5 rounded-xl border-2 border-[#C8102E] bg-rose-50/50 text-left">
-            <span class="block text-xs font-extrabold text-[#1D292A]">BPI Deposit</span>
-            <span class="block text-[10px] text-[#5F6D6E]">Payroll ••••5668</span>
+            <span class="block text-xs font-extrabold text-[#1D292A]">Debit BPI Account</span>
+            <span class="block text-[10px] text-[#5F6D6E]">Select deposit account</span>
           </button>
+
           <button type="button" id="src-vybe-btn" onclick="selectPaymentSource('vybe')" class="p-2.5 rounded-xl border border-slate-200 bg-white text-left">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold text-[#E31C25]">VYBE eWallet</span>
-              <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[9px] font-extrabold">+1% Rebate</span>
+              <span class="text-xs font-extrabold text-[#E31C25]">VYBE</span>
+              <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[9px] font-extrabold">Rewards</span>
             </div>
             <span id="modal-vybe-bal" class="block text-[10px] font-bold text-[#5F6D6E] mt-0.5">Bal: PHP 88.00</span>
           </button>
+
+          <button type="button" id="src-gcash-btn" onclick="selectPaymentSource('gcash')" class="p-2.5 rounded-xl border border-slate-200 bg-white text-left">
+            <span class="block text-xs font-extrabold text-sky-600">GCash</span>
+            <span class="block text-[10px] text-[#5F6D6E]">Instant e-wallet pay</span>
+          </button>
+
+          <button type="button" id="src-otc-btn" onclick="selectPaymentSource('otc')" class="p-2.5 rounded-xl border border-slate-200 bg-white text-left">
+            <span class="block text-xs font-extrabold text-[#0E7C7B]">OTC (Branch)</span>
+            <span class="block text-[10px] text-[#5F6D6E]">Loan # &amp; branch guide</span>
+          </button>
         </div>
       </div>
 
-      <div class="grid grid-cols-3 gap-2">
-        <button type="button" onclick="setPayAmount(250)" class="p-2 rounded-xl border border-slate-200 bg-[#F7F8F8] text-center">
-          <span class="block text-[9px] font-bold text-[#5F6D6E]">Daily</span>
-          <strong class="text-xs font-extrabold">₱250</strong>
-        </button>
-        <button type="button" onclick="setPayAmount(500)" class="p-2 rounded-xl border border-slate-200 bg-[#F7F8F8] text-center">
-          <span class="block text-[9px] font-bold text-[#5F6D6E]">Daily</span>
-          <strong class="text-xs font-extrabold">₱500</strong>
-        </button>
-        <button type="button" onclick="setPayAmount(1000)" class="p-2 rounded-xl border border-slate-200 bg-[#F7F8F8] text-center">
-          <span class="block text-[9px] font-bold text-[#5F6D6E]">Daily</span>
-          <strong class="text-xs font-extrabold">₱1,000</strong>
-        </button>
+      <!-- CHANNEL-SPECIFIC PANEL A: BPI DEPOSIT ACCOUNT SELECTOR -->
+      <div id="channel-panel-bpi" class="space-y-1.5">
+        <label class="block text-[11px] font-bold text-[#5F6D6E]">Debit From BPI Deposit Account</label>
+        <select id="bpi-debit-account-select" class="w-full rounded-xl border border-slate-300 bg-[#F7F8F8] px-3 py-2.5 text-xs font-extrabold text-[#1D292A]">
+          <option value="Payroll Account (3729745668)">PAYROLL ACCOUNT • 3729745668 (Avail: PHP 18,450.00)</option>
+          <option value="Savings Account (4019022138)">SAVINGS ACCOUNT • 4019022138 (Avail: PHP 6,200.00)</option>
+        </select>
       </div>
 
-      <div class="grid grid-cols-2 gap-2">
-        <button type="button" onclick="setPayPreset('semi')" class="p-2.5 rounded-xl border border-teal-200 bg-teal-50/70 text-left">
-          <span class="text-[10px] font-bold text-[#0E7C7B] block">Semi-Monthly</span>
-          <strong id="modal-semi-amt" class="text-xs font-extrabold text-[#1D292A]">PHP 3,040.00</strong>
-        </button>
-        <button type="button" onclick="setPayPreset('monthly')" class="p-2.5 rounded-xl border border-rose-200 bg-rose-50/70 text-left">
-          <span class="text-[10px] font-bold text-[#C8102E] block">Monthly</span>
-          <strong id="modal-monthly-amt" class="text-xs font-extrabold text-[#1D292A]">PHP 6,080.00</strong>
-        </button>
-      </div>
-
-      <div>
-        <div class="flex items-center justify-between mb-1">
-          <label class="text-xs font-bold text-[#5F6D6E]">Amount (PHP)</label>
-          <span id="modal-rebate-note" class="hidden text-[11px] font-extrabold text-emerald-700">+1% VYBE Cashback credited</span>
+      <!-- CHANNEL-SPECIFIC PANEL B: GCASH DETAILS -->
+      <div id="channel-panel-gcash" class="hidden p-3 rounded-xl bg-sky-50 border border-sky-200 text-xs space-y-1">
+        <div class="flex items-center justify-between">
+          <span class="font-extrabold text-sky-900">GCash Bills Payment (BPI Loans)</span>
+          <span class="px-2 py-0.5 rounded bg-white text-sky-700 text-[10px] font-extrabold">Real-Time Posting</span>
         </div>
-        <input id="pay-amount-input" type="number" step="0.01" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base font-extrabold text-[#1D292A]" />
+        <p class="text-[11px] text-sky-800">Linked Mobile: <strong>+63 917 ••• •482</strong> &bull; Zero convenience fee for BPI MotoLoan.</p>
       </div>
 
-      <button type="button" onclick="confirmCustomerPayment()" class="w-full py-3.5 rounded-xl bg-[#C8102E] hover:bg-red-800 text-white font-bold text-sm">
-        Confirm Payment
-      </button>
+      <!-- CHANNEL-SPECIFIC PANEL C: OTC (OVER-THE-COUNTER) LOAN ACCOUNT NUMBER & BRANCH GUIDE -->
+      <div id="channel-panel-otc" class="hidden p-3.5 rounded-2xl bg-teal-50/70 border border-teal-200 space-y-2.5 text-xs">
+        <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-teal-200">
+          <div>
+            <span class="text-[10px] font-bold uppercase text-[#5F6D6E] block">Loan Account Number (Reference)</span>
+            <strong id="otc-loan-acct-num" class="text-sm font-mono font-extrabold text-[#1D292A]">LN-2026-9001</strong>
+          </div>
+          <button type="button" onclick="copyLoanAccountNumber()" class="px-3 py-1.5 rounded-lg bg-[#0E7C7B] text-white text-[11px] font-extrabold">
+            Copy #
+          </button>
+        </div>
+
+        <div class="space-y-1.5">
+          <p class="font-extrabold text-[#1D292A]">What to do at any BPI Branch (OTC):</p>
+          <ol class="list-decimal list-inside space-y-1 text-[11px] text-[#1D292A] leading-relaxed">
+            <li>Go to any <strong>BPI Branch</strong> and tap <strong>Bills Payment / Loan Payment</strong> on the <strong>BEA (BPI Express Assist)</strong> kiosk, or request a blue Deposit/Payment Slip.</li>
+            <li>Select Biller: <strong>BPI Auto / Motorcycle Loans</strong>.</li>
+            <li>Write your exact <strong>Loan Account Number</strong> (<strong id="otc-inline-acct">LN-2026-9001</strong>) as the Reference Number and your full name.</li>
+            <li>Present cash or BPI check to the teller and keep your <strong>machine-validated receipt</strong>.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- AMOUNT SECTION (SHOWN FOR DIGITAL CHANNELS: BPI DEBIT, VYBE, GCASH) -->
+      <div id="digital-amount-section" class="space-y-3">
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="setPayAmount(250)" class="p-2 rounded-xl border border-slate-200 bg-[#F7F8F8] text-center">
+            <span class="block text-[9px] font-bold text-[#5F6D6E]">Daily</span>
+            <strong class="text-xs font-extrabold">₱250</strong>
+          </button>
+          <button type="button" onclick="setPayAmount(500)" class="p-2 rounded-xl border border-slate-200 bg-[#F7F8F8] text-center">
+            <span class="block text-[9px] font-bold text-[#5F6D6E]">Daily</span>
+            <strong class="text-xs font-extrabold">₱500</strong>
+          </button>
+          <button type="button" onclick="setPayAmount(1000)" class="p-2 rounded-xl border border-slate-200 bg-[#F7F8F8] text-center">
+            <span class="block text-[9px] font-bold text-[#5F6D6E]">Daily</span>
+            <strong class="text-xs font-extrabold">₱1,000</strong>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="setPayPreset('semi')" class="p-2.5 rounded-xl border border-teal-200 bg-teal-50/70 text-left">
+            <span class="text-[10px] font-bold text-[#0E7C7B] block">Semi-Monthly</span>
+            <strong id="modal-semi-amt" class="text-xs font-extrabold text-[#1D292A]">PHP 3,040.00</strong>
+          </button>
+          <button type="button" onclick="setPayPreset('monthly')" class="p-2.5 rounded-xl border border-rose-200 bg-rose-50/70 text-left">
+            <span class="text-[10px] font-bold text-[#C8102E] block">Monthly</span>
+            <strong id="modal-monthly-amt" class="text-xs font-extrabold text-[#1D292A]">PHP 6,080.00</strong>
+          </button>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-xs font-bold text-[#5F6D6E]">Amount (PHP)</label>
+            <span id="modal-rebate-note" class="hidden text-[11px] font-extrabold text-emerald-700">VYBE Reward: ₱50 + 1 Raffle Entry</span>
+          </div>
+          <input id="pay-amount-input" type="number" step="0.01" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base font-extrabold text-[#1D292A]" />
+        </div>
+
+        <button type="button" id="confirm-pay-btn" onclick="confirmCustomerPayment()" class="w-full py-3.5 rounded-xl bg-[#C8102E] hover:bg-red-800 text-white font-bold text-sm">
+          Confirm Payment
+        </button>
+      </div>
+
+      <!-- OTC DONE BUTTON -->
+      <div id="otc-close-section" class="hidden">
+        <button type="button" onclick="closePayModal()" class="w-full py-3 rounded-xl bg-[#0E7C7B] text-white font-extrabold text-xs">
+          Got It &bull; Close OTC Guide
+        </button>
+      </div>
     </div>
   </div>
 
   <!-- MODAL 2: EXISTING LOAN NOTICE BEFORE REDIRECTING TO BPI WEBSITE -->
-  <div id="apply-web-modal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-end justify-center">
-    <div class="bg-white w-full max-w-[430px] rounded-t-3xl p-5 space-y-4">
+  <div id="apply-web-modal" class="fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-50 hidden bg-black/60 flex items-end justify-center">
+    <div class="bg-white w-full rounded-t-3xl p-5 space-y-4">
       <div class="flex items-center justify-between">
         <div>
           <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-extrabold uppercase">Existing Loan Detected</span>
@@ -511,8 +580,8 @@
   </div>
 
   <!-- INBOX / NOTICES MODAL -->
-  <div id="inbox-modal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-end justify-center">
-    <div class="bg-white w-full max-w-[430px] rounded-t-3xl p-5 space-y-3">
+  <div id="inbox-modal" class="fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-50 hidden bg-black/60 flex items-end justify-center">
+    <div class="bg-white w-full rounded-t-3xl p-5 space-y-3">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-extrabold text-[#1D292A]">Account Notices &amp; Updates</h3>
         <button type="button" onclick="document.getElementById('inbox-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold text-sm">&times;</button>
@@ -591,6 +660,8 @@
         map[id] = {
           walletBalance: 88.00,
           rewardPoints: 36942,
+          raffleEntries: 0,
+          consecutiveCurrentMonths: 0,
           autoDebitEnabled: false,
           autoDebitFreq: 'semi',
           rebates: [],
@@ -599,6 +670,8 @@
         };
         localStorage.setItem(VYBE_STATE_KEY, JSON.stringify(map));
       }
+      if (typeof map[id].raffleEntries !== 'number') map[id].raffleEntries = 0;
+      if (typeof map[id].consecutiveCurrentMonths !== 'number') map[id].consecutiveCurrentMonths = 0;
       return map[id];
     }
 
@@ -617,7 +690,7 @@
         ? 'w-2 h-2 rounded-full bg-rose-500 shrink-0'
         : 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
       t.classList.remove('hidden');
-      setTimeout(() => t.classList.add('hidden'), 3400);
+      setTimeout(() => t.classList.add('hidden'), 3600);
     }
 
     function toggleBalancesVisibility() {
@@ -726,19 +799,43 @@
 
     function selectPaymentSource(source) {
       selectedPaySource = source;
-      const bpiBtn = document.getElementById('src-bpi-btn');
-      const vybeBtn = document.getElementById('src-vybe-btn');
-      const note = document.getElementById('modal-rebate-note');
+      const styles = {
+        bpi: { active: 'p-2.5 rounded-xl border-2 border-[#C8102E] bg-rose-50/50 text-left', idle: 'p-2.5 rounded-xl border border-slate-200 bg-white text-left' },
+        vybe: { active: 'p-2.5 rounded-xl border-2 border-[#E31C25] bg-rose-50/50 text-left', idle: 'p-2.5 rounded-xl border border-slate-200 bg-white text-left' },
+        gcash: { active: 'p-2.5 rounded-xl border-2 border-sky-600 bg-sky-50/60 text-left', idle: 'p-2.5 rounded-xl border border-slate-200 bg-white text-left' },
+        otc: { active: 'p-2.5 rounded-xl border-2 border-[#0E7C7B] bg-teal-50/60 text-left', idle: 'p-2.5 rounded-xl border border-slate-200 bg-white text-left' }
+      };
 
-      if (source === 'vybe') {
-        vybeBtn.className = 'p-2.5 rounded-xl border-2 border-[#E31C25] bg-rose-50/50 text-left';
-        bpiBtn.className = 'p-2.5 rounded-xl border border-slate-200 bg-white text-left';
-        note.classList.remove('hidden');
+      ['bpi', 'vybe', 'gcash', 'otc'].forEach(key => {
+        const btn = document.getElementById(`src-${key}-btn`);
+        btn.className = key === source ? styles[key].active : styles[key].idle;
+      });
+
+      document.getElementById('channel-panel-bpi').classList.toggle('hidden', source !== 'bpi');
+      document.getElementById('channel-panel-gcash').classList.toggle('hidden', source !== 'gcash');
+      document.getElementById('channel-panel-otc').classList.toggle('hidden', source !== 'otc');
+      document.getElementById('modal-rebate-note').classList.toggle('hidden', source !== 'vybe');
+
+      document.getElementById('digital-amount-section').classList.toggle('hidden', source === 'otc');
+      document.getElementById('otc-close-section').classList.toggle('hidden', source !== 'otc');
+
+      const confirmBtn = document.getElementById('confirm-pay-btn');
+      if (source === 'gcash') {
+        confirmBtn.textContent = 'Pay via GCash';
+        confirmBtn.className = 'w-full py-3.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm';
+      } else if (source === 'vybe') {
+        confirmBtn.textContent = 'Pay via VYBE eWallet';
+        confirmBtn.className = 'w-full py-3.5 rounded-xl bg-[#E31C25] hover:bg-red-700 text-white font-bold text-sm';
       } else {
-        bpiBtn.className = 'p-2.5 rounded-xl border-2 border-[#C8102E] bg-rose-50/50 text-left';
-        vybeBtn.className = 'p-2.5 rounded-xl border border-slate-200 bg-white text-left';
-        note.classList.add('hidden');
+        confirmBtn.textContent = 'Confirm BPI Account Debit';
+        confirmBtn.className = 'w-full py-3.5 rounded-xl bg-[#C8102E] hover:bg-red-800 text-white font-bold text-sm';
       }
+    }
+
+    function copyLoanAccountNumber() {
+      const acct = document.getElementById('otc-loan-acct-num').textContent;
+      if (navigator.clipboard) navigator.clipboard.writeText(acct);
+      showToast(`Copied Loan Account Number: ${acct}`);
     }
 
     function openPayModal() {
@@ -749,9 +846,15 @@
 
       document.getElementById('modal-cust-title').textContent = `${b.name} (${b.id})`;
       document.getElementById('modal-vybe-bal').textContent = `Bal: ${php(vState.walletBalance)}`;
+      document.getElementById('otc-loan-acct-num').textContent = b.id;
+      document.getElementById('otc-inline-acct').textContent = b.id;
       document.getElementById('modal-semi-amt').textContent = php(b.semiDue);
       document.getElementById('modal-monthly-amt').textContent = php(b.semiDue * 2);
       document.getElementById('pay-amount-input').value = b.semiDue.toFixed(2);
+      document.getElementById('modal-rebate-note').textContent = b.daysLate > 0
+        ? 'VYBE Reward: ₱200 + 5 Raffle Entries'
+        : 'VYBE Reward: ₱50 + 1 Raffle Entry';
+
       selectPaymentSource(selectedPaySource);
       document.getElementById('pay-modal').classList.remove('hidden');
     }
@@ -784,34 +887,63 @@
 
       const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
       let ref = 'BPI-APP-' + Math.floor(10000 + Math.random() * 89999);
-      let channelLabel = 'BPI Mobile App';
+      let channelLabel = `BPI Debit (${document.getElementById('bpi-debit-account-select').value})`;
       let rebateText = '';
 
-      if (selectedPaySource === 'vybe') {
+      if (selectedPaySource === 'gcash') {
+        ref = 'GCASH-BPI-' + Math.floor(10000 + Math.random() * 89999);
+        channelLabel = 'GCash Bills Pay (BPI Mobile)';
+      } else if (selectedPaySource === 'vybe') {
         const vState = getBorrowerVybeState(target.id);
         if (vState.walletBalance < amt) {
           showToast(`Insufficient VYBE eWallet balance (${php(vState.walletBalance)}). Top up in VYBE app first.`, true);
           return;
         }
-        const rebate = Math.round(amt * 0.01 * 100) / 100;
-        vState.walletBalance = Math.round((vState.walletBalance - amt + rebate) * 100) / 100;
-        vState.rewardPoints += Math.max(1, Math.round(amt / 20));
+
+        const clearsBalance = amt >= target.semiDue * 0.85;
+        let cashback = 0;
+        let raffleEntries = 1;
+        let stageName = 'Stay Current (Micro-Pay)';
+
+        if (target.daysLate > 0 && clearsBalance) {
+          cashback = 200;
+          raffleEntries = 5;
+          vState.consecutiveCurrentMonths = 1;
+          stageName = 'Past Due Recovered';
+        } else if (target.daysLate <= 0 && clearsBalance) {
+          vState.consecutiveCurrentMonths = (vState.consecutiveCurrentMonths || 0) + 1;
+          if (vState.consecutiveCurrentMonths % 3 === 0) {
+            cashback = 350;
+            raffleEntries = 11;
+            stageName = 'Sustained Current (3 Mos.)';
+          } else {
+            cashback = 50;
+            raffleEntries = 1;
+            stageName = 'Stay Current';
+          }
+        }
+
+        vState.walletBalance = Math.round((vState.walletBalance - amt + cashback) * 100) / 100;
+        vState.rewardPoints += Math.max(10, Math.round(amt / 15));
+        vState.raffleEntries = (vState.raffleEntries || 0) + raffleEntries;
         ref = 'VYBE-BPI-' + Math.floor(10000 + Math.random() * 89999);
         channelLabel = 'VYBE eWallet (via BPI App)';
-        rebateText = ` • +${php(rebate)} (1% VYBE cashback)`;
+        rebateText = ` • +${php(cashback)} + ${raffleEntries} raffle`;
 
         vState.rebates.unshift({
           ref,
           amountPaid: amt,
-          rebateAmount: rebate,
+          rebateAmount: cashback,
+          raffleEntries,
+          stageName,
           cadence: 'BPI App Pay',
           source: 'BPI Mobile → VYBE',
           time: nowTime
         });
         vState.notifications.unshift({
           type: 'success',
-          title: 'BPI Loan Paid via VYBE + 1% Cashback!',
-          body: `Paid ${php(amt)} for ${target.id}. Earned ${php(rebate)} (1% cashback rebate) in your VYBE eWallet.`,
+          title: `${stageName} Reward Unlocked!`,
+          body: `Paid ${php(amt)} for ${target.id}. Earned +${php(cashback)} cashback + ${raffleEntries} raffle entries in VYBE!`,
           time: nowTime
         });
         saveBorrowerVybeState(target.id, vState);
@@ -841,7 +973,7 @@
       localStorage.setItem(LOGS_KEY, JSON.stringify(logs));
 
       closePayModal();
-      showToast(`Paid ${php(amt)}${rebateText} • Ref: ${ref}`);
+      showToast(`Paid ${php(amt)} via ${channelLabel}${rebateText}`);
       renderCustomerApp();
     }
 
@@ -893,7 +1025,6 @@
       const paidPct = Math.min(100, Math.max(0, Math.round(((b.totalLoan - b.outstanding) / b.totalLoan) * 100)));
       document.getElementById('loan-progress-fill').style.width = `${paidPct}%`;
 
-      // Loan Detail & Progress View Population
       document.getElementById('journey-status-pill').textContent = state.statusBadge;
       document.getElementById('journey-status-pill').className = badgeEl.className;
       document.getElementById('journey-unit-title').textContent = b.unit;
@@ -913,7 +1044,7 @@
         {
           num: 2,
           title: 'Active Amortization',
-          desc: `Pay via BPI Deposit, Dealer OTC, or VYBE eWallet (with 1% cashback rebate & optional Auto-Debit). Paid ${paidPct}% of total contract.`,
+          desc: `Pay via BPI Deposit Debit, VYBE eWallet, GCash, or Over-the-Counter (OTC) at any BPI Branch. Paid ${paidPct}% of total contract.`,
           status: currentStage === 2 ? 'Current Stage' : 'Completed'
         },
         {
