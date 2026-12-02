@@ -93,7 +93,7 @@
         </button>
       </header>
 
-      <!-- Your Daily Updates Carousel (Matching Screenshot) -->
+      <!-- Your Daily Updates Carousel -->
       <section class="pl-5 mt-1">
         <div class="flex items-stretch gap-3 overflow-x-auto no-scrollbar pr-5 pb-1">
           <div class="shrink-0 w-[108px] flex flex-col justify-center">
@@ -116,7 +116,7 @@
         </div>
       </section>
 
-      <!-- Eye Privacy Toggle + Category Pills (Deposits | Investments | Cards | Loans | Track & Plan) -->
+      <!-- Eye Privacy Toggle + Category Pills -->
       <section class="px-5 mt-5 flex items-center gap-2.5">
         <button type="button" onclick="toggleBalancesVisibility()" class="w-9 h-9 rounded-full bg-[#EAEFEF] flex items-center justify-center text-[#1D292A] shrink-0" aria-label="Toggle balance visibility">
           <svg id="eye-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -145,14 +145,14 @@
         </div>
       </section>
 
-      <!-- PILL VIEW 1: LOANS (Active Motorcycle Loan + Repayment Schedule + Rate Reduction) -->
+      <!-- PILL VIEW 1: LOANS -->
       <section id="subview-loans" class="px-5 mt-5 space-y-3.5">
         <div class="flex items-center justify-between">
           <h2 class="text-[17px] font-extrabold text-[#1D292A]">Loans</h2>
           <span id="loan-status-badge" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">Current</span>
         </div>
 
-        <!-- BPI Auto / Motorcycle Loan Card (Styled like BPI Account Cards) -->
+        <!-- BPI Auto / Motorcycle Loan Card -->
         <div class="bpi-card p-4 space-y-3">
           <div class="flex items-start justify-between">
             <div>
@@ -181,13 +181,10 @@
             <div id="loan-progress-fill" class="h-full bg-[#C8102E] rounded-full" style="width: 28%"></div>
           </div>
 
-          <!-- Action Row -->
-          <div class="pt-1 grid grid-cols-2 gap-2">
-            <button type="button" onclick="openPayModal()" class="py-2.5 rounded-xl bg-[#C8102E] hover:bg-red-800 text-white text-xs font-bold transition-colors">
+          <!-- Single Pay Loan Button -->
+          <div class="pt-1">
+            <button type="button" onclick="openPayModal()" class="w-full py-2.5 rounded-xl bg-[#C8102E] hover:bg-red-800 text-white text-xs font-bold transition-colors">
               Pay Loan
-            </button>
-            <button type="button" onclick="openRateReductionModal()" id="btn-rr-modal" class="py-2.5 rounded-xl border border-slate-200 bg-[#F7F8F8] hover:bg-slate-100 text-[#1D292A] text-xs font-bold transition-colors">
-              Rate Reduction
             </button>
           </div>
         </div>
@@ -202,7 +199,7 @@
         </div>
       </section>
 
-      <!-- PILL VIEW 2: DEPOSITS (Exact Match to Screenshot: PAYROLL ACCOUNT & SAVINGS ACCOUNT) -->
+      <!-- PILL VIEW 2: DEPOSITS -->
       <section id="subview-deposits" class="hidden px-5 mt-5 space-y-3.5">
         <h2 class="text-[17px] font-extrabold text-[#1D292A]">Deposits</h2>
 
@@ -245,7 +242,7 @@
     </div>
 
     <!-- =============================================================== -->
-    <!-- TAB 2: MOVE MONEY (MATCHING SCREENSHOT)                         -->
+    <!-- TAB 2: MOVE MONEY                                               -->
     <!-- =============================================================== -->
     <div id="bpi-tab-move" class="hidden px-5 pt-5 space-y-3.5">
       <div class="flex items-center justify-between">
@@ -294,7 +291,7 @@
     </div>
 
     <!-- =============================================================== -->
-    <!-- TAB 3: PRODUCTS (MATCHING SCREENSHOT)                           -->
+    <!-- TAB 3: PRODUCTS                                                 -->
     <!-- =============================================================== -->
     <div id="bpi-tab-products" class="hidden px-5 pt-5 space-y-3">
       <h1 class="text-[22px] font-extrabold text-[#1D292A]">Products</h1>
@@ -326,7 +323,7 @@
     </div>
 
     <!-- =============================================================== -->
-    <!-- TAB 4: MORE (MATCHING SCREENSHOT)                               -->
+    <!-- TAB 4: MORE                                                     -->
     <!-- =============================================================== -->
     <div id="bpi-tab-more" class="hidden px-5 pt-5 space-y-5">
       <div class="flex items-center justify-between">
@@ -336,25 +333,21 @@
 
       <div class="space-y-2.5">
         <p class="text-xs font-extrabold text-[#1D292A]">Loan &amp; Account Services</p>
-        <div class="grid grid-cols-3 gap-2.5 text-center">
-          <button type="button" onclick="openRateReductionModal()" class="bpi-card p-3 flex flex-col items-center gap-1.5">
-            <div class="w-10 h-10 rounded-xl bg-teal-50 text-[#0E7C7B] flex items-center justify-center font-extrabold text-sm">%</div>
-            <span class="text-[11px] font-bold text-[#1D292A] leading-tight">Rate Reduction</span>
-          </button>
+        <div class="grid grid-cols-2 gap-2.5 text-center">
           <button type="button" onclick="openPayModal()" class="bpi-card p-3 flex flex-col items-center gap-1.5">
             <div class="w-10 h-10 rounded-xl bg-rose-50 text-[#C8102E] flex items-center justify-center font-extrabold text-sm">₱</div>
             <span class="text-[11px] font-bold text-[#1D292A] leading-tight">Pay Loan</span>
           </button>
           <button type="button" onclick="openInboxModal()" class="bpi-card p-3 flex flex-col items-center gap-1.5">
             <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-extrabold text-sm">&#9993;</div>
-            <span class="text-[11px] font-bold text-[#1D292A] leading-tight">Notices &amp; FDL</span>
+            <span class="text-[11px] font-bold text-[#1D292A] leading-tight">Notices &amp; Advisories</span>
           </button>
         </div>
       </div>
     </div>
 
     <!-- =============================================================== -->
-    <!-- BOTTOM NAVIGATION BAR WITH FLOATING RED QR BUTTON (EXACT MATCH) -->
+    <!-- BOTTOM NAVIGATION BAR WITH FLOATING RED QR BUTTON               -->
     <!-- =============================================================== -->
     <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white border-t border-slate-200 px-2 pt-2 pb-3 flex items-end justify-between z-40">
       <button type="button" onclick="switchMainNav('accounts')" id="nav-accounts" class="flex-1 flex flex-col items-center gap-1 text-[#C8102E] font-bold text-[11px]">
@@ -436,36 +429,6 @@
 
       <button type="button" onclick="confirmCustomerPayment()" class="w-full py-3.5 rounded-xl bg-[#C8102E] hover:bg-red-800 text-white font-bold text-sm">
         Confirm Payment
-      </button>
-    </div>
-  </div>
-
-  <!-- RATE REDUCTION MODAL -->
-  <div id="rr-modal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-end justify-center">
-    <div class="bg-white w-full max-w-[430px] rounded-t-3xl p-5 space-y-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <p class="text-[10px] font-bold uppercase tracking-wider text-[#0E7C7B]">Loan Repricing</p>
-          <h3 class="text-base font-extrabold text-[#1D292A]">Rate Reduction Request</h3>
-        </div>
-        <button type="button" onclick="document.getElementById('rr-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold text-sm">&times;</button>
-      </div>
-      <div class="p-3.5 rounded-xl bg-[#F7F8F8] text-xs space-y-1.5">
-        <div class="flex justify-between">
-          <span class="text-[#5F6D6E]">Filing Window:</span>
-          <strong>&ge; 1 Month Before Repricing</strong>
-        </div>
-        <div class="flex justify-between">
-          <span class="text-[#5F6D6E]">Processing Fee (Upon Approval):</span>
-          <strong class="text-[#C8102E]">PHP 3,500.00</strong>
-        </div>
-        <div class="flex justify-between">
-          <span class="text-[#5F6D6E]">Notification Channel:</span>
-          <strong>SMS Text Message</strong>
-        </div>
-      </div>
-      <button type="button" id="rr-confirm-btn" onclick="submitRateReduction()" class="w-full py-3.5 rounded-xl bg-[#0E7C7B] hover:bg-teal-800 text-white font-bold text-sm">
-        Submit Request
       </button>
     </div>
   </div>
@@ -596,39 +559,6 @@
       renderCustomerApp();
     }
 
-    function openRateReductionModal() {
-      const list = getSharedBorrowers();
-      const activeId = localStorage.getItem(ACTIVE_CUSTOMER_KEY) || list[0].id;
-      const b = list.find(item => item.id === activeId) || list[0];
-      const btn = document.getElementById('rr-confirm-btn');
-      if (b.rateReductionStatus && b.rateReductionStatus.includes('Approved')) {
-        btn.textContent = 'Approved (₱3,500 Fee Applied • SMS Sent)';
-        btn.disabled = true;
-        btn.className = 'w-full py-3.5 rounded-xl bg-slate-200 text-slate-600 font-bold text-sm cursor-not-allowed';
-      } else {
-        btn.textContent = 'Confirm Request (₱3,500 Fee Upon Approval)';
-        btn.disabled = false;
-        btn.className = 'w-full py-3.5 rounded-xl bg-[#0E7C7B] hover:bg-teal-800 text-white font-bold text-sm';
-      }
-      document.getElementById('rr-modal').classList.remove('hidden');
-    }
-
-    function submitRateReduction() {
-      const list = getSharedBorrowers();
-      const activeId = localStorage.getItem(ACTIVE_CUSTOMER_KEY) || list[0].id;
-      const target = list.find(b => b.id === activeId);
-      if (!target) return;
-
-      target.rateReductionStatus = 'Approved (₱3,500 Fee • SMS Sent)';
-      target.outstanding = Math.round((target.outstanding + 3500) * 100) / 100;
-      target.totalLoan = Math.round((target.totalLoan + 3500) * 100) / 100;
-      saveSharedBorrowers(list);
-
-      document.getElementById('rr-modal').classList.add('hidden');
-      showToast('Rate reduction approved! ₱3,500 processing fee posted & SMS sent.');
-      renderCustomerApp();
-    }
-
     function openInboxModal() {
       const list = getSharedBorrowers();
       const activeId = localStorage.getItem(ACTIVE_CUSTOMER_KEY) || list[0].id;
@@ -643,7 +573,7 @@
         </div>
         <div class="p-3.5 rounded-xl bg-[#F7F8F8] space-y-1">
           <p class="font-extrabold text-[#1D292A]">Rate Reduction Status</p>
-          <p class="text-[#5F6D6E]">${b.rateReductionStatus || 'Eligible (Must be requested ≥ 1 month before repricing; ₱3,500 fee once approved; SMS confirmation sent)'}</p>
+          <p class="text-[#5F6D6E]">${b.rateReductionStatus || 'Eligible'}</p>
         </div>
       `;
       document.getElementById('inbox-modal').classList.remove('hidden');
@@ -741,7 +671,6 @@
                 ? 'px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-800 text-[10px] font-extrabold'
                 : 'px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10px] font-extrabold'));
 
-      // Daily updates advisory reflects live account status
       const inboxDot = document.getElementById('inbox-dot');
       if (b.daysLate > 0) {
         inboxDot.classList.remove('hidden');

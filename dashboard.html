@@ -29,12 +29,6 @@
 </head>
 <body class="bg-[#F4F6F6] font-sans text-[#1D292A] antialiased min-h-screen">
 
-  <!-- Toast -->
-  <div id="toast" class="fixed top-4 right-4 z-50 hidden bg-[#1D292A] text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2">
-    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-    <span id="toast-msg">Updated</span>
-  </div>
-
   <!-- DEMO SWITCHER BAR -->
   <div class="bg-[#1D292A] text-white px-4 py-2 border-b border-slate-800">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -105,7 +99,7 @@
           <button type="button" onclick="resetFilters()" class="text-xs font-bold text-[#0E7C7B] hover:underline self-start sm:self-auto">Reset Filters</button>
         </div>
 
-        <!-- Search + 4 Filters Restored -->
+        <!-- Search + 4 Filters -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
           <input id="dash-search" type="text" oninput="renderDashboard()" placeholder="Search name, Loan ID, unit..." class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium" />
 
@@ -155,7 +149,6 @@
               <th class="p-3">Balance</th>
               <th class="p-3">Rate Reduction</th>
               <th class="p-3">Title / Redemption</th>
-              <th class="p-3 text-right">Actions</th>
             </tr>
           </thead>
           <tbody id="dash-table-body" class="divide-y divide-slate-100"></tbody>
@@ -191,18 +184,7 @@
       return JSON.parse(raw);
     }
 
-    function saveSharedBorrowers(list) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-    }
-
     const php = (n) => 'PHP ' + Number(n).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      document.getElementById('toast-msg').textContent = msg;
-      t.classList.remove('hidden');
-      setTimeout(() => t.classList.add('hidden'), 3200);
-    }
 
     function resetFilters() {
       document.getElementById('dash-search').value = '';
@@ -210,40 +192,6 @@
       document.getElementById('unit-filter').value = 'ALL';
       document.getElementById('dealer-filter').value = 'ALL';
       document.getElementById('type-filter').value = 'ALL';
-      renderDashboard();
-    }
-
-    function approveRateReduction(id) {
-      const list = getSharedBorrowers();
-      const b = list.find(item => item.id === id);
-      if (!b) return;
-      b.rateReductionStatus = 'Approved (₱3,500 Fee • SMS Sent)';
-      b.outstanding = Math.round((b.outstanding + 3500) * 100) / 100;
-      b.totalLoan = Math.round((b.totalLoan + 3500) * 100) / 100;
-      saveSharedBorrowers(list);
-      showToast(`Approved Rate Reduction for ${b.name} (+₱3,500 fee) & sent SMS notice.`);
-      renderDashboard();
-    }
-
-    function recordRedemptionOutcome(id, outcome) {
-      const list = getSharedBorrowers();
-      const b = list.find(item => item.id === id);
-      if (!b) return;
-
-      if (outcome === 'redeemed') {
-        b.foreclosureStatus = 'Cert. of Redemption Issued';
-        b.redemptionStatus = 'Redeemed (Cancel Annotation)';
-        b.daysLate = 0;
-        b.outstanding = 0;
-        b.risk = 'Redeemed';
-        showToast(`Issued Certificate of Redemption for ${b.name}.`);
-      } else {
-        b.foreclosureStatus = 'Consolidated to BPI';
-        b.redemptionStatus = 'Expired • Subject to Bidding';
-        b.risk = 'Consolidated (Bidding)';
-        showToast(`Ownership transferred to BPI for ${b.name} (subject to bidding).`);
-      }
-      saveSharedBorrowers(list);
       renderDashboard();
     }
 
@@ -325,13 +273,6 @@
             <td class="p-3">
               <p class="text-[11px] font-bold text-[#1D292A]">${b.foreclosureStatus || 'None'}</p>
               <p class="text-[10px] text-[#5F6D6E]">${b.daysLate > 90 ? b.redemptionStatus : policy.redemptionYears}</p>
-            </td>
-            <td class="p-3 text-right space-x-1 whitespace-nowrap">
-              ${!isApprovedRR ? `<button onclick="approveRateReduction('${b.id}')" class="px-2.5 py-1.5 rounded-lg bg-[#0E7C7B] text-white text-[10px] font-bold hover:bg-teal-800">Approve RR (₱3.5k+SMS)</button>` : ''}
-              ${b.daysLate > 90 ? `
-                <button onclick="recordRedemptionOutcome('${b.id}', 'redeemed')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-[10px] font-bold hover:bg-emerald-700">Cert. Redemption</button>
-                <button onclick="recordRedemptionOutcome('${b.id}', 'consolidate')" class="px-2.5 py-1.5 rounded-lg bg-[#C8102E] text-white text-[10px] font-bold hover:bg-red-800">Consolidate</button>
-              ` : ''}
             </td>
           </tr>
         `;
