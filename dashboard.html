@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BPI RLG Collections, Rate Reduction & Foreclosure Dashboard</title>
+  <title>BPI RLG Portfolio & Collections Dashboard</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -57,23 +57,11 @@
 
   <!-- HEADER -->
   <header class="bg-white border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-[#C8102E] text-white font-extrabold text-sm flex items-center justify-center">BPI</div>
-        <div>
-          <h1 class="text-lg font-extrabold text-[#1D292A]">RLG Collections, Rate Reduction &amp; Consolidation Monitor</h1>
-          <p class="text-xs text-[#5F6D6E]">1–60d H.O. Collections &bull; 61–90d Handling Unit (FDL / Field AL) &bull; 91–120d NPL &amp; RA 8791 Redemption</p>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <select id="tier-filter" onchange="renderDashboard()" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-[#1D292A]">
-          <option value="ALL">All Accounts (100)</option>
-          <option value="Current">Current (0 Days)</option>
-          <option value="1-60 Days">1–60 Days (℅ H.O. Collections)</option>
-          <option value="61-90 Days">61–90 Days (Handling Unit • FDL)</option>
-          <option value="91-120+ Days (NPL)">91–120+ Days (NPL / Foreclosure)</option>
-        </select>
+    <div class="max-w-7xl mx-auto px-4 py-4 flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-[#C8102E] text-white font-extrabold text-sm flex items-center justify-center">BPI</div>
+      <div>
+        <h1 class="text-lg font-extrabold text-[#1D292A]">RLG Portfolio, Collections &amp; Foreclosure Dashboard</h1>
+        <p class="text-xs text-[#5F6D6E]">Retail Lending Group &bull; Live Account Monitoring</p>
       </div>
     </div>
   </header>
@@ -85,72 +73,89 @@
       <div class="bg-white rounded-2xl border border-slate-200 p-4">
         <p class="text-[11px] font-bold uppercase tracking-wider text-[#5F6D6E]">Total Portfolio Balance</p>
         <p id="kpi-total-bal" class="text-xl font-extrabold text-[#1D292A] mt-1">PHP 0.00</p>
-        <p id="kpi-current-count" class="text-xs text-[#0E7C7B] font-semibold mt-1">0 Current Accounts</p>
+        <p id="kpi-current-count" class="text-xs text-[#0E7C7B] font-semibold mt-1">0 Current</p>
       </div>
 
       <div class="bg-white rounded-2xl border border-amber-200 p-4">
         <p class="text-[11px] font-bold uppercase tracking-wider text-amber-800">1–60 Days (℅ H.O. Collections)</p>
         <p id="kpi-60-count" class="text-xl font-extrabold text-amber-900 mt-1">0 Accounts</p>
-        <p class="text-xs text-[#5F6D6E] mt-1">Past-due notice issued</p>
+        <p id="kpi-60-bal" class="text-xs text-[#5F6D6E] mt-1">PHP 0.00</p>
       </div>
 
       <div class="bg-white rounded-2xl border border-orange-200 p-4">
         <p class="text-[11px] font-bold uppercase tracking-wider text-orange-800">61–90 Days (Handling Unit • FDL)</p>
         <p id="kpi-90-count" class="text-xl font-extrabold text-orange-900 mt-1">0 Accounts</p>
-        <p class="text-xs text-[#5F6D6E] mt-1">Returned to unit (e.g. Baguio LSR) • FDL &amp; Field AL</p>
+        <p id="kpi-90-bal" class="text-xs text-[#5F6D6E] mt-1">PHP 0.00</p>
       </div>
 
       <div class="bg-white rounded-2xl border border-rose-200 p-4">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-[#C8102E]">91–120+ Days (NPL &amp; Foreclosure)</p>
+        <p class="text-[11px] font-bold uppercase tracking-wider text-[#C8102E]">91–120+ Days (NPL / Foreclosure)</p>
         <p id="kpi-npl-count" class="text-xl font-extrabold text-[#C8102E] mt-1">0 Accounts</p>
-        <p class="text-xs text-[#5F6D6E] mt-1">5-day FDL window &rarr; Case &amp; Cert. of Sale</p>
+        <p id="kpi-npl-bal" class="text-xs text-[#5F6D6E] mt-1">PHP 0.00</p>
       </div>
     </section>
 
-    <!-- POLICY REFERENCE STRIP -->
-    <section class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-1">
-        <p class="font-extrabold text-[#0E7C7B] uppercase text-[11px]">Rate Reduction Policy</p>
-        <p class="text-[#5F6D6E]">&bull; Request must be made <strong>1 month before repricing</strong>.</p>
-        <p class="text-[#5F6D6E]">&bull; <strong>PHP 3,500 processing fee</strong> once approved.</p>
-        <p class="text-[#5F6D6E]">&bull; Client notified via <strong>SMS text message</strong> upon approval.</p>
-      </div>
-
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-1">
-        <p class="font-extrabold text-[#C8102E] uppercase text-[11px]">Redemption Period (Act No. 3135 &amp; Sec. 47, RA 8791)</p>
-        <p class="text-[#5F6D6E]">&bull; <strong>1 Year</strong> redemption period for <strong>Individual</strong> borrowers.</p>
-        <p class="text-[#5F6D6E]">&bull; <strong>1.5 Years</strong> redemption period for <strong>Corporate</strong> borrowers.</p>
-        <p class="text-[#5F6D6E]">&bull; Foreclosed title annotated with <strong>Certificate of Sale</strong>.</p>
-      </div>
-
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-1">
-        <p class="font-extrabold text-[#1D292A] uppercase text-[11px]">Consolidation &amp; Title Cancellation</p>
-        <p class="text-[#5F6D6E]">&bull; <strong>Unredeemed:</strong> Ownership transfers to BPI &rarr; subject to bidding.</p>
-        <p class="text-[#5F6D6E]">&bull; <strong>Redeemed:</strong> Bank issues <strong>Certificate of Redemption</strong>; client processes cancellation of Certificate of Sale annotation.</p>
-      </div>
-    </section>
-
-    <!-- BORROWER COLLECTIONS & LEGAL WORKFLOW TABLE -->
+    <!-- SEARCH & FILTER BAR + LEDGER TABLE -->
     <section class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
-      <div class="p-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div>
-          <h2 class="text-sm font-extrabold text-[#1D292A]">Portfolio Collections, Rate Reduction &amp; Foreclosure Ledger</h2>
-          <p class="text-xs text-[#5F6D6E]">Click action buttons to approve Rate Reduction (₱3,500 fee + SMS), issue FDL, or record Redemption/Consolidation</p>
+      <div class="p-4 border-b border-slate-200 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-extrabold text-[#1D292A]">Borrower Accounts (<span id="dash-visible-count">100</span>)</h2>
+          </div>
+          <button type="button" onclick="resetFilters()" class="text-xs font-bold text-[#0E7C7B] hover:underline self-start sm:self-auto">Reset Filters</button>
         </div>
-        <input id="dash-search" type="text" oninput="renderDashboard()" placeholder="Search borrower, Loan ID, Baguio LSR..." class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium w-full sm:w-64" />
+
+        <!-- Search + 4 Filters Restored -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+          <input id="dash-search" type="text" oninput="renderDashboard()" placeholder="Search name, Loan ID, unit..." class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium" />
+
+          <select id="tier-filter" onchange="renderDashboard()" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-[#1D292A]">
+            <option value="ALL">All Collection Tiers</option>
+            <option value="Current">Current (0 Days)</option>
+            <option value="1-60 Days">1–60 Days (H.O. Collections)</option>
+            <option value="61-90 Days">61–90 Days (Handling Unit • FDL)</option>
+            <option value="91-120+ Days (NPL)">91–120+ Days (NPL / Foreclosure)</option>
+          </select>
+
+          <select id="unit-filter" onchange="renderDashboard()" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-[#1D292A]">
+            <option value="ALL">All Handling Units</option>
+            <option value="Baguio LSR">Baguio LSR</option>
+            <option value="Makati">Makati</option>
+            <option value="Quezon City">Quezon City</option>
+            <option value="Taguig">Taguig</option>
+            <option value="Pasig">Pasig</option>
+            <option value="Caloocan">Caloocan</option>
+            <option value="Cebu">Cebu</option>
+            <option value="Davao">Davao</option>
+          </select>
+
+          <select id="dealer-filter" onchange="renderDashboard()" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-[#1D292A]">
+            <option value="ALL">All Partner Dealers</option>
+            <option value="Motortrade">Motortrade</option>
+            <option value="Wheeltek">Wheeltek</option>
+            <option value="Desmark">Desmark</option>
+            <option value="Motorcentral">Motorcentral</option>
+          </select>
+
+          <select id="type-filter" onchange="renderDashboard()" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-[#1D292A]">
+            <option value="ALL">All Client Types</option>
+            <option value="Individual">Individual (1-Yr Redemption)</option>
+            <option value="Corporate">Corporate (1.5-Yr Redemption)</option>
+          </select>
+        </div>
       </div>
 
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse text-xs">
           <thead>
             <tr class="bg-[#F4F6F6] border-b border-slate-200 text-[11px] uppercase tracking-wider text-[#5F6D6E]">
-              <th class="p-3">Account / Type</th>
-              <th class="p-3">Handling Unit</th>
-              <th class="p-3">Days Late &amp; Policy Tier</th>
+              <th class="p-3">Account</th>
+              <th class="p-3">Handling Unit / Dealer</th>
+              <th class="p-3">Status &amp; Aging</th>
               <th class="p-3">Balance</th>
               <th class="p-3">Rate Reduction</th>
-              <th class="p-3">Foreclosure / Redemption (RA 8791)</th>
-              <th class="p-3 text-right">RLG Actions</th>
+              <th class="p-3">Title / Redemption</th>
+              <th class="p-3 text-right">Actions</th>
             </tr>
           </thead>
           <tbody id="dash-table-body" class="divide-y divide-slate-100"></tbody>
@@ -169,12 +174,12 @@
         return { tier: 'Current', badge: 'Current', handler: 'Regular Servicing', redemptionYears };
       }
       if (daysLate <= 60) {
-        return { tier: '1-60 Days', badge: '1-60d • H.O. Collections', handler: '℅ H.O. Collections (Past-Due Notice)', redemptionYears };
+        return { tier: '1-60 Days', badge: '1-60d • H.O. Collections', handler: '℅ H.O. Collections', redemptionYears };
       }
       if (daysLate <= 90) {
-        return { tier: '61-90 Days', badge: '61-90d • Handling Unit (FDL)', handler: `${location} • FDL Issued${isAL ? ' (Field AL)' : ''}`, redemptionYears };
+        return { tier: '61-90 Days', badge: '61-90d • Handling Unit (FDL)', handler: `${location}${isAL ? ' (Field AL)' : ''}`, redemptionYears };
       }
-      return { tier: '91-120+ Days (NPL)', badge: '91-120d • NPL / Foreclosure', handler: `${location} • Legal / Cert. of Sale`, redemptionYears };
+      return { tier: '91-120+ Days (NPL)', badge: '91-120d • NPL / Foreclosure', handler: `${location} Legal`, redemptionYears };
     }
 
     function getSharedBorrowers() {
@@ -196,7 +201,16 @@
       const t = document.getElementById('toast');
       document.getElementById('toast-msg').textContent = msg;
       t.classList.remove('hidden');
-      setTimeout(() => t.classList.add('hidden'), 3400);
+      setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    function resetFilters() {
+      document.getElementById('dash-search').value = '';
+      document.getElementById('tier-filter').value = 'ALL';
+      document.getElementById('unit-filter').value = 'ALL';
+      document.getElementById('dealer-filter').value = 'ALL';
+      document.getElementById('type-filter').value = 'ALL';
+      renderDashboard();
     }
 
     function approveRateReduction(id) {
@@ -206,7 +220,6 @@
       b.rateReductionStatus = 'Approved (₱3,500 Fee • SMS Sent)';
       b.outstanding = Math.round((b.outstanding + 3500) * 100) / 100;
       b.totalLoan = Math.round((b.totalLoan + 3500) * 100) / 100;
-      b.notes = 'Rate reduction approved (≥1 mo. prior to repricing). ₱3,500 fee charged; SMS sent to client.';
       saveSharedBorrowers(list);
       showToast(`Approved Rate Reduction for ${b.name} (+₱3,500 fee) & sent SMS notice.`);
       renderDashboard();
@@ -219,18 +232,16 @@
 
       if (outcome === 'redeemed') {
         b.foreclosureStatus = 'Cert. of Redemption Issued';
-        b.redemptionStatus = 'Redeemed • Cancel Cert. of Sale Annotation';
+        b.redemptionStatus = 'Redeemed (Cancel Annotation)';
         b.daysLate = 0;
         b.outstanding = 0;
         b.risk = 'Redeemed';
-        b.notes = 'Client redeemed within prescribed period. Certificate of Redemption issued for cancellation of Certificate of Sale annotation.';
         showToast(`Issued Certificate of Redemption for ${b.name}.`);
       } else {
-        b.foreclosureStatus = 'Ownership Consolidated to BPI';
+        b.foreclosureStatus = 'Consolidated to BPI';
         b.redemptionStatus = 'Expired • Subject to Bidding';
         b.risk = 'Consolidated (Bidding)';
-        b.notes = 'Client failed to redeem within prescribed period. Ownership transferred to BPI; property subject to public bidding.';
-        showToast(`Consolidated ${b.name} property to BPI for public bidding.`);
+        showToast(`Ownership transferred to BPI for ${b.name} (subject to bidding).`);
       }
       saveSharedBorrowers(list);
       renderDashboard();
@@ -247,38 +258,49 @@
       const list = getSharedBorrowers();
       if (!list.length) return;
 
-      let totalBal = 0;
-      let currentCnt = 0;
-      let tier60Cnt = 0;
-      let tier90Cnt = 0;
-      let nplCnt = 0;
+      let totalBal = 0, currentCnt = 0;
+      let tier60Cnt = 0, tier60Bal = 0;
+      let tier90Cnt = 0, tier90Bal = 0;
+      let nplCnt = 0, nplBal = 0;
 
       list.forEach(b => {
-        totalBal += Number(b.outstanding);
+        const bal = Number(b.outstanding);
+        totalBal += bal;
         if (b.daysLate <= 0) currentCnt++;
-        else if (b.daysLate <= 60) tier60Cnt++;
-        else if (b.daysLate <= 90) tier90Cnt++;
-        else nplCnt++;
+        else if (b.daysLate <= 60) { tier60Cnt++; tier60Bal += bal; }
+        else if (b.daysLate <= 90) { tier90Cnt++; tier90Bal += bal; }
+        else { nplCnt++; nplBal += bal; }
       });
 
       document.getElementById('kpi-total-bal').textContent = php(totalBal);
       document.getElementById('kpi-current-count').textContent = `${currentCnt} Current Accounts`;
       document.getElementById('kpi-60-count').textContent = `${tier60Cnt} Accounts`;
+      document.getElementById('kpi-60-bal').textContent = php(tier60Bal);
       document.getElementById('kpi-90-count').textContent = `${tier90Cnt} Accounts`;
+      document.getElementById('kpi-90-bal').textContent = php(tier90Bal);
       document.getElementById('kpi-npl-count').textContent = `${nplCnt} Accounts`;
+      document.getElementById('kpi-npl-bal').textContent = php(nplBal);
 
       const tierFilter = document.getElementById('tier-filter').value;
+      const unitFilter = document.getElementById('unit-filter').value;
+      const dealerFilter = document.getElementById('dealer-filter').value;
+      const typeFilter = document.getElementById('type-filter').value;
       const q = document.getElementById('dash-search').value.trim().toLowerCase();
 
       const filtered = list.filter(b => {
         const policy = classifyCollectionPolicy(b.daysLate, b.location, b.isAL, b.clientType);
         const matchTier = tierFilter === 'ALL' || policy.tier === tierFilter;
-        const matchQ = !q || b.name.toLowerCase().includes(q) || b.id.toLowerCase().includes(q) || b.location.toLowerCase().includes(q);
-        return matchTier && matchQ;
+        const matchUnit = unitFilter === 'ALL' || b.location === unitFilter;
+        const matchDealer = dealerFilter === 'ALL' || b.dealer === dealerFilter;
+        const matchType = typeFilter === 'ALL' || b.clientType === typeFilter;
+        const matchQ = !q || b.name.toLowerCase().includes(q) || b.id.toLowerCase().includes(q) || b.location.toLowerCase().includes(q) || b.unit.toLowerCase().includes(q);
+        return matchTier && matchUnit && matchDealer && matchType && matchQ;
       });
 
+      document.getElementById('dash-visible-count').textContent = filtered.length;
+
       const tbody = document.getElementById('dash-table-body');
-      tbody.innerHTML = filtered.slice(0, 50).map(b => {
+      tbody.innerHTML = filtered.map(b => {
         const policy = classifyCollectionPolicy(b.daysLate, b.location, b.isAL, b.clientType);
         const isApprovedRR = b.rateReductionStatus && b.rateReductionStatus.includes('Approved');
 
@@ -290,25 +312,25 @@
             </td>
             <td class="p-3">
               <p class="font-bold text-[#1D292A]">${policy.handler}</p>
-              <p class="text-[11px] text-[#5F6D6E]">${b.dealer}</p>
+              <p class="text-[11px] text-[#5F6D6E]">${b.dealer} &bull; ${b.unit}</p>
             </td>
             <td class="p-3">
               <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${badgeClass(b.daysLate)}">${policy.badge}</span>
-              <p class="text-[11px] text-[#5F6D6E] mt-1">${b.daysLate > 0 ? b.daysLate + ' days past due' : '0 days past due'}</p>
+              <p class="text-[11px] text-[#5F6D6E] mt-1">${b.daysLate}d past due</p>
             </td>
             <td class="p-3 font-extrabold text-[#1D292A]">${php(b.outstanding)}</td>
             <td class="p-3">
-              <span class="text-[11px] font-semibold ${isApprovedRR ? 'text-[#0E7C7B]' : 'text-[#5F6D6E]'}">${b.rateReductionStatus || 'Eligible (≥1 Mo. Prior)'}</span>
+              <span class="text-[11px] font-semibold ${isApprovedRR ? 'text-[#0E7C7B]' : 'text-[#5F6D6E]'}">${b.rateReductionStatus || 'Eligible'}</span>
             </td>
             <td class="p-3">
               <p class="text-[11px] font-bold text-[#1D292A]">${b.foreclosureStatus || 'None'}</p>
-              <p class="text-[10px] text-[#5F6D6E]">${b.daysLate > 90 ? b.redemptionStatus : 'Redemption: ' + policy.redemptionYears}</p>
+              <p class="text-[10px] text-[#5F6D6E]">${b.daysLate > 90 ? b.redemptionStatus : policy.redemptionYears}</p>
             </td>
             <td class="p-3 text-right space-x-1 whitespace-nowrap">
               ${!isApprovedRR ? `<button onclick="approveRateReduction('${b.id}')" class="px-2.5 py-1.5 rounded-lg bg-[#0E7C7B] text-white text-[10px] font-bold hover:bg-teal-800">Approve RR (₱3.5k+SMS)</button>` : ''}
               ${b.daysLate > 90 ? `
-                <button onclick="recordRedemptionOutcome('${b.id}', 'redeemed')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-[10px] font-bold hover:bg-emerald-700">Issue Cert. Redemption</button>
-                <button onclick="recordRedemptionOutcome('${b.id}', 'consolidate')" class="px-2.5 py-1.5 rounded-lg bg-[#C8102E] text-white text-[10px] font-bold hover:bg-red-800">Consolidate &amp; Bid</button>
+                <button onclick="recordRedemptionOutcome('${b.id}', 'redeemed')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-[10px] font-bold hover:bg-emerald-700">Cert. Redemption</button>
+                <button onclick="recordRedemptionOutcome('${b.id}', 'consolidate')" class="px-2.5 py-1.5 rounded-lg bg-[#C8102E] text-white text-[10px] font-bold hover:bg-red-800">Consolidate</button>
               ` : ''}
             </td>
           </tr>

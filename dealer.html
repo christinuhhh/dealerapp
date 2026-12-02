@@ -19,8 +19,7 @@
               dark: '#1D292A',
               muted: '#5F6D6E',
               teal: '#0E7C7B',
-              bg: '#F4F6F6',
-              pill: '#324143'
+              bg: '#F4F6F6'
             }
           }
         }
@@ -91,37 +90,51 @@
       </select>
     </header>
 
-    <!-- =============================================================== -->
-    <!-- TAB 1: OTC PAYMENT DESK (DAILY, SEMI-MONTHLY, MONTHLY & CUSTOM) -->
-    <!-- =============================================================== -->
+    <!-- TAB 1: OTC PAYMENT DESK -->
     <div id="dtab-otc" class="px-5 space-y-4">
-      <!-- Borrower Search & Selector -->
-      <div class="bpi-surface p-4 space-y-3">
+      <!-- Borrower Search & Filters -->
+      <div class="bpi-surface p-4 space-y-2.5">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-extrabold text-[#1D292A]">1. Select Borrower Account</h2>
           <span id="dealer-count-badge" class="text-[11px] font-bold text-[#0E7C7B]">100 accounts</span>
         </div>
 
-        <input id="dealer-search" type="text" oninput="filterDealerList()" placeholder="Search borrower, Loan ID, Baguio/city, or NPL..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium" />
+        <input id="dealer-search" type="text" oninput="filterDealerList()" placeholder="Search borrower name, Loan ID, unit, or city..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium" />
+
+        <!-- Status & Unit Filters Restored -->
+        <div class="grid grid-cols-2 gap-2">
+          <select id="dealer-status-filter" onchange="filterDealerList()" class="rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-[11px] font-bold text-[#1D292A]">
+            <option value="ALL">All Statuses</option>
+            <option value="Current">Current (0d)</option>
+            <option value="1-60 Days">1–60d (H.O. Collections)</option>
+            <option value="61-90 Days">61–90d (Handling Unit / FDL)</option>
+            <option value="91-120+ Days (NPL)">91–120d (NPL / Foreclosure)</option>
+          </select>
+          <select id="dealer-city-filter" onchange="filterDealerList()" class="rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-[11px] font-bold text-[#1D292A]">
+            <option value="ALL">All Units / Cities</option>
+            <option value="Baguio LSR">Baguio LSR</option>
+            <option value="Makati">Makati</option>
+            <option value="Quezon City">Quezon City</option>
+            <option value="Taguig">Taguig</option>
+            <option value="Pasig">Pasig</option>
+            <option value="Caloocan">Caloocan</option>
+            <option value="Cebu">Cebu</option>
+            <option value="Davao">Davao</option>
+          </select>
+        </div>
 
         <div id="dealer-borrower-list" class="max-h-56 overflow-y-auto space-y-2 pr-1"></div>
       </div>
 
-      <!-- Record Daily / Semi-Monthly / Monthly OTC Payment Form -->
+      <!-- Record OTC Payment Form -->
       <form onsubmit="submitDealerPayment(event)" class="bpi-surface p-4 space-y-3">
         <div class="flex items-start justify-between gap-2">
           <div>
             <p class="text-[10px] font-bold uppercase tracking-wider text-[#0E7C7B]">2. Record Over-The-Counter Payment</p>
             <h3 id="otc-selected-name" class="text-base font-extrabold text-[#1D292A]">Carlo Mendoza</h3>
-            <p id="otc-handling-meta" class="text-[11px] text-[#5F6D6E] mt-0.5">Current • Up-to-date on semi-monthly cutoffs</p>
+            <p id="otc-handling-meta" class="text-[11px] text-[#5F6D6E]">Individual &bull; Baguio LSR</p>
           </div>
           <span id="otc-risk-pill" class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold shrink-0">Current</span>
-        </div>
-
-        <!-- Collection Stage & Legal/Redemption Banner (Shown when past due) -->
-        <div id="otc-policy-alert" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-[11px] text-rose-900 space-y-1">
-          <p id="otc-policy-title" class="font-extrabold text-[#C8102E]"></p>
-          <p id="otc-policy-desc" class="leading-snug"></p>
         </div>
 
         <div class="p-3 rounded-xl bg-[#F4F6F6] grid grid-cols-3 gap-2 text-xs">
@@ -139,7 +152,7 @@
           </div>
         </div>
 
-        <!-- Quick Presets: Small Daily (₱250, ₱500, ₱1,000), Semi-Monthly & Monthly -->
+        <!-- Quick Presets -->
         <div class="space-y-1.5">
           <p class="text-[10px] font-bold uppercase tracking-wider text-[#5F6D6E]">Quick Select: Daily, Semi-Monthly, or Monthly</p>
           <div class="grid grid-cols-3 gap-1.5">
@@ -186,9 +199,7 @@
       </div>
     </div>
 
-    <!-- =============================================================== -->
-    <!-- TAB 2: NEW LOAN APPLICATION & QUICK ESTIMATOR                   -->
-    <!-- =============================================================== -->
+    <!-- TAB 2: NEW LOAN APPLICATION -->
     <div id="dtab-apply" class="hidden px-5 space-y-4">
       <form onsubmit="submitNewLoanApplication(event)" class="bpi-surface p-4 space-y-3">
         <div>
@@ -202,10 +213,10 @@
             <input id="new-name" type="text" required placeholder="e.g., Marco Reyes" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-[#5F6D6E] mb-1">Account Type</label>
+            <label class="block text-[11px] font-bold text-[#5F6D6E] mb-1">Client Type</label>
             <select id="new-client-type" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold">
-              <option value="Individual">Individual (1-Yr Redemption)</option>
-              <option value="Corporate">Corporate (1.5-Yr Redemption)</option>
+              <option value="Individual">Individual</option>
+              <option value="Corporate">Corporate</option>
             </select>
           </div>
         </div>
@@ -241,10 +252,10 @@
             <input id="new-income" type="number" required value="25000" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-[#5F6D6E] mb-1">Account Tag</label>
+            <label class="block text-[11px] font-bold text-[#5F6D6E] mb-1">Loan Classification</label>
             <select id="new-al" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold">
-              <option value="false">Standard Auto/MC Loan</option>
-              <option value="true">Auto Loan (AL - Field if 61-90d)</option>
+              <option value="true">AL (Auto / Motorcycle)</option>
+              <option value="false">Standard Loan</option>
             </select>
           </div>
         </div>
@@ -321,41 +332,17 @@
     const ACTIVE_CUSTOMER_KEY = 'bpi_rlg_active_customer_id_v3';
 
     function classifyCollectionPolicy(daysLate, location, isAL = true, clientType = 'Individual') {
-      const redemptionYears = clientType === 'Corporate' ? '1.5 years (Corporate)' : '1 year (Individual)';
+      const redemptionYears = clientType === 'Corporate' ? '1.5 Years' : '1 Year';
       if (daysLate <= 0) {
-        return {
-          tier: 'Current',
-          badge: 'Current',
-          handler: 'Regular Servicing',
-          action: 'Up-to-date on semi-monthly cutoffs.',
-          redemptionYears
-        };
+        return { tier: 'Current', badge: 'Current', handler: 'Regular Servicing', redemptionYears };
       }
       if (daysLate <= 60) {
-        return {
-          tier: '1-60 Days',
-          badge: '1-60d • H.O. Collections',
-          handler: '℅ H.O. Collections',
-          action: `${daysLate}d past due: ℅ H.O. Collections — Past-due notice issued to client.`,
-          redemptionYears
-        };
+        return { tier: '1-60 Days', badge: '1-60d • H.O. Collections', handler: '℅ H.O. Collections', redemptionYears };
       }
       if (daysLate <= 90) {
-        return {
-          tier: '61-90 Days',
-          badge: '61-90d • Handling Unit (FDL)',
-          handler: `Handling Unit (${location})`,
-          action: `${daysLate}d past due: Returned to ${location}; Final Demand Letter (FDL) issued${isAL ? ' • Field visit (AL)' : ''}.`,
-          redemptionYears
-        };
+        return { tier: '61-90 Days', badge: '61-90d • Handling Unit (FDL)', handler: `${location}${isAL ? ' (Field AL)' : ''}`, redemptionYears };
       }
-      return {
-        tier: '91-120+ Days (NPL)',
-        badge: '91-120d • NPL / Foreclosure',
-        handler: `Legal / Foreclosure (${location})`,
-        action: `${daysLate}d past due: Tagged as NPL. No FDL reply within 5 days → Legal case filed & property subject to foreclosure (Certificate of Sale annotation; ${redemptionYears} redemption under Act 3135 & Sec. 47 RA 8791).`,
-        redemptionYears
-      };
+      return { tier: '91-120+ Days (NPL)', badge: '91-120d • NPL / Foreclosure', handler: `${location} Legal`, redemptionYears };
     }
 
     function generateInitial100Borrowers() {
@@ -413,11 +400,9 @@
           handler: policy.handler,
           outstanding,
           totalLoan,
-          notes: policy.action,
-          rateReductionStatus: i % 12 === 0 ? 'Approved (₱3,500 Fee Paid • SMS Sent)' : 'Eligible (Request ≥1 Mo. Before Repricing)',
-          fdlReplied: daysLate > 90 ? false : true,
-          foreclosureStatus: daysLate > 90 ? 'Certificate of Sale Annotated' : 'None',
-          redemptionStatus: daysLate > 90 ? `In Redemption (${policy.redemptionYears})` : 'N/A'
+          rateReductionStatus: i % 12 === 0 ? 'Approved (₱3,500 Fee • SMS Sent)' : 'Eligible',
+          foreclosureStatus: daysLate > 90 ? 'Cert. of Sale Annotated' : 'None',
+          redemptionStatus: daysLate > 90 ? `${policy.redemptionYears} Redemption` : 'N/A'
         });
       }
       return list;
@@ -447,7 +432,7 @@
       const t = document.getElementById('toast');
       document.getElementById('toast-msg').textContent = msg;
       t.classList.remove('hidden');
-      setTimeout(() => t.classList.add('hidden'), 3400);
+      setTimeout(() => t.classList.add('hidden'), 3200);
     }
 
     function switchDealerTab(tab) {
@@ -482,11 +467,9 @@
       const activeId = localStorage.getItem(ACTIVE_CUSTOMER_KEY) || 'LN-2026-9001';
       const b = getSharedBorrowers().find(item => item.id === activeId);
       if (!b) return;
-      if (mode === 'monthly') {
-        document.getElementById('otc-amount').value = (Math.round(b.semiDue * 2 * 100) / 100).toFixed(2);
-      } else {
-        document.getElementById('otc-amount').value = Number(b.semiDue).toFixed(2);
-      }
+      document.getElementById('otc-amount').value = mode === 'monthly'
+        ? (Math.round(b.semiDue * 2 * 100) / 100).toFixed(2)
+        : Number(b.semiDue).toFixed(2);
     }
 
     function filterDealerList() {
@@ -512,14 +495,13 @@
       target.outstanding = Math.max(0, Math.round((target.outstanding - amt) * 100) / 100);
       if (amt >= target.semiDue * 0.85) {
         target.daysLate = 0;
-        const resetPolicy = classifyCollectionPolicy(0, target.location, target.isAL, target.clientType);
-        target.risk = resetPolicy.badge;
-        target.collectionTier = resetPolicy.tier;
-        target.handler = resetPolicy.handler;
+        const reset = classifyCollectionPolicy(0, target.location, target.isAL, target.clientType);
+        target.risk = reset.badge;
+        target.collectionTier = reset.tier;
+        target.handler = reset.handler;
         target.foreclosureStatus = 'None';
         target.redemptionStatus = 'N/A';
       }
-      target.notes = `Dealer OTC (${cadenceTag}) ${php(amt)} at ${target.dealer} (${ref})`;
       saveSharedBorrowers(list);
 
       const logs = getSharedLogs();
@@ -578,7 +560,7 @@
 
       const list = getSharedBorrowers();
       const newId = `LN-2026-${9001 + list.length}`;
-      const newBorrower = {
+      list.unshift({
         id: newId,
         name,
         clientType,
@@ -597,19 +579,16 @@
         handler: policy.handler,
         outstanding: totalLoan,
         totalLoan,
-        notes: 'New loan originated via Dealer Partner App.',
-        rateReductionStatus: 'Eligible (Request ≥1 Mo. Before Repricing)',
-        fdlReplied: true,
+        rateReductionStatus: 'Eligible',
         foreclosureStatus: 'None',
         redemptionStatus: 'N/A'
-      };
+      });
 
-      list.unshift(newBorrower);
       saveSharedBorrowers(list);
       localStorage.setItem(ACTIVE_CUSTOMER_KEY, newId);
 
       document.getElementById('new-name').value = '';
-      showToast(`Created ${newId} for ${name} & synced to Customer App!`);
+      showToast(`Created ${newId} for ${name}!`);
       switchDealerTab('otc');
       renderDealerApp();
     }
@@ -630,20 +609,25 @@
       }
 
       const branch = document.getElementById('dealer-branch-select').value;
+      const statusFilter = document.getElementById('dealer-status-filter').value;
+      const cityFilter = document.getElementById('dealer-city-filter').value;
       const q = document.getElementById('dealer-search').value.trim().toLowerCase();
 
       const filtered = list.filter(b => {
+        const policy = classifyCollectionPolicy(b.daysLate, b.location, b.isAL, b.clientType);
         const matchBranch = branch === 'ALL' || b.dealer === branch;
-        const matchQ = !q || b.name.toLowerCase().includes(q) || b.id.toLowerCase().includes(q) || b.location.toLowerCase().includes(q) || b.risk.toLowerCase().includes(q);
-        return matchBranch && matchQ;
+        const matchStatus = statusFilter === 'ALL' || policy.tier === statusFilter;
+        const matchCity = cityFilter === 'ALL' || b.location === cityFilter;
+        const matchQ = !q || b.name.toLowerCase().includes(q) || b.id.toLowerCase().includes(q) || b.location.toLowerCase().includes(q) || b.unit.toLowerCase().includes(q);
+        return matchBranch && matchStatus && matchCity && matchQ;
       });
 
       document.getElementById('dealer-count-badge').textContent = `${filtered.length} accounts`;
 
       const listEl = document.getElementById('dealer-borrower-list');
-      listEl.innerHTML = filtered.slice(0, 40).map(b => {
+      listEl.innerHTML = filtered.map(b => {
         const isSel = b.id === active.id;
-        const badgeCls = badgeStyleForDays(b.daysLate);
+        const policy = classifyCollectionPolicy(b.daysLate, b.location, b.isAL, b.clientType);
         return `
           <div onclick="selectActiveBorrower('${b.id}')" class="p-3 rounded-xl border ${isSel ? 'border-[#C8102E] bg-rose-50/40' : 'border-slate-200 bg-[#F4F6F6]'} cursor-pointer flex items-center justify-between gap-2">
             <div>
@@ -651,20 +635,19 @@
                 <span class="text-xs font-extrabold text-[#1D292A]">${b.name}</span>
                 <span class="text-[10px] font-mono text-[#5F6D6E]">${b.id}</span>
               </div>
-              <p class="text-[11px] text-[#5F6D6E] mt-0.5">${b.dealer} • ${b.location} • ${b.clientType}</p>
+              <p class="text-[11px] text-[#5F6D6E] mt-0.5">${b.dealer} &bull; ${b.location} &bull; ${b.unit}</p>
             </div>
             <div class="text-right shrink-0">
-              <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold ${badgeCls}">${b.risk}</span>
+              <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold ${badgeStyleForDays(b.daysLate)}">${policy.badge}</span>
               <p class="text-xs font-extrabold text-[#1D292A] mt-1">${php(b.outstanding)}</p>
             </div>
           </div>
         `;
       }).join('');
 
-      const policy = classifyCollectionPolicy(active.daysLate, active.location, active.isAL, active.clientType);
-
+      const activePolicy = classifyCollectionPolicy(active.daysLate, active.location, active.isAL, active.clientType);
       document.getElementById('otc-selected-name').textContent = `${active.name} (${active.id})`;
-      document.getElementById('otc-handling-meta').textContent = `${active.clientType} • Handler: ${policy.handler}`;
+      document.getElementById('otc-handling-meta').textContent = `${active.clientType} • ${activePolicy.handler}`;
       document.getElementById('otc-semi-due').textContent = php(active.semiDue);
       document.getElementById('otc-monthly-due').textContent = php(active.semiDue * 2);
       document.getElementById('otc-remaining').textContent = php(active.outstanding);
@@ -672,33 +655,22 @@
       document.getElementById('btn-monthly-label').textContent = php(active.semiDue * 2);
 
       const pill = document.getElementById('otc-risk-pill');
-      pill.textContent = policy.badge;
+      pill.textContent = activePolicy.badge;
       pill.className = `px-2.5 py-1 rounded-full text-[10px] font-extrabold shrink-0 ${badgeStyleForDays(active.daysLate)}`;
-
-      const alertBox = document.getElementById('otc-policy-alert');
-      if (active.daysLate > 0) {
-        alertBox.classList.remove('hidden');
-        document.getElementById('otc-policy-title').textContent = `${policy.tier} (${active.daysLate} Days Past Due) — ${policy.handler}`;
-        document.getElementById('otc-policy-desc').textContent = policy.action;
-      } else {
-        alertBox.classList.add('hidden');
-      }
 
       const logs = getSharedLogs().slice(0, 6);
       const feedEl = document.getElementById('dealer-receipts-feed');
-      if (logs.length === 0) {
-        feedEl.innerHTML = '<p class="text-[#5F6D6E]">No payments posted yet.</p>';
-      } else {
-        feedEl.innerHTML = logs.map(l => `
-          <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#F4F6F6]">
-            <div>
-              <p class="font-bold text-[#1D292A]">${l.buyer} <span class="font-mono text-[10px] text-[#5F6D6E]">(${l.ref})</span></p>
-              <p class="text-[10px] text-[#5F6D6E]">${l.dealer} &bull; ${l.time}</p>
+      feedEl.innerHTML = logs.length
+        ? logs.map(l => `
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#F4F6F6]">
+              <div>
+                <p class="font-bold text-[#1D292A]">${l.buyer} <span class="font-mono text-[10px] text-[#5F6D6E]">(${l.ref})</span></p>
+                <p class="text-[10px] text-[#5F6D6E]">${l.dealer} &bull; ${l.time}</p>
+              </div>
+              <strong class="text-[#0E7C7B]">${php(l.amount)}</strong>
             </div>
-            <strong class="text-[#0E7C7B]">${php(l.amount)}</strong>
-          </div>
-        `).join('');
-      }
+          `).join('')
+        : '<p class="text-[#5F6D6E]">No payments posted yet.</p>';
     }
 
     window.addEventListener('storage', (e) => {
