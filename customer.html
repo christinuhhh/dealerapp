@@ -1010,619 +1010,120 @@
   <!-- SYNCED PORTFOLIO & CUSTOMER JAVASCRIPT (PRESERVES ORIGINAL UI)  -->
   <!-- =============================================================== -->
   <script>
-    const STORAGE_KEY = 'bpi_rlg_shared_borrowers_v3';
-    const LOGS_KEY = 'bpi_rlg_shared_payments_v3';
-    const ACTIVE_CUSTOMER_KEY = 'bpi_rlg_active_customer_id_v3';
-    const CUSTOMER_META_KEY = 'bpi_mc_customer_meta_v3';
-    const VYBE_STATE_KEY = 'bpi_vybe_wallet_state_v3';
+const STORAGE_KEY = 'bpi_rlg_shared_borrowers_v3';
+const LOGS_KEY = 'bpi_rlg_shared_payments_v3';
+const ACTIVE_CUSTOMER_KEY = 'bpi_rlg_active_customer_id_v3';
 
-    const STANDARD_BORROWERS_SEED = [
-      { id: 'LN-2026-9001', name: 'Carlo Mendoza', clientType: 'Individual', unit: 'Yamaha NMAX 155 ABS', dealer: 'Motortrade', location: 'Makati', srp: 151900, dpPct: 20, totalLoan: 145920, semiDue: 3040, outstanding: 108810, daysLate: 0, isAL: false, currentStreakMonths: 2, inRetainPhase: false, goodMonthsTotal: 5 },
-      { id: 'LN-2026-9002', name: 'Bianca Reyes', clientType: 'Individual', unit: 'Honda PCX 160 ABS', dealer: 'Wheeltek', location: 'Quezon City', srp: 149900, dpPct: 20, totalLoan: 144000, semiDue: 3000, outstanding: 126000, daysLate: 22, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 2 },
-      { id: 'LN-2026-9003', name: 'Jerome Villanueva', clientType: 'Individual', unit: 'Yamaha Aerox 155 S', dealer: 'Sumisho Motor', location: 'Makati', srp: 145000, dpPct: 15, totalLoan: 147840, semiDue: 3080, outstanding: 73920, daysLate: 45, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 4 },
-      { id: 'LN-2026-9004', name: 'Dante Soriano', clientType: 'Individual', unit: 'Honda ADV 160', dealer: 'Motortrade', location: 'Pasig', srp: 166900, dpPct: 20, totalLoan: 160320, semiDue: 3340, outstanding: 93520, daysLate: 0, isAL: false, currentStreakMonths: 1, inRetainPhase: false, goodMonthsTotal: 7 },
-      { id: 'LN-2026-9005', name: 'Patricia Lim', clientType: 'Individual', unit: 'Suzuki Burgman Street EX', dealer: 'Wheeltek', location: 'Cebu City', srp: 92400, dpPct: 15, totalLoan: 94080, semiDue: 1960, outstanding: 82320, daysLate: 12, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 1 },
-      { id: 'LN-2026-9006', name: 'Grace Santos', clientType: 'Individual', unit: 'Yamaha Mio Gravis', dealer: 'Sumisho Motor', location: 'Taguig', srp: 93900, dpPct: 20, totalLoan: 90240, semiDue: 1880, outstanding: 45120, daysLate: 0, isAL: false, currentStreakMonths: 2, inRetainPhase: true, goodMonthsTotal: 8 },
-      { id: 'LN-2026-9007', name: 'Ramon Bautista', clientType: 'Individual', unit: 'Kawasaki Dominar 400 UG', dealer: 'Motortrade', location: 'Davao City', srp: 208900, dpPct: 20, totalLoan: 200640, semiDue: 4180, outstanding: 167200, daysLate: 68, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 3 },
-      { id: 'LN-2026-9008', name: 'Paolo Gutierrez', clientType: 'Corporate', unit: 'Honda Click 160 (3 Units)', dealer: 'Wheeltek', location: 'Makati', srp: 368700, dpPct: 25, totalLoan: 332160, semiDue: 6920, outstanding: 166080, daysLate: 0, isAL: false, currentStreakMonths: 2, inRetainPhase: false, goodMonthsTotal: 10 }
-    ];
+function generateStandard100Borrowers() {
+  const firstNames = [
+    'Carlo', 'Bianca', 'Jerome', 'Dante', 'Patricia', 'Grace', 'Ramon', 'Paolo', 'Angela', 'Marco',
+    'Kristine', 'Rafael', 'Camille', 'Miguel', 'Clarissa', 'Derrick', 'Alyssa', 'Francis', 'Danica', 'Vincent'
+  ];
+  const lastNames = [
+    'Mendoza', 'Reyes', 'Villanueva', 'Soriano', 'Lim', 'Santos', 'Bautista', 'Gutierrez', 'Cruz', 'Garcia',
+    'Aquino', 'Castro', 'Fernandez', 'Torres', 'De Leon', 'Gonzales', 'Salazar', 'Domingo', 'Flores', 'Navarro'
+  ];
+  const units = [
+    { name: 'Yamaha NMAX 155 ABS', srp: 151900 },
+    { name: 'Honda PCX 160 ABS', srp: 149900 },
+    { name: 'Yamaha Aerox 155 S', srp: 145000 },
+    { name: 'Honda ADV 160', srp: 166900 },
+    { name: 'Suzuki Burgman Street EX', srp: 92400 },
+    { name: 'Yamaha Mio Gravis', srp: 93900 },
+    { name: 'Kawasaki Dominar 400 UG', srp: 208900 },
+    { name: 'Honda Click 160', srp: 122900 },
+    { name: 'Suzuki Raider R150 Fi', srp: 121900 },
+    { name: 'Yamaha Sniper 155R', srp: 125900 }
+  ];
+  const dealers = ['Motortrade', 'Wheeltek', 'Sumisho Motor', 'Desmark', 'Motorcentral'];
+  const locations = ['Makati', 'Quezon City', 'Pasig', 'Cebu City', 'Taguig', 'Davao City', 'Baguio LSR', 'Caloocan'];
+  // ~60% Current, ~20% 1-60 DPD, ~12% 61-90 DPD, ~8% 91-120+ NPL
+  const dpdPattern = [0, 0, 0, 22, 45, 0, 12, 0, 68, 0, 0, 34, 0, 82, 0, 105, 0, 19, 0, 96];
 
-    let activeBorrowerId = 'LN-2026-9001';
-    let hideBalances = false;
-    let selectedPaySource = 'bpi';
-    let walletModalProvider = 'vybe';
+  const list = [];
+  for (let i = 0; i < 100; i++) {
+    const isCorp = (i % 12 === 7);
+    const fn = firstNames[i % firstNames.length];
+    const ln = lastNames[(i * 3 + Math.floor(i / 4)) % lastNames.length];
+    const u = units[i % units.length];
+    const dealer = dealers[i % dealers.length];
+    const location = locations[i % locations.length];
+    const daysLate = i === 0 ? 0 : dpdPattern[i % dpdPattern.length];
+    const clientType = isCorp ? 'Corporate' : 'Individual';
+    const isAL = daysLate > 30 || i % 3 === 2;
+    const dpPct = isCorp ? 25 : (i % 3 === 1 ? 15 : 20);
+    const termMonths = i % 5 === 4 ? 36 : 24;
+    const cutoffs = termMonths * 2;
 
-    function getStatusTierLabel(daysLate) {
-      if (!daysLate || daysLate <= 0) return 'Current';
-      if (daysLate <= 60) return '1-60';
-      if (daysLate <= 90) return '61-90';
-      return '91-120+ (NPL)';
+    const principal = u.srp * (1 - dpPct / 100);
+    const totalLoan = Math.round((principal * (1 + 0.17 * (termMonths / 24)) + 250 * cutoffs) * 100) / 100;
+    const semiDue = Math.round((totalLoan / cutoffs) * 100) / 100;
+    const cutoffsPaid = 4 + ((i * 5) % (cutoffs - 6));
+    const outstanding = Math.max(semiDue, Math.round((totalLoan - cutoffsPaid * semiDue) * 100) / 100);
+    const income = Math.round((semiDue * 2 * 2.6) / 500) * 500;
+
+    let collectionTier = 'Current';
+    let risk = 'Current';
+    let handler = 'Regular Servicing';
+    if (daysLate > 90) {
+      collectionTier = '91-120+ Days (NPL)';
+      risk = '91-120d • NPL / Foreclosure';
+      handler = `${location} Legal`;
+    } else if (daysLate > 60) {
+      collectionTier = '61-90 Days';
+      risk = '61-90d • Handling Unit (FDL)';
+      handler = `${location}${isAL ? ' (Field AL)' : ''}`;
+    } else if (daysLate > 0) {
+      collectionTier = '1-60 Days';
+      risk = '1-60d • H.O. Collections';
+      handler = '℅ H.O. Collections';
     }
 
-    function getNextActionLabel(daysLate, location) {
-      if (!daysLate || daysLate <= 0) return 'Regular Monthly Billing';
-      if (daysLate <= 60) return 'H.O. Collection Call & SMS';
-      if (daysLate <= 90) return `Handling Unit (${location}) • Issue FDL`;
-      return `${location} Legal • Endorse for Repossession / Replevin`;
-    }
-
-    function getBpiEncouragement(pct) {
-      if (pct >= 100) return "100% Complete! Your motorcycle is fully paid and ready for OR/CR release!";
-      if (pct >= 75) return `Amazing ${pct}% milestone! You're on the final stretch toward full ownership!`;
-      if (pct >= 50) return `Halfway there at ${pct}%! Great consistency—keep up the momentum!`;
-      if (pct >= 25) return `Great momentum at ${pct}%! Every payment brings your OR/CR closer.`;
-      return `Great start at ${pct}%! Every payment brings your OR/CR closer.`;
-    }
-
-    function openCustJourneyModal() {
-      document.getElementById('cust-journey-modal').classList.remove('hidden');
-    }
-
-    function closeCustJourneyModal() {
-      document.getElementById('cust-journey-modal').classList.add('hidden');
-    }
-
-    function formatPHP(num) {
-      return Number(num || 0).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      const m = document.getElementById('toast-msg');
-      if (!t || !m) return;
-      m.textContent = msg;
-      t.classList.remove('hidden');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 2800);
-    }
-
-    function getSharedBorrowers() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(STANDARD_BORROWERS_SEED));
-          return STANDARD_BORROWERS_SEED;
-        }
-        const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed) || !parsed.length) {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(STANDARD_BORROWERS_SEED));
-          return STANDARD_BORROWERS_SEED;
-        }
-        return parsed;
-      } catch (e) {
-        return STANDARD_BORROWERS_SEED;
-      }
-    }
-
-    function saveSharedBorrowers(list) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-    }
-
-    function getSharedLogs() {
-      try {
-        return JSON.parse(localStorage.getItem(LOGS_KEY) || '[]');
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function getCustomerMetaMap() {
-      try {
-        return JSON.parse(localStorage.getItem(CUSTOMER_META_KEY)) || {};
-      } catch (e) {
-        return {};
-      }
-    }
-
-    function getVybeWalletBalance(id) {
-      try {
-        const vMap = JSON.parse(localStorage.getItem(VYBE_STATE_KEY) || '{}');
-        if (vMap[id] && typeof vMap[id].walletBalance === 'number') {
-          return vMap[id].walletBalance;
-        }
-      } catch (e) {}
-      return 4850;
-    }
-
-    function syncVybeWalletBalance(id, newBal, pointsDelta = 0) {
-      try {
-        const vMap = JSON.parse(localStorage.getItem(VYBE_STATE_KEY) || '{}');
-        if (!vMap[id]) {
-          vMap[id] = { walletBalance: newBal, rewardPoints: 2450, raffleEntries: 1, autoDebitEnabled: false, autoDebitFreq: 'semi', rebates: [], redeemedRewards: [], notifications: [] };
-        } else {
-          vMap[id].walletBalance = newBal;
-          vMap[id].rewardPoints = (vMap[id].rewardPoints || 0) + pointsDelta;
-        }
-        localStorage.setItem(VYBE_STATE_KEY, JSON.stringify(vMap));
-      } catch (e) {}
-    }
-
-    function getBorrowerMeta(id) {
-      const map = getCustomerMetaMap();
-      if (!map[id]) {
-        map[id] = {
-          payrollBal: 18450,
-          savingsBal: 6200,
-          vybeBal: getVybeWalletBalance(id),
-          vybePoints: 1240,
-          vybeLinked: false,
-          vybeMobile: '',
-          vybeLoanId: '',
-          gcashLinked: false,
-          gcashMobile: '',
-          gcashLoanId: '',
-          messages: [
-            {
-              tag: 'Advisory',
-              title: 'Advisory: Updated Online Banking Terms & Conditions',
-              body: 'Review updated BPI Mobile & VYBE e-Wallet payment terms effective this billing cycle.',
-              time: 'Today'
-            }
-          ]
-        };
-        localStorage.setItem(CUSTOMER_META_KEY, JSON.stringify(map));
-      }
-      map[id].vybeBal = getVybeWalletBalance(id);
-      return map[id];
-    }
-
-    function saveBorrowerMeta(id, meta) {
-      const map = getCustomerMetaMap();
-      map[id] = meta;
-      localStorage.setItem(CUSTOMER_META_KEY, JSON.stringify(map));
-    }
-
-    function switchCustomerAccount(id) {
-      activeBorrowerId = id;
-      localStorage.setItem(ACTIVE_CUSTOMER_KEY, id);
-      renderCustomerApp();
-    }
-
-    function switchMainNav(tab) {
-      ['accounts', 'move', 'products', 'more'].forEach(t => {
-        const view = document.getElementById(`bpi-tab-${t}`);
-        const nav = document.getElementById(`nav-${t}`);
-        if (view) view.classList.toggle('hidden', t !== tab);
-        if (nav) {
-          nav.classList.toggle('text-[#C8102E]', t === tab);
-          nav.classList.toggle('font-bold', t === tab);
-          nav.classList.toggle('text-[#5F6D6E]', t !== tab);
-          const bar = nav.querySelector('.nav-underline');
-          if (bar) bar.classList.toggle('hidden', t !== tab);
-        }
-      });
-      const journey = document.getElementById('bpi-screen-loan-journey');
-      if (journey) journey.classList.add('hidden');
-    }
-
-    function selectAccountPill(pill) {
-      ['deposits', 'investments', 'cards', 'loans', 'track'].forEach(p => {
-        const btn = document.getElementById(`pill-${p}`);
-        if (btn) {
-          btn.className = p === pill
-            ? 'px-4 py-2 rounded-full bg-[#2F3E40] text-white text-xs font-bold shrink-0 transition-colors relative'
-            : 'px-4 py-2 rounded-full bg-[#EAEFEF] text-[#1D292A] text-xs font-bold shrink-0 transition-colors relative';
-        }
-      });
-      document.getElementById('subview-deposits').classList.toggle('hidden', pill !== 'deposits');
-      document.getElementById('subview-loans').classList.toggle('hidden', pill !== 'loans');
-      const other = document.getElementById('subview-other-pill');
-      const isOther = ['investments', 'cards', 'track'].includes(pill);
-      other.classList.toggle('hidden', !isOther);
-      if (isOther) {
-        const titles = {
-          investments: 'No investment accounts yet',
-          cards: 'No BPI Credit Cards linked',
-          track: 'Track & Plan: Your BPI Motorcycle Loan is on schedule'
-        };
-        document.getElementById('other-pill-title').textContent = titles[pill];
-      }
-    }
-
-    function toggleBalancesVisibility() {
-      hideBalances = !hideBalances;
-      renderCustomerApp();
-    }
-
-    function openLoanJourney() {
-      document.getElementById('bpi-tab-accounts').classList.add('hidden');
-      document.getElementById('bpi-screen-loan-journey').classList.remove('hidden');
-    }
-
-    function closeLoanJourney() {
-      document.getElementById('bpi-screen-loan-journey').classList.add('hidden');
-      document.getElementById('bpi-tab-accounts').classList.remove('hidden');
-    }
-
-    function openPayModal() {
-      const list = getSharedBorrowers();
-      const b = list.find(x => x.id === activeBorrowerId) || list[0];
-      const semi = Number(b.semiDue || 0);
-      const monthly = Math.round(semi * 2 * 100) / 100;
-      document.getElementById('modal-cust-title').textContent = `Pay Loan • ${b.id}`;
-      document.getElementById('modal-semi-amt').textContent = `PHP ${formatPHP(semi)}`;
-      document.getElementById('modal-monthly-amt').textContent = `PHP ${formatPHP(monthly)}`;
-      document.getElementById('pay-amount-input').value = semi.toFixed(2);
-      document.getElementById('otc-loan-acct-num').textContent = b.id;
-      selectPaymentSource('bpi');
-      document.getElementById('pay-modal').classList.remove('hidden');
-    }
-
-    function closePayModal() {
-      document.getElementById('pay-modal').classList.add('hidden');
-    }
-
-    function setPayPreset(type) {
-      const list = getSharedBorrowers();
-      const b = list.find(x => x.id === activeBorrowerId) || list[0];
-      const semi = Number(b.semiDue || 0);
-      document.getElementById('pay-amount-input').value = (type === 'semi' ? semi : semi * 2).toFixed(2);
-    }
-
-    function selectPaymentSource(src) {
-      selectedPaySource = src;
-      const meta = getBorrowerMeta(activeBorrowerId);
-      ['bpi', 'vybe', 'gcash', 'otc'].forEach(s => {
-        const btn = document.getElementById(`src-${s}-btn`);
-        if (btn) {
-          btn.className = s === src
-            ? 'p-2.5 rounded-xl border-2 border-[#C8102E] bg-rose-50/50 text-left'
-            : 'p-2.5 rounded-xl border border-slate-200 bg-white text-left';
-        }
-      });
-
-      document.getElementById('channel-panel-bpi').classList.toggle('hidden', src !== 'bpi');
-      document.getElementById('channel-panel-otc').classList.toggle('hidden', src !== 'otc');
-      document.getElementById('digital-amount-section').classList.toggle('hidden', src === 'otc');
-      document.getElementById('otc-footer-section').classList.toggle('hidden', src !== 'otc');
-
-      const connectPanel = document.getElementById('channel-panel-connect-wallet');
-      const vybeLinkedPanel = document.getElementById('channel-panel-vybe-linked');
-      const gcashLinkedPanel = document.getElementById('channel-panel-gcash');
-      connectPanel.classList.add('hidden');
-      vybeLinkedPanel.classList.add('hidden');
-      gcashLinkedPanel.classList.add('hidden');
-
-      if (src === 'vybe') {
-        if (meta.vybeLinked) {
-          vybeLinkedPanel.classList.remove('hidden');
-          document.getElementById('linked-vybe-mobile').textContent = meta.vybeMobile;
-          document.getElementById('linked-vybe-loan').textContent = meta.vybeLoanId;
-        } else {
-          connectPanel.classList.remove('hidden');
-          document.getElementById('connect-wallet-heading').textContent = 'Connect VYBE e-Wallet to Pay';
-          document.getElementById('inline-wallet-loan').value = activeBorrowerId;
-        }
-      } else if (src === 'gcash') {
-        if (meta.gcashLinked) {
-          gcashLinkedPanel.classList.remove('hidden');
-          document.getElementById('linked-gcash-mobile').textContent = meta.gcashMobile;
-          document.getElementById('linked-gcash-loan').textContent = meta.gcashLoanId;
-        } else {
-          connectPanel.classList.remove('hidden');
-          document.getElementById('connect-wallet-heading').textContent = 'Connect GCash Wallet to Pay';
-          document.getElementById('inline-wallet-loan').value = activeBorrowerId;
-        }
-      }
-    }
-
-    function submitInlineWalletLink() {
-      const mobile = document.getElementById('inline-wallet-mobile').value.trim();
-      const loanId = document.getElementById('inline-wallet-loan').value.trim().toUpperCase();
-      if (!mobile || !loanId) {
-        showToast('Enter PH Mobile Number & Loan Account #');
-        return;
-      }
-      const meta = getBorrowerMeta(activeBorrowerId);
-      if (selectedPaySource === 'vybe') {
-        meta.vybeLinked = true;
-        meta.vybeMobile = mobile;
-        meta.vybeLoanId = loanId;
-      } else {
-        meta.gcashLinked = true;
-        meta.gcashMobile = mobile;
-        meta.gcashLoanId = loanId;
-      }
-      saveBorrowerMeta(activeBorrowerId, meta);
-      renderCustomerApp();
-      selectPaymentSource(selectedPaySource);
-      showToast(`${selectedPaySource.toUpperCase()} wallet linked!`);
-    }
-
-    function submitCustomerPayment() {
-      const amt = parseFloat(document.getElementById('pay-amount-input').value);
-      if (!amt || amt <= 0) {
-        showToast('Enter a valid payment amount');
-        return;
-      }
-      const list = getSharedBorrowers();
-      const b = list.find(x => x.id === activeBorrowerId);
-      const meta = getBorrowerMeta(activeBorrowerId);
-      if (!b) return;
-
-      let channelLabel = 'BPI Mobile Deposit';
-      if (selectedPaySource === 'bpi') {
-        const acct = document.getElementById('bpi-debit-account-select').value;
-        if (acct === 'Payroll Account') {
-          if (meta.payrollBal < amt) { showToast('Insufficient Payroll balance'); return; }
-          meta.payrollBal -= amt;
-        } else {
-          if (meta.savingsBal < amt) { showToast('Insufficient Savings balance'); return; }
-          meta.savingsBal -= amt;
-        }
-        channelLabel = `BPI ${acct}`;
-      } else if (selectedPaySource === 'vybe') {
-        if (!meta.vybeLinked) { showToast('Please link your VYBE wallet first'); return; }
-        if (meta.vybeBal < amt) { showToast('Insufficient VYBE balance'); return; }
-        meta.vybeBal = Math.round((meta.vybeBal - amt) * 100) / 100;
-        syncVybeWalletBalance(b.id, meta.vybeBal, Math.floor(amt / 50));
-        channelLabel = `VYBE e-Wallet (${meta.vybeMobile})`;
-      } else if (selectedPaySource === 'gcash') {
-        if (!meta.gcashLinked) { showToast('Please link your GCash wallet first'); return; }
-        channelLabel = `GCash (${meta.gcashMobile})`;
-      }
-
-      b.outstanding = Math.max(0, Math.round((Number(b.outstanding || 0) - amt) * 100) / 100);
-      if (amt >= Number(b.semiDue || 0) * 0.85 && (b.daysLate || 0) > 0) {
-        b.daysLate = Math.max(0, (b.daysLate || 0) - 30);
-        b.risk = b.daysLate === 0 ? 'Current' : `${b.daysLate}d Late`;
-        b.collectionTier = getStatusTierLabel(b.daysLate);
-        b.handler = b.daysLate === 0 ? 'Regular Servicing' : b.handler;
-      }
-
-      const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      const ref = `BPI-MOB-${Date.now().toString().slice(-5)}`;
-      const logs = getSharedLogs();
-      logs.unshift({
-        ref,
-        borrowerId: b.id,
-        buyer: b.name,
-        dealer: channelLabel,
-        location: b.location,
-        amount: amt,
-        remainingAfter: b.outstanding,
-        time: nowStr
-      });
-      localStorage.setItem(LOGS_KEY, JSON.stringify(logs));
-
-      meta.messages.unshift({
-        tag: 'Payment',
-        title: `PHP ${formatPHP(amt)} Paid via ${channelLabel}`,
-        body: `Your BPI Motorcycle Loan (${b.id}) remaining balance is now PHP ${formatPHP(b.outstanding)}.`,
-        time: `Today, ${nowStr}`
-      });
-
-      saveBorrowerMeta(activeBorrowerId, meta);
-      saveSharedBorrowers(list);
-      closePayModal();
-      renderCustomerApp();
-      showToast(`Paid PHP ${formatPHP(amt)} — Synced across all apps!`);
-    }
-
-    function copyLoanAccountNumber() {
-      navigator.clipboard?.writeText(activeBorrowerId);
-      showToast(`Copied ${activeBorrowerId} for Branch / OTC payment`);
-    }
-
-    function openWalletLinkModal(provider) {
-      walletModalProvider = provider;
-      selectWalletModalProvider(provider);
-      document.getElementById('wmodal-loan-input').value = activeBorrowerId;
-      document.getElementById('wallet-link-modal').classList.remove('hidden');
-    }
-
-    function closeWalletLinkModal() {
-      document.getElementById('wallet-link-modal').classList.add('hidden');
-    }
-
-    function selectWalletModalProvider(provider) {
-      walletModalProvider = provider;
-      document.getElementById('wmodal-tab-vybe').className = provider === 'vybe'
-        ? 'py-2 rounded-xl border-2 border-[#E31C25] bg-rose-50 text-xs font-extrabold text-[#E31C25]'
-        : 'py-2 rounded-xl border border-slate-200 text-xs font-extrabold text-slate-500';
-      document.getElementById('wmodal-tab-gcash').className = provider === 'gcash'
-        ? 'py-2 rounded-xl border-2 border-sky-600 bg-sky-50 text-xs font-extrabold text-sky-600'
-        : 'py-2 rounded-xl border border-slate-200 text-xs font-extrabold text-slate-500';
-    }
-
-    function submitStandaloneWalletLink() {
-      const mobile = document.getElementById('wmodal-mobile-input').value.trim();
-      const loanId = document.getElementById('wmodal-loan-input').value.trim().toUpperCase();
-      if (!mobile || !loanId) {
-        showToast('Please enter PH Mobile Number & Loan Account #');
-        return;
-      }
-      const meta = getBorrowerMeta(activeBorrowerId);
-      if (walletModalProvider === 'vybe') {
-        meta.vybeLinked = true;
-        meta.vybeMobile = mobile;
-        meta.vybeLoanId = loanId;
-      } else {
-        meta.gcashLinked = true;
-        meta.gcashMobile = mobile;
-        meta.gcashLoanId = loanId;
-      }
-      saveBorrowerMeta(activeBorrowerId, meta);
-      closeWalletLinkModal();
-      renderCustomerApp();
-      showToast(`${walletModalProvider.toUpperCase()} linked to ${loanId}!`);
-    }
-
-    function openInboxModal() {
-      const meta = getBorrowerMeta(activeBorrowerId);
-      const list = document.getElementById('inbox-messages-list');
-      list.innerHTML = meta.messages.map(m => `
-        <div class="p-3 rounded-xl bg-[#F7F8F8] border border-slate-200/70 space-y-1">
-          <div class="flex items-center justify-between">
-            <span class="px-2 py-0.5 rounded bg-rose-50 text-[#C8102E] text-[10px] font-extrabold">${m.tag}</span>
-            <span class="text-[10px] text-[#5F6D6E]">${m.time}</span>
-          </div>
-          <p class="font-extrabold text-[#1D292A]">${m.title}</p>
-          <p class="text-[11px] text-[#5F6D6E]">${m.body}</p>
-        </div>
-      `).join('');
-      document.getElementById('inbox-modal').classList.remove('hidden');
-    }
-
-    function closeInboxModal() {
-      document.getElementById('inbox-modal').classList.add('hidden');
-    }
-
-    function openApplyLoanWebNotice() {
-      document.getElementById('web-apply-modal').classList.remove('hidden');
-    }
-
-    function closeApplyLoanWebNotice() {
-      document.getElementById('web-apply-modal').classList.add('hidden');
-    }
-
-    function openQrModal() {
-      const list = getSharedBorrowers();
-      const b = list.find(x => x.id === activeBorrowerId) || list[0];
-      document.getElementById('qr-borrower-name').textContent = b.name;
-      document.getElementById('qr-loan-id').textContent = `${b.id} • ${b.unit}`;
-      switchQrTab('my');
-      document.getElementById('qr-modal').classList.remove('hidden');
-    }
-
-    function closeQrModal() {
-      document.getElementById('qr-modal').classList.add('hidden');
-    }
-
-    function switchQrTab(tab) {
-      document.getElementById('qr-panel-my').classList.toggle('hidden', tab !== 'my');
-      document.getElementById('qr-panel-scan').classList.toggle('hidden', tab !== 'scan');
-      document.getElementById('qr-tab-my').className = tab === 'my'
-        ? 'py-2 rounded-lg bg-white text-xs font-extrabold text-[#1D292A] shadow-sm'
-        : 'py-2 rounded-lg text-xs font-bold text-[#5F6D6E]';
-      document.getElementById('qr-tab-scan').className = tab === 'scan'
-        ? 'py-2 rounded-lg bg-white text-xs font-extrabold text-[#1D292A] shadow-sm'
-        : 'py-2 rounded-lg text-xs font-bold text-[#5F6D6E]';
-    }
-
-    function renderCustomerApp() {
-      const list = getSharedBorrowers();
-      if (!list.length) return;
-
-      let savedActive = localStorage.getItem(ACTIVE_CUSTOMER_KEY);
-      if (!savedActive || !list.some(x => x.id === savedActive)) {
-        savedActive = list[0].id;
-        localStorage.setItem(ACTIVE_CUSTOMER_KEY, savedActive);
-      }
-      const b = list.find(x => x.id === savedActive) || list[0];
-      activeBorrowerId = b.id;
-      const meta = getBorrowerMeta(b.id);
-
-      const dpd = Number(b.daysLate || 0);
-      const statusLabel = getStatusTierLabel(dpd);
-      const nextAction = getNextActionLabel(dpd, b.location);
-      const semiDue = Number(b.semiDue || 0);
-      const monthlyDue = Math.round(semiDue * 2 * 100) / 100;
-      const totalLoan = Number(b.totalLoan || 145920);
-      const outstanding = Number(b.outstanding || 0);
-      const termMonths = Number(b.termMonths || 24);
-
-      const switcher = document.getElementById('cust-switcher');
-      if (switcher) {
-        switcher.innerHTML = list.map(item =>
-          `<option value="${item.id}" ${item.id === b.id ? 'selected' : ''}>${item.name} (${item.id})</option>`
-        ).join('');
-      }
-
-      document.getElementById('cust-first-name').textContent = b.name.split(' ')[0];
-      document.getElementById('dep-payroll-bal').textContent = hideBalances ? '••••••' : formatPHP(meta.payrollBal);
-      document.getElementById('dep-savings-bal').textContent = hideBalances ? '••••••' : formatPHP(meta.savingsBal);
-
-      if (meta.messages && meta.messages.length) {
-        document.getElementById('advisory-tag').textContent = meta.messages[0].tag;
-        document.getElementById('advisory-title').textContent = meta.messages[0].title;
-        document.getElementById('advisory-sub').textContent = meta.messages[0].time;
-        document.getElementById('inbox-dot').classList.remove('hidden');
-      }
-
-      document.getElementById('loan-acct-num').textContent = `${b.id} • ${b.unit}`;
-      document.getElementById('loan-semi-val').textContent = hideBalances ? 'PHP •••••' : `PHP ${formatPHP(semiDue)}`;
-      document.getElementById('loan-bal-val').textContent = hideBalances ? '••••••' : formatPHP(outstanding);
-      const pctPaid = Math.min(100, Math.max(8, Math.round(((totalLoan - outstanding) / totalLoan) * 100)));
-      document.getElementById('loan-progress-fill').style.width = `${pctPaid}%`;
-
-      const encourageText = getBpiEncouragement(pctPaid);
-      [
-        ['bpi-card-journey-pct', 'bpi-card-journey-bar', 'bpi-card-journey-encourage'],
-        ['bpi-modal-journey-pct', 'bpi-modal-journey-bar', 'bpi-modal-journey-encourage'],
-        ['loans-tab-journey-pct', 'loans-tab-journey-bar', 'loans-tab-journey-encourage'],
-        ['detail-journey-pct', 'detail-journey-bar', 'detail-journey-encourage']
-      ].forEach(([pctId, barId, encId]) => {
-        const pctEl = document.getElementById(pctId);
-        const barEl = document.getElementById(barId);
-        const encEl = document.getElementById(encId);
-        if (pctEl) pctEl.textContent = `${pctPaid}% Paid`;
-        if (barEl) barEl.style.width = `${pctPaid}%`;
-        if (encEl) encEl.textContent = encourageText;
-      });
-
-      const badgeClass = dpd <= 0
-        ? 'px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold'
-        : 'px-2.5 py-0.5 rounded-full bg-rose-100 text-[#C8102E] text-[10px] font-extrabold';
-      document.getElementById('loan-status-badge').className = badgeClass;
-      document.getElementById('loan-status-badge').textContent = statusLabel;
-
-      document.getElementById('journey-status-pill').className = badgeClass;
-      document.getElementById('journey-status-pill').textContent = statusLabel;
-      document.getElementById('journey-unit-title').textContent = b.unit;
-      document.getElementById('journey-acct-sub').textContent = `${b.id} • ${b.dealer} • ${b.location}`;
-      document.getElementById('journey-bal').textContent = `PHP ${formatPHP(outstanding)}`;
-      document.getElementById('journey-sched').textContent = `PHP ${formatPHP(semiDue)} / PHP ${formatPHP(monthlyDue)}`;
-
-      const steps = [
-        { title: '1. Loan Approved & Released', desc: `${b.dealer} (${b.location}) — ${termMonths} mos. term`, done: true },
-        { title: '2. Repayment Progress', desc: `${pctPaid}% paid (PHP ${formatPHP(Math.max(0, totalLoan - outstanding))} of PHP ${formatPHP(totalLoan)})`, done: true },
-        { title: '3. Current Servicing Status', desc: dpd <= 0 ? 'Account in good standing (0 DPD)' : `${dpd} Days Past Due — ${nextAction}`, done: dpd <= 0 },
-        { title: '4. Full Payoff & Release of Chattel Mortgage', desc: 'Original OR/CR & Cancellation of Mortgage released upon PHP 0.00 balance', done: outstanding <= 0 }
-      ];
-      document.getElementById('journey-steps-container').innerHTML = steps.map(s => `
-        <div class="flex items-start gap-3">
-          <span class="mt-0.5 w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-extrabold shrink-0 ${s.done ? 'bg-[#0E7C7B] text-white' : 'bg-slate-200 text-slate-600'}">${s.done ? '✓' : '•'}</span>
-          <div>
-            <p class="text-xs font-extrabold text-[#1D292A]">${s.title}</p>
-            <p class="text-[11px] text-[#5F6D6E]">${s.desc}</p>
-          </div>
-        </div>
-      `).join('');
-
-      const borrowerLogs = getSharedLogs().filter(l => l.borrowerId === b.id);
-      const historyRows = borrowerLogs.length
-        ? borrowerLogs.map(l => ({ channel: l.dealer, date: l.time, amount: l.amount }))
-        : [{ channel: 'BPI Mobile Auto-Debit', date: '2026-11-15', amount: semiDue }];
-
-      document.getElementById('loan-tx-list').innerHTML = historyRows.map(tx => `
-        <div class="p-2.5 rounded-xl bg-[#F7F8F8] flex items-center justify-between text-xs">
-          <div>
-            <p class="font-extrabold text-[#1D292A]">${tx.channel}</p>
-            <p class="text-[10px] text-[#5F6D6E]">${tx.date}</p>
-          </div>
-          <strong class="font-extrabold text-[#0E7C7B]">- PHP ${formatPHP(tx.amount)}</strong>
-        </div>
-      `).join('');
-
-      document.getElementById('more-vybe-status').textContent = meta.vybeLinked ? `Linked: ${meta.vybeMobile} (${meta.vybeLoanId})` : 'Not linked yet';
-      document.getElementById('more-vybe-btn').textContent = meta.vybeLinked ? 'Linked' : 'Connect';
-      document.getElementById('more-gcash-status').textContent = meta.gcashLinked ? `Linked: ${meta.gcashMobile} (${meta.gcashLoanId})` : 'Not linked yet';
-      document.getElementById('more-gcash-btn').textContent = meta.gcashLinked ? 'Linked' : 'Connect';
-
-      document.getElementById('vybe-link-badge').textContent = meta.vybeLinked ? 'Linked' : 'Not Linked';
-      document.getElementById('modal-vybe-bal').textContent = meta.vybeLinked ? `PHP ${formatPHP(meta.vybeBal)}` : 'Tap to connect';
-      document.getElementById('gcash-link-badge').textContent = meta.gcashLinked ? 'Linked' : 'Not Linked';
-      document.getElementById('modal-gcash-sub').textContent = meta.gcashLinked ? meta.gcashMobile : 'Tap to connect';
-    }
-
-    window.addEventListener('storage', (e) => {
-      if ([STORAGE_KEY, LOGS_KEY, ACTIVE_CUSTOMER_KEY, CUSTOMER_META_KEY, VYBE_STATE_KEY].includes(e.key)) {
-        renderCustomerApp();
-      }
+    list.push({
+      id: `LN-2026-${9001 + i}`,
+      name: isCorp ? `${ln} Logistics Corp.` : `${fn} ${ln}`,
+      clientType,
+      isAL,
+      unit: u.name,
+      srp: u.srp,
+      termMonths,
+      dpPct,
+      dealer,
+      location,
+      income,
+      semiDue,
+      daysLate,
+      risk,
+      collectionTier,
+      handler,
+      outstanding,
+      totalLoan,
+      currentStreakMonths: daysLate === 0 ? (i % 3) : 0,
+      inRetainPhase: daysLate === 0 && (i % 7 === 5),
+      goodMonthsTotal: daysLate === 0 ? 4 + (i % 8) : 1 + (i % 3),
+      rateReductionStatus: i % 10 === 0 ? 'Approved (₱3,500 Fee • SMS Sent)' : 'Eligible',
+      foreclosureStatus: daysLate > 90 ? 'Cert. of Sale Annotated' : 'None',
+      redemptionStatus: daysLate > 90 ? (isCorp ? '1.5 Years Redemption' : '1 Year Redemption') : 'N/A'
     });
-    window.addEventListener('focus', renderCustomerApp);
-    document.addEventListener('DOMContentLoaded', renderCustomerApp);
+  }
+  return list;
+}
+
+function getSharedBorrowers() {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (!raw) {
+    const seeded = generateStandard100Borrowers();
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
+    return seeded;
+  }
+  const parsed = JSON.parse(raw);
+  if (!Array.isArray(parsed) || parsed.length < 100) {
+    const seeded = generateStandard100Borrowers();
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
+    return seeded;
+  }
+  return parsed;
+}
   </script>
 </body>
 </html>
