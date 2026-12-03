@@ -131,11 +131,14 @@
 
         <!-- Home BPI Rewards Card -> Opens BPI Rewards Tier Meter + Cashback & Raffle Summary -->
         <div onclick="openVybeScreen('bpirewards')" class="vybe-card p-3.5 cursor-pointer hover:ring-2 hover:ring-[#E31C25]/30 transition-all">
-          <p class="text-xs font-extrabold text-[#1D1E20] text-center">BPI Rewards</p>
-          <div class="mt-2.5 flex items-center justify-between">
+          <div class="flex items-center justify-center gap-1.5">
+            <p class="text-xs font-extrabold text-[#1D1E20]">BPI Rewards</p>
+            <span id="home-tier-pill" class="px-1.5 py-0.5 rounded bg-[#F5C243] text-[#1D1E20] text-[8.5px] font-extrabold uppercase tracking-wide">CLASSIC</span>
+          </div>
+          <div class="mt-2 flex items-center justify-between">
             <div class="flex items-center gap-2">
               <span class="w-6 h-6 rounded-full border-2 border-[#C9A227] text-[#C9A227] text-[11px] font-extrabold flex items-center justify-center">&#9733;</span>
-              <span id="home-rewards-pts" class="text-[15px] font-extrabold text-[#1D1E20]">36942</span>
+              <span id="home-rewards-pts" class="text-[15px] font-extrabold text-[#1D1E20]">2450</span>
             </div>
             <span class="text-[#E31C25] font-extrabold text-sm">&rsaquo;</span>
           </div>
@@ -299,12 +302,12 @@
 
       <div class="px-4 pt-3 space-y-4">
         <!-- DYNAMIC TIER PROGRESS CARD (CLASSIC / PREMIUM / VIP / RED VVIP) -->
-        <div id="tier-card-container" class="rounded-2xl bg-[#E31C25] text-white shadow-lg overflow-hidden transition-colors duration-300">
+        <div id="tier-card-container" class="rounded-2xl bg-[#F5C243] text-[#1D1E20] shadow-lg overflow-hidden transition-colors duration-300">
           <div class="p-4">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
                 <span class="text-lg">&#9813;</span>
-                <span id="tier-meter-title" class="text-base font-extrabold tracking-wide uppercase">RED VVIP</span>
+                <span id="tier-meter-title" class="text-base font-extrabold tracking-wide uppercase">CLASSIC</span>
               </div>
               <button type="button" onclick="openTierModal()" aria-label="View All BPI Rewards Tiers" class="w-6 h-6 rounded-full bg-white text-[#1D1E20] text-xs font-extrabold flex items-center justify-center shadow-sm hover:scale-105 transition-transform">
                 i
@@ -313,36 +316,31 @@
 
             <!-- 4 Tier Demo Switcher Pills (Classic / Premium / VIP / Red VVIP) -->
             <div class="flex items-center gap-1.5 mt-2.5 flex-wrap">
-              <button type="button" onclick="setDemoTierPoints(2500)" class="px-2 py-0.5 rounded-full bg-black/15 hover:bg-black/25 text-[9px] font-bold">Classic (0–4k)</button>
-              <button type="button" onclick="setDemoTierPoints(8500)" class="px-2 py-0.5 rounded-full bg-black/15 hover:bg-black/25 text-[9px] font-bold">Premium (4k–12k)</button>
-              <button type="button" onclick="setDemoTierPoints(18000)" class="px-2 py-0.5 rounded-full bg-black/15 hover:bg-black/25 text-[9px] font-bold">VIP (12k–26k)</button>
-              <button type="button" onclick="setDemoTierPoints(36942)" class="px-2 py-0.5 rounded-full bg-black/25 hover:bg-black/35 text-[9px] font-extrabold">Red VVIP (26k+)</button>
+              <button type="button" onclick="setDemoTierPoints(2500)" class="px-2 py-0.5 rounded-full bg-black/10 hover:bg-black/20 text-[9px] font-bold">Classic (0–4k)</button>
+              <button type="button" onclick="setDemoTierPoints(8500)" class="px-2 py-0.5 rounded-full bg-black/10 hover:bg-black/20 text-[9px] font-bold">Premium (4k–12k)</button>
+              <button type="button" onclick="setDemoTierPoints(18000)" class="px-2 py-0.5 rounded-full bg-black/10 hover:bg-black/20 text-[9px] font-bold">VIP (12k–26k)</button>
+              <button type="button" onclick="setDemoTierPoints(36942)" class="px-2 py-0.5 rounded-full bg-black/10 hover:bg-black/20 text-[9px] font-bold">Red VVIP (26k+)</button>
             </div>
 
             <div class="mt-3 grid grid-cols-2 items-center gap-3">
               <!-- Circular Tier Progress Ring -->
               <div class="relative w-28 h-28 mx-auto flex items-center justify-center">
                 <svg class="w-28 h-28 -rotate-90" viewBox="0 0 100 100">
-                  <circle cx="50" cy="50" r="42" stroke="rgba(255,255,255,0.28)" stroke-width="6" fill="none"/>
-                  <circle id="tier-ring-circle" cx="50" cy="50" r="42" stroke="#FFFFFF" stroke-width="6" stroke-dasharray="263.89" stroke-dashoffset="0" stroke-linecap="round" fill="none"/>
+                  <circle id="tier-ring-track" cx="50" cy="50" r="42" stroke="rgba(29,30,32,0.18)" stroke-width="6" fill="none"/>
+                  <circle id="tier-ring-circle" cx="50" cy="50" r="42" stroke="#1D1E20" stroke-width="6" stroke-dasharray="263.89" stroke-dashoffset="0" stroke-linecap="round" fill="none"/>
                 </svg>
                 <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-2">
-                  <strong id="tier-pts-needed" class="text-[11px] font-extrabold leading-tight">0 POINTS</strong>
-                  <span id="tier-next-label" class="text-[9px] text-white/90 leading-tight mt-0.5">Highest Tier</span>
+                  <strong id="tier-pts-needed" class="text-[11px] font-extrabold leading-tight">1,501 POINTS</strong>
+                  <span id="tier-next-label" class="text-[9px] opacity-85 leading-tight mt-0.5">Until PREMIUM</span>
                 </div>
               </div>
 
               <div class="text-center">
-                <p class="text-xs font-semibold text-white/90">Total Rewards<br/>Points</p>
-                <strong id="rewards-big-pts" class="text-2xl font-extrabold block mt-1">36,942</strong>
+                <p class="text-xs font-semibold opacity-90">Total Rewards<br/>Points</p>
+                <strong id="rewards-big-pts" class="text-2xl font-extrabold block mt-1">2,500</strong>
               </div>
             </div>
           </div>
-
-          <button type="button" onclick="openTierModal()" class="w-full px-4 py-2.5 border-t border-white/25 flex items-center justify-between text-xs font-extrabold hover:bg-black/10">
-            <span>View All 4 Tier Levels &amp; Ranges</span>
-            <span>&rsaquo;</span>
-          </button>
         </div>
 
         <!-- 4-STAGE MOTOLOAN REWARD MATRIX -->
@@ -614,41 +612,42 @@
     </nav>
   </div>
 
-  <!-- MODAL 0: BPI REWARDS 4-TIER CAROUSEL POPUP (CLASSIC / PREMIUM / VIP / RED VVIP) -->
-  <div id="vybe-tier-modal" class="fixed inset-0 z-[85] hidden bg-black/60 flex items-center justify-center p-4">
-    <div class="bg-[#F4EFF4] w-full max-w-[360px] rounded-3xl p-6 text-center space-y-4 shadow-2xl relative">
-      <button type="button" onclick="closeTierModal()" class="absolute top-3.5 right-3.5 w-7 h-7 rounded-full bg-black/10 text-[#1D1E20] font-bold text-sm">&times;</button>
-
-      <div class="space-y-1.5 pt-1">
-        <h3 class="text-base font-extrabold text-[#1D1E20]">Earn more points, get more rewards!</h3>
-        <p class="text-xs text-[#4A4A4F] leading-relaxed">
+  <!-- MODAL 0: BPI REWARDS 4-TIER CAROUSEL POPUP (MATCHING REFERENCE IMAGES) -->
+  <div id="vybe-tier-modal" onclick="if(event.target===this) closeTierModal()" class="fixed inset-0 z-[85] hidden bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-[#F3EEF4] w-full max-w-[360px] rounded-[28px] py-7 text-center space-y-5 shadow-2xl relative overflow-hidden">
+      <div class="px-6 space-y-2">
+        <h3 class="text-[17px] font-extrabold text-[#1D1E20] leading-snug">Earn more points, get more rewards!</h3>
+        <p class="text-xs text-[#3F3F46] leading-relaxed">
           Earn more points to unlock new tiers and get exclusive access to exciting rewards.
         </p>
       </div>
 
-      <!-- Tier Showcase Card -->
-      <div class="bg-white rounded-2xl p-5 shadow-md space-y-4">
-        <div id="tier-modal-banner" class="w-full py-9 rounded-xl bg-[#E31C25] text-white font-extrabold text-xl tracking-widest uppercase shadow-sm transition-colors duration-200">
-          RED VVIP
+      <!-- Carousel Row with Flanking Card Peeks -->
+      <div class="relative flex items-center justify-center">
+        <!-- Left Peek Card -->
+        <button type="button" onclick="stepTierModalSlide(-1)" aria-label="Previous tier" class="w-6 h-52 bg-white/95 rounded-r-2xl shadow-md shrink-0 -ml-2 hover:bg-white transition-colors"></button>
+
+        <!-- Active Center Tier Card -->
+        <div class="bg-white rounded-[22px] p-5 shadow-[0_8px_24px_rgba(0,0,0,0.08)] mx-3 flex-1 space-y-5">
+          <div id="tier-modal-banner" class="w-full py-10 rounded-2xl bg-[#F5C243] text-[#1D1E20] font-extrabold text-xl tracking-[0.14em] uppercase shadow-sm transition-colors duration-200">
+            CLASSIC
+          </div>
+
+          <div class="space-y-1.5 pb-1">
+            <p class="text-xs font-extrabold text-[#1D1E20]">You are at this tier when you have</p>
+            <p id="tier-modal-range" class="text-sm font-bold text-[#1D1E20]">0 to 4000 points</p>
+          </div>
         </div>
 
-        <div class="space-y-1">
-          <p class="text-xs font-bold text-[#1D1E20]">You are at this tier when you have</p>
-          <p id="tier-modal-range" class="text-sm font-extrabold text-[#1D1E20]">26001 to 99999999 points</p>
-        </div>
-
-        <!-- Tier Selector Pills inside Modal -->
-        <div class="grid grid-cols-4 gap-1 pt-1">
-          <button type="button" onclick="selectTierModalSlide(0)" id="tslide-btn-0" class="py-1.5 rounded-lg text-[10px] font-extrabold bg-slate-100 text-[#1D1E20]">Classic</button>
-          <button type="button" onclick="selectTierModalSlide(1)" id="tslide-btn-1" class="py-1.5 rounded-lg text-[10px] font-extrabold bg-slate-100 text-[#1D1E20]">Premium</button>
-          <button type="button" onclick="selectTierModalSlide(2)" id="tslide-btn-2" class="py-1.5 rounded-lg text-[10px] font-extrabold bg-slate-100 text-[#1D1E20]">VIP</button>
-          <button type="button" onclick="selectTierModalSlide(3)" id="tslide-btn-3" class="py-1.5 rounded-lg text-[10px] font-extrabold bg-[#E31C25] text-white">Red VVIP</button>
-        </div>
+        <!-- Right Peek Card -->
+        <button type="button" onclick="stepTierModalSlide(1)" aria-label="Next tier" class="w-6 h-52 bg-white/95 rounded-l-2xl shadow-md shrink-0 -mr-2 hover:bg-white transition-colors"></button>
       </div>
 
-      <button type="button" onclick="closeTierModal()" class="w-full py-3 rounded-full bg-[#E31C25] hover:bg-red-700 text-white text-xs font-extrabold shadow-md">
-        Learn More
-      </button>
+      <div class="px-7 pt-1">
+        <button type="button" onclick="closeTierModal()" class="w-full py-3.5 rounded-full bg-[#F42419] hover:bg-red-700 text-white text-sm font-extrabold shadow-md">
+          Learn More
+        </button>
+      </div>
     </div>
   </div>
 
@@ -786,43 +785,56 @@
     const STORAGE_KEY = 'bpi_rlg_shared_borrowers_v3';
     const LOGS_KEY = 'bpi_rlg_shared_payments_v3';
     const ACTIVE_CUSTOMER_KEY = 'bpi_rlg_active_customer_id_v3';
-    const VYBE_STATE_KEY = 'bpi_vybe_wallet_state_v2';
+    const VYBE_STATE_KEY = 'bpi_vybe_wallet_state_v3';
 
-    // Exact 4 BPI Rewards Tiers
+    // Exact 4 BPI Rewards Tiers matching the VYBE app screenshots
     const BPI_REWARDS_TIERS = [
       {
         name: 'CLASSIC',
         min: 0,
         max: 4000,
         rangeText: '0 to 4000 points',
-        bgClass: 'bg-[#E5B84B]',
-        textClass: 'text-[#1D1E20]'
+        bgClass: 'bg-[#F5C243]',
+        textClass: 'text-[#1D1E20]',
+        ringColor: '#1D1E20',
+        ringTrack: 'rgba(29,30,32,0.18)'
       },
       {
         name: 'PREMIUM',
         min: 4001,
         max: 12000,
         rangeText: '4001 to 12000 points',
-        bgClass: 'bg-[#1CC4C9]',
-        textClass: 'text-[#1D1E20]'
+        bgClass: 'bg-[#17C3C9]',
+        textClass: 'text-[#1D1E20]',
+        ringColor: '#1D1E20',
+        ringTrack: 'rgba(29,30,32,0.18)'
       },
       {
         name: 'VIP',
         min: 12001,
         max: 26000,
         rangeText: '12001 to 26000 points',
-        bgClass: 'bg-[#74348B]',
-        textClass: 'text-white'
+        bgClass: 'bg-[#76388C]',
+        textClass: 'text-white',
+        ringColor: '#FFFFFF',
+        ringTrack: 'rgba(255,255,255,0.28)'
       },
       {
         name: 'RED VVIP',
         min: 26001,
         max: 99999999,
         rangeText: '26001 to 99999999 points',
-        bgClass: 'bg-[#E31C25]',
-        textClass: 'text-white'
+        bgClass: 'bg-[#F42419]',
+        textClass: 'text-white',
+        ringColor: '#FFFFFF',
+        ringTrack: 'rgba(255,255,255,0.28)'
       }
     ];
+
+    // Varied default points across mock borrowers (Classic, Premium, VIP, Red VVIP)
+    const VARIED_MOCK_POINTS = [2450, 8420, 1650, 18900, 36942, 6250, 3100, 14200];
+
+    let activeTierModalSlide = 0;
 
     function getTierForPoints(pts) {
       if (pts >= 26001) return { index: 3, current: BPI_REWARDS_TIERS[3], next: null };
@@ -885,11 +897,16 @@
     function getBorrowerVybeState(id) {
       const map = getVybeStateMap();
       if (!map[id]) {
+        const list = getSharedBorrowers();
+        const idx = Math.max(0, list.findIndex(item => item.id === id));
+        const defaultPts = VARIED_MOCK_POINTS[idx % VARIED_MOCK_POINTS.length];
+        const defaultWallets = [1250.00, 4850.00, 88.00, 7420.00, 12500.00, 3200.00, 540.00, 6100.00];
+
         map[id] = {
-          walletBalance: 88.00,
-          rewardPoints: 36942,
-          raffleEntries: 3,
-          autoDebitEnabled: false,
+          walletBalance: defaultWallets[idx % defaultWallets.length],
+          rewardPoints: defaultPts,
+          raffleEntries: (idx % 4) + 1,
+          autoDebitEnabled: idx % 2 === 1,
           autoDebitFreq: 'semi',
           rebates: [],
           redeemedRewards: [],
@@ -940,19 +957,18 @@
       document.getElementById('vybe-tier-modal').classList.add('hidden');
     }
 
+    function stepTierModalSlide(delta) {
+      const nextIdx = (activeTierModalSlide + delta + BPI_REWARDS_TIERS.length) % BPI_REWARDS_TIERS.length;
+      selectTierModalSlide(nextIdx);
+    }
+
     function selectTierModalSlide(idx) {
+      activeTierModalSlide = idx;
       const tier = BPI_REWARDS_TIERS[idx] || BPI_REWARDS_TIERS[0];
       const banner = document.getElementById('tier-modal-banner');
       banner.textContent = tier.name;
-      banner.className = `w-full py-9 rounded-xl ${tier.bgClass} ${tier.textClass} font-extrabold text-xl tracking-widest uppercase shadow-sm transition-colors duration-200`;
+      banner.className = `w-full py-10 rounded-2xl ${tier.bgClass} ${tier.textClass} font-extrabold text-xl tracking-[0.14em] uppercase shadow-sm transition-colors duration-200`;
       document.getElementById('tier-modal-range').textContent = tier.rangeText;
-
-      [0, 1, 2, 3].forEach(i => {
-        const btn = document.getElementById('tslide-btn-' + i);
-        btn.className = i === idx
-          ? 'py-1.5 rounded-lg text-[10px] font-extrabold bg-[#E31C25] text-white'
-          : 'py-1.5 rounded-lg text-[10px] font-extrabold bg-slate-100 text-[#1D1E20]';
-      });
     }
 
     function showRebateConfettiPopup(rebateAmt, rafflesEarned, stageLabel, paidAmt, ref) {
@@ -1409,9 +1425,13 @@
       const vState = getBorrowerVybeState(b.id);
 
       const switcher = document.getElementById('vybe-cust-switcher');
-      switcher.innerHTML = list.map(item => `
-        <option value="${item.id}" ${item.id === b.id ? 'selected' : ''} class="text-black">${item.name} (${item.id})</option>
-      `).join('');
+      switcher.innerHTML = list.map(item => {
+        const st = getBorrowerVybeState(item.id);
+        const tInfo = getTierForPoints(Number(st.rewardPoints) || 0);
+        return `
+          <option value="${item.id}" ${item.id === b.id ? 'selected' : ''} class="text-black">${item.name} (${item.id} • ${tInfo.current.name})</option>
+        `;
+      }).join('');
 
       document.getElementById('home-wallet-bal').textContent = Number(vState.walletBalance).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       document.getElementById('wallet-detail-bal').textContent = Number(vState.walletBalance).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -1446,9 +1466,20 @@
       const cur = tierInfo.current;
       const nxt = tierInfo.next;
 
+      const homeTierPill = document.getElementById('home-tier-pill');
+      homeTierPill.textContent = cur.name;
+      homeTierPill.className = `px-1.5 py-0.5 rounded ${cur.bgClass} ${cur.textClass} text-[8.5px] font-extrabold uppercase tracking-wide`;
+
       const tierCard = document.getElementById('tier-card-container');
       tierCard.className = `rounded-2xl ${cur.bgClass} ${cur.textClass} shadow-lg overflow-hidden transition-colors duration-300`;
       document.getElementById('tier-meter-title').textContent = cur.name;
+
+      const infoBtn = tierCard.querySelector('button[aria-label="View All BPI Rewards Tiers"]');
+      if (infoBtn) {
+        infoBtn.className = cur.textClass === 'text-white'
+          ? 'w-6 h-6 rounded-full bg-white text-[#1D1E20] text-xs font-extrabold flex items-center justify-center shadow-sm hover:scale-105 transition-transform'
+          : 'w-6 h-6 rounded-full bg-white/90 text-[#1D1E20] text-xs font-extrabold flex items-center justify-center shadow-sm hover:scale-105 transition-transform';
+      }
 
       let ptsNeeded = 0;
       let progressRatio = 1;
@@ -1463,7 +1494,11 @@
 
       document.getElementById('tier-pts-needed').textContent = `${ptsNeeded.toLocaleString('en-PH')} POINTS`;
       const circumference = 263.89;
-      document.getElementById('tier-ring-circle').style.strokeDashoffset = (circumference * (1 - progressRatio)).toFixed(2);
+      const ringTrack = document.getElementById('tier-ring-track');
+      const ringCircle = document.getElementById('tier-ring-circle');
+      ringTrack.setAttribute('stroke', cur.ringTrack);
+      ringCircle.setAttribute('stroke', cur.ringColor);
+      ringCircle.style.strokeDashoffset = (circumference * (1 - progressRatio)).toFixed(2);
 
       document.getElementById('home-loan-unit').textContent = `${b.id} • ${b.unit}`;
       document.getElementById('home-loan-bal').textContent = php(b.outstanding);
