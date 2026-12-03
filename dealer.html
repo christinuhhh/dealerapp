@@ -237,18 +237,18 @@
     const LOGS_KEY = 'bpi_rlg_shared_payments_v3';
     const ACTIVE_CUSTOMER_KEY = 'bpi_rlg_active_customer_id_v3';
 
-    function classifyCollectionPolicy(daysLate, location, isAL = true, clientType = 'Individual') {
+function classifyCollectionPolicy(daysLate, location, isAL = true, clientType = 'Individual') {
       const redemptionYears = clientType === 'Corporate' ? '1.5 Years' : '1 Year';
       if (daysLate <= 0) {
         return { tier: 'Current', badge: 'Current', handler: 'Regular Servicing', redemptionYears };
       }
       if (daysLate <= 60) {
-        return { tier: '1-60 Days', badge: '1-60d • H.O. Collections', handler: '℅ H.O. Collections', redemptionYears };
+        return { tier: '1-60 Days Past Due', badge: '1-60d Past Due • H.O. Collections', handler: '℅ H.O. Collections', redemptionYears };
       }
       if (daysLate <= 90) {
-        return { tier: '61-90 Days', badge: '61-90d • Handling Unit (FDL)', handler: `${location}${isAL ? ' (Field AL)' : ''}`, redemptionYears };
+        return { tier: '61-90 Days Past Due', badge: '61-90d Past Due • Handling Unit (FDL)', handler: `${location}${isAL ? ' (Field AL)' : ''}`, redemptionYears };
       }
-      return { tier: '91-120+ Days (NPL)', badge: '91-120d • NPL / Foreclosure', handler: `${location} Legal`, redemptionYears };
+      return { tier: '91-120+ Days Past Due (NPL)', badge: '91-120d Past Due • NPL / Foreclosure', handler: `${location} Legal`, redemptionYears };
     }
 
     function generateInitial100Borrowers() {
