@@ -114,15 +114,15 @@
       </div>
     </section>
 
-    <!-- Main Workbench Grid -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-      <!-- Borrower Queue Table (Full-Height Card, No Dead White Gap) -->
-      <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden flex flex-col min-h-[760px]">
+<!-- Main Workbench Grid -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- Left Column: Collections Queue (Table fills 100% of the card down to the bottom border) -->
+      <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden flex flex-col lg:h-[860px]">
         <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between shrink-0">
           <h2 class="text-sm font-extrabold">Collections Queue</h2>
           <span id="queue-badge" class="text-xs font-bold text-[#0E7C7B]">0 of 0</span>
         </div>
-        <div class="overflow-x-auto overflow-y-auto flex-1 max-h-[820px]">
+        <div class="overflow-x-auto overflow-y-auto flex-1 min-h-0">
           <table class="w-full text-left border-collapse">
             <thead class="bg-[#F4F6F7] text-[10px] font-extrabold uppercase text-[#5F6D6E] sticky top-0 z-10">
               <tr>
@@ -138,22 +138,18 @@
         </div>
       </div>
 
-      <!-- Selected Account Workbench -->
-      <div class="lg:col-span-5 flex flex-col gap-4">
-        <div id="selected-account-workbench" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3"></div>
+      <!-- Right Column: Selected Account Workbench + Feeds (No extra white gap) -->
+      <div class="lg:col-span-5 flex flex-col gap-4 lg:h-[860px]">
+        <div id="selected-account-workbench" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3 shrink-0"></div>
 
-      <!-- Selected Account Workbench -->
-      <div class="lg:col-span-5 space-y-4">
-        <div id="selected-account-workbench" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3"></div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80 space-y-2">
-            <h3 class="text-xs font-extrabold uppercase text-[#5F6D6E]">Portfolio Actions Feed</h3>
-            <div id="portfolio-actions-feed" class="space-y-2 text-xs max-h-48 overflow-y-auto"></div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 flex-1 min-h-0">
+          <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80 flex flex-col min-h-0">
+            <h3 class="text-xs font-extrabold uppercase text-[#5F6D6E] mb-2 shrink-0">Portfolio Actions Feed</h3>
+            <div id="portfolio-actions-feed" class="space-y-2 text-xs flex-1 overflow-y-auto min-h-0"></div>
           </div>
-          <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80 space-y-2">
-            <h3 class="text-xs font-extrabold uppercase text-[#5F6D6E]">Synced Payments Feed</h3>
-            <div id="portfolio-payments-feed" class="space-y-2 text-xs max-h-48 overflow-y-auto"></div>
+          <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80 flex flex-col min-h-0">
+            <h3 class="text-xs font-extrabold uppercase text-[#5F6D6E] mb-2 shrink-0">Synced Payments Feed</h3>
+            <div id="portfolio-payments-feed" class="space-y-2 text-xs flex-1 overflow-y-auto min-h-0"></div>
           </div>
         </div>
       </div>
