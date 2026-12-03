@@ -1,298 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BPI RLG — Collections & Legal Recovery Dashboard</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'] },
-          colors: {
-            bpi: {
-              red: '#C8102E',
-              dark: '#1D292A',
-              muted: '#5F6D6E',
-              teal: '#0E7C7B',
-              bg: '#F4F6F7'
-            }
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    body { background-color: #F4F6F7; margin: 0; }
-    .rlg-card {
-      background: #FFFFFF;
-      border-radius: 16px;
-      border: 1px solid #E5E7EB;
-      box-shadow: 0 2px 10px rgba(29, 41, 42, 0.04);
-    }
-  </style>
-</head>
-<body class="font-sans text-[#1D292A] antialiased">
-
-  <!-- Toast -->
-  <div id="toast" class="fixed top-4 right-4 z-[95] hidden max-w-sm bg-[#1D292A] text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2">
-    <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-    <span id="toast-msg">Action recorded</span>
-  </div>
-
-  <!-- TOP DEMO SWITCHER BAR -->
-  <div class="bg-[#1D292A] text-white px-6 py-2 border-b border-slate-700 flex flex-wrap items-center justify-between gap-2">
-    <div class="flex items-center gap-3">
-      <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Demo Switcher</span>
-      <span class="text-[11px] text-slate-300 hidden sm:inline">BPI Retail Loans Group (RLG) &bull; Collections, FDL &amp; Foreclosure Console</span>
-    </div>
-    <div class="flex items-center gap-2">
-      <a href="dealer.html" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-[11px] font-bold text-white">Dealer Portal</a>
-      <a href="customer.html" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-[11px] font-bold text-white">BPI Mobile</a>
-      <a href="vybe.html" class="px-2.5 py-1 rounded bg-[#E31C25] hover:bg-red-700 text-[11px] font-bold text-white">VYBE App</a>
-    </div>
-  </div>
-
-  <!-- HEADER -->
-  <header class="bg-white border-b border-slate-200 px-6 py-3.5">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-[#C8102E] text-white flex items-center justify-center font-extrabold text-xs shadow-sm">
-          BPI
-        </div>
-        <div>
-          <h1 class="text-base font-extrabold text-[#1D292A] tracking-tight">RLG Motorcycle Loan Collections &amp; Recovery</h1>
-          <p class="text-[11px] text-[#5F6D6E]">Filter-Reactive Portfolio Charts, Delinquency Staging, Action Items &amp; Audit Trail</p>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2">
-        <button type="button" onclick="resetAllFilters()" class="px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-extrabold text-[#1D292A]">
-          Reset Filters
-        </button>
-        <button type="button" onclick="resetBalancedPortfolio()" class="px-3 py-2 rounded-xl border border-[#0E7C7B] bg-teal-50 hover:bg-teal-100 text-xs font-extrabold text-[#0E7C7B]">
-          Reset Demo Data
-        </button>
-        <button type="button" onclick="simulateBatchAging()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold shadow-sm">
-          +30 DPD Aging Test
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main class="max-w-7xl mx-auto px-6 py-5 space-y-5">
-
-    <!-- KPI SUMMARY STRIP (REACTIVE TO ACTIVE FILTERS) -->
-    <section class="grid grid-cols-2 lg:grid-cols-5 gap-3.5">
-      <div class="rlg-card p-3.5">
-        <p class="text-[10px] font-bold uppercase tracking-wider text-[#5F6D6E]">Filtered Exposure</p>
-        <strong id="kpi-total-bal" class="text-lg font-extrabold text-[#1D292A] block mt-0.5">PHP 0.00</strong>
-        <span id="kpi-acct-count" class="text-[11px] text-[#0E7C7B] font-bold">0 Matching Accounts</span>
-      </div>
-
-      <div class="rlg-card p-3.5 border-l-4 border-emerald-500">
-        <p class="text-[10px] font-bold uppercase tracking-wider text-[#5F6D6E]">Current (0 DPD)</p>
-        <strong id="kpi-current-count" class="text-lg font-extrabold text-emerald-700 block mt-0.5">0</strong>
-        <span class="text-[11px] text-[#5F6D6E]">Good Standing Accounts</span>
-      </div>
-
-      <div class="rlg-card p-3.5 border-l-4 border-amber-400">
-        <p class="text-[10px] font-bold uppercase tracking-wider text-[#5F6D6E]">1–60 DPD (H.O. Coll.)</p>
-        <strong id="kpi-tier1-count" class="text-lg font-extrabold text-amber-700 block mt-0.5">0</strong>
-        <span class="text-[11px] text-[#5F6D6E]">Call / SMS &amp; PTP Stage</span>
-      </div>
-
-      <div class="rlg-card p-3.5 border-l-4 border-orange-500">
-        <p class="text-[10px] font-bold uppercase tracking-wider text-[#5F6D6E]">61–90 DPD (FDL / AL)</p>
-        <strong id="kpi-tier2-count" class="text-lg font-extrabold text-orange-700 block mt-0.5">0</strong>
-        <span class="text-[11px] text-[#5F6D6E]">Final Demand &amp; Field Visit</span>
-      </div>
-
-      <div class="rlg-card p-3.5 border-l-4 border-[#C8102E]">
-        <p class="text-[10px] font-bold uppercase tracking-wider text-[#5F6D6E]">91–120+ DPD (NPL)</p>
-        <strong id="kpi-tier3-count" class="text-lg font-extrabold text-[#C8102E] block mt-0.5">0</strong>
-        <span class="text-[11px] text-[#5F6D6E]">Foreclosure &amp; Redemption</span>
-      </div>
-    </section>
-
-    <!-- ANALYTICAL CHARTS ABOVE THE LIST (UPDATES WITH FILTERS) -->
-    <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-      <div class="rlg-card p-4 flex flex-col justify-between space-y-3">
-        <div class="flex items-center justify-between">
-          <div>
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#1D292A]">Exposure by Delinquency Stage</h3>
-            <p class="text-[10px] text-[#5F6D6E]">Outstanding PHP &amp; account count per DPD bucket</p>
-          </div>
-          <span class="px-2 py-0.5 rounded bg-slate-100 text-[#1D292A] text-[10px] font-extrabold">DPD Buckets</span>
-        </div>
-        <div id="chart-dpd-columns" class="pt-1"></div>
-      </div>
-
-      <div class="rlg-card p-4 flex flex-col justify-between space-y-3">
-        <div class="flex items-center justify-between">
-          <div>
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#1D292A]">Portfolio Health Ratio</h3>
-            <p class="text-[10px] text-[#5F6D6E]">Current (0 DPD) vs. Past Due (&gt;0 DPD)</p>
-          </div>
-          <span id="chart-health-badge" class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-extrabold">Healthy</span>
-        </div>
-        <div id="chart-donut-health"></div>
-      </div>
-
-      <div class="rlg-card p-4 flex flex-col justify-between space-y-3">
-        <div class="flex items-center justify-between">
-          <div>
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#1D292A]">Branch Exposure &amp; Risk Mix</h3>
-            <p class="text-[10px] text-[#5F6D6E]">Current (green) vs. Past Due (red) by branch</p>
-          </div>
-          <div class="flex items-center gap-2 text-[9px] font-extrabold">
-            <span class="flex items-center gap-1 text-emerald-700"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Current</span>
-            <span class="flex items-center gap-1 text-[#C8102E]"><span class="w-2 h-2 rounded-full bg-[#C8102E]"></span>Past Due</span>
-          </div>
-        </div>
-        <div id="chart-locations-stacked" class="space-y-2.5 text-xs"></div>
-      </div>
-    </section>
-
-    <!-- ROW 2: COMPACT SCROLLABLE CUSTOMER LIST + NATURAL-HEIGHT CLIENT PANEL (NO UNNECESSARY STRETCHING) -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-
-      <!-- LEFT COLUMN (7 COLS): SEARCH + FILTERS + COMPACT SCROLLABLE CUSTOMER LIST -->
-      <div class="lg:col-span-7">
-        <div class="rlg-card overflow-hidden">
-          <div class="p-4 border-b border-slate-200 bg-white space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <h2 class="text-sm font-extrabold text-[#1D292A]">Borrower Collections Queue</h2>
-                <p class="text-[11px] text-[#5F6D6E]">Scrollable list &bull; Click any customer to inspect Action Items on the right</p>
-              </div>
-              <span id="queue-badge" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-[#1D292A] text-[11px] font-extrabold shrink-0">0 Accounts</span>
-            </div>
-
-            <!-- Search Box + Primary Filters -->
-            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-              <div class="sm:col-span-4 relative">
-                <svg class="w-3.5 h-3.5 text-[#5F6D6E] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
-                </svg>
-                <input
-                  id="search-borrower"
-                  type="text"
-                  oninput="renderDashboard()"
-                  placeholder="Search Loan #, name, unit..."
-                  class="w-full rounded-xl border border-slate-300 bg-[#F4F6F7] pl-8 pr-2.5 py-1.5 text-xs font-semibold text-[#1D292A] placeholder:text-[#5F6D6E] focus:bg-white focus:border-[#0E7C7B] focus:outline-none"
-                />
-              </div>
-
-              <div class="sm:col-span-3">
-                <select id="filter-pastdue" onchange="renderDashboard()" aria-label="Past Due Status Filter" class="w-full rounded-xl border border-slate-300 bg-[#F4F6F7] px-2.5 py-1.5 text-xs font-extrabold text-[#1D292A]">
-                  <option value="ALL">Status: All</option>
-                  <option value="CURRENT">Current (Not Past Due)</option>
-                  <option value="PASTDUE">Past Due Only</option>
-                </select>
-              </div>
-
-              <div class="sm:col-span-3">
-                <select id="filter-tier" onchange="renderDashboard()" aria-label="DPD Stage Filter" class="w-full rounded-xl border border-slate-300 bg-[#F4F6F7] px-2.5 py-1.5 text-xs font-extrabold text-[#1D292A]">
-                  <option value="ALL">DPD: All Stages</option>
-                  <option value="Current">0 DPD (Current)</option>
-                  <option value="1-60">1–60 DPD</option>
-                  <option value="61-90">61–90 DPD (FDL)</option>
-                  <option value="91-120">91–120+ DPD (NPL)</option>
-                </select>
-              </div>
-
-              <div class="sm:col-span-2">
-                <select id="filter-location" onchange="renderDashboard()" aria-label="Location Filter" class="w-full rounded-xl border border-slate-300 bg-[#F4F6F7] px-2.5 py-1.5 text-xs font-extrabold text-[#1D292A]">
-                  <option value="ALL">Location: All</option>
-                  <option value="Makati">Makati</option>
-                  <option value="Quezon City">Quezon City</option>
-                  <option value="Cebu">Cebu</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- Secondary Filters -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <select id="filter-client-type" onchange="renderDashboard()" aria-label="Client Type Filter" class="w-full rounded-xl border border-slate-200 bg-[#F4F6F7] px-2.5 py-1.5 text-[11px] font-bold text-[#1D292A]">
-                <option value="ALL">Client Type: All</option>
-                <option value="Individual">Individual (1-Yr Redemption)</option>
-                <option value="Corporate">Corporate (1.5-Yr Redemption)</option>
-              </select>
-
-              <select id="filter-al" onchange="renderDashboard()" aria-label="Field Endorsement AL Filter" class="w-full rounded-xl border border-slate-200 bg-[#F4F6F7] px-2.5 py-1.5 text-[11px] font-bold text-[#1D292A]">
-                <option value="ALL">Field AL: All Accounts</option>
-                <option value="AL_ONLY">AL Endorsed Only</option>
-                <option value="NO_AL">Non-AL Accounts</option>
-              </select>
-
-              <select id="filter-dealer" onchange="renderDashboard()" aria-label="Dealer Filter" class="w-full rounded-xl border border-slate-200 bg-[#F4F6F7] px-2.5 py-1.5 text-[11px] font-bold text-[#1D292A]">
-                <option value="ALL">Dealer: All Partners</option>
-                <option value="Motortrade">Motortrade</option>
-                <option value="Wheeltek">Wheeltek</option>
-                <option value="Sumisho Motor">Sumisho Motor</option>
-                <option value="Desmark">Desmark</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Compact Scrollable Customer Table (330px height with sticky thead) -->
-          <div class="h-[330px] overflow-y-auto overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead class="sticky top-0 z-10 bg-[#F4F6F7] shadow-[0_1px_0_0_#E5E7EB]">
-                <tr class="text-[10px] font-extrabold uppercase tracking-wider text-[#5F6D6E]">
-                  <th class="py-2.5 px-4">Account &amp; Borrower</th>
-                  <th class="py-2.5 px-3">DPD / Past Due</th>
-                  <th class="py-2.5 px-3">Next Action Item</th>
-                  <th class="py-2.5 px-3">Last Action Taken</th>
-                  <th class="py-2.5 px-4 text-right">Open</th>
-                </tr>
-              </thead>
-              <tbody id="borrower-table-body" class="divide-y divide-slate-100"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- RIGHT COLUMN (5 COLS): COMPACT SINGLE-CUSTOMER PANEL (NO FORCED STRETCH) -->
-      <aside class="lg:col-span-5">
-        <div id="selected-account-workbench" class="rlg-card p-4 space-y-3 border-t-4 border-[#C8102E]">
-          <!-- Populated dynamically -->
-        </div>
-      </aside>
-    </section>
-
-    <!-- ROW 3: PORTFOLIO AUDIT & PAYMENTS BOXES BELOW -->
-    <section class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-1">
-      <div class="rlg-card p-4 space-y-3">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-          <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#1D292A]">Portfolio Actions Taken Log</h3>
-          <span class="px-2 py-0.5 rounded bg-teal-50 text-[#0E7C7B] text-[10px] font-extrabold">Audit Trail</span>
-        </div>
-        <div id="portfolio-actions-feed" class="space-y-2 max-h-52 overflow-y-auto text-xs pr-1"></div>
-      </div>
-
-      <div class="rlg-card p-4 space-y-3">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-          <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#1D292A]">Recent Payments Posted</h3>
-          <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-extrabold">Live Sync</span>
-        </div>
-        <div id="portfolio-payments-feed" class="space-y-2 max-h-52 overflow-y-auto text-xs pr-1"></div>
-      </div>
-    </section>
-  </main>
-
-  <script>
+<script>
     const STORAGE_KEY = 'bpi_rlg_shared_borrowers_v3';
     const LOGS_KEY = 'bpi_rlg_shared_payments_v3';
     const ACTIONS_KEY = 'bpi_rlg_collections_actions_v1';
-    const PORTFOLIO_SEED_VERSION_KEY = 'bpi_rlg_portfolio_balanced_v2';
-
-    let selectedBorrowerId = null;
+    const ACTIVE_CUSTOMER_KEY = 'bpi_rlg_active_customer_id_v3';
 
     const DEFAULT_BORROWERS = [
       { id: 'LN-2026-9001', name: 'Carlo Mendoza', clientType: 'Individual', unit: 'Yamaha NMAX 155 ABS', dealer: 'Motortrade', location: 'Makati', srp: 151900, dpPct: 20, totalLoan: 145920, semiDue: 3040, outstanding: 108810, daysLate: 0, isAL: false },
@@ -311,10 +21,8 @@
 
     function getSharedBorrowers() {
       const raw = localStorage.getItem(STORAGE_KEY);
-      const seededVersion = localStorage.getItem(PORTFOLIO_SEED_VERSION_KEY);
-      if (!raw || seededVersion !== 'true') {
+      if (!raw) {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_BORROWERS));
-        localStorage.setItem(PORTFOLIO_SEED_VERSION_KEY, 'true');
         return DEFAULT_BORROWERS;
       }
       return JSON.parse(raw);
@@ -326,7 +34,7 @@
 
     function resetBalancedPortfolio() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_BORROWERS));
-      localStorage.setItem(PORTFOLIO_SEED_VERSION_KEY, 'true');
+      localStorage.setItem(ACTIVE_CUSTOMER_KEY, DEFAULT_BORROWERS[0].id);
       resetAllFilters();
       showToast('Restored balanced portfolio (8 Current / 4 Past Due)');
     }
@@ -564,8 +272,24 @@
     }
 
     function selectBorrower(id) {
-      selectedBorrowerId = id;
+      localStorage.setItem(ACTIVE_CUSTOMER_KEY, id);
       renderDashboard();
+    }
+
+    function syncDynamicFilterOptions(list) {
+      const locSel = document.getElementById('filter-location');
+      const curLoc = locSel.value;
+      const locations = [...new Set(list.map(b => b.location).filter(Boolean))].sort();
+      locSel.innerHTML = `<option value="ALL">Location: All</option>` +
+        locations.map(l => `<option value="${l}">${l}</option>`).join('');
+      if (locations.includes(curLoc)) locSel.value = curLoc;
+
+      const dealerSel = document.getElementById('filter-dealer');
+      const curDealer = dealerSel.value;
+      const dealers = [...new Set(list.map(b => b.dealer).filter(Boolean))].sort();
+      dealerSel.innerHTML = `<option value="ALL">Dealer: All Partners</option>` +
+        dealers.map(d => `<option value="${d}">${d}</option>`).join('');
+      if (dealers.includes(curDealer)) dealerSel.value = curDealer;
     }
 
     function renderFilterCharts(filtered) {
@@ -579,12 +303,7 @@
       ];
 
       let pastDueBal = 0, pastDueCount = 0, currentBal = 0, currentCount = 0;
-
-      const locMap = {
-        'Makati': { currentBal: 0, pastDueBal: 0, count: 0 },
-        'Quezon City': { currentBal: 0, pastDueBal: 0, count: 0 },
-        'Cebu': { currentBal: 0, pastDueBal: 0, count: 0 }
-      };
+      const locMap = {};
 
       filtered.forEach(b => {
         const meta = classifyAccount(b);
@@ -678,8 +397,9 @@
         </div>
       `;
 
-      const maxLocTotal = Math.max(1, ...Object.values(locMap).map(v => v.currentBal + v.pastDueBal));
-      document.getElementById('chart-locations-stacked').innerHTML = Object.entries(locMap).map(([locName, info]) => {
+      const locEntries = Object.entries(locMap).sort((a, b) => (b[1].currentBal + b[1].pastDueBal) - (a[1].currentBal + a[1].pastDueBal));
+      const maxLocTotal = Math.max(1, ...locEntries.map(([, v]) => v.currentBal + v.pastDueBal));
+      document.getElementById('chart-locations-stacked').innerHTML = locEntries.slice(0, 5).map(([locName, info]) => {
         const locTotal = info.currentBal + info.pastDueBal;
         const barWidthPct = locTotal > 0 ? Math.max(8, Math.round((locTotal / maxLocTotal) * 100)) : 0;
         const curShare = locTotal > 0 ? Math.round((info.currentBal / locTotal) * 100) : 0;
@@ -704,6 +424,8 @@
     function renderDashboard() {
       const list = getSharedBorrowers();
       if (!list.length) return;
+
+      syncDynamicFilterOptions(list);
 
       const store = getActionsStore();
       const query = (document.getElementById('search-borrower').value || '').trim().toLowerCase();
@@ -734,6 +456,7 @@
         return matchesPastDue && matchesTier && matchesLocation && matchesClientType && matchesAL && matchesDealer && matchesSearch;
       });
 
+      let selectedBorrowerId = localStorage.getItem(ACTIVE_CUSTOMER_KEY);
       if (filtered.length > 0) {
         if (!selectedBorrowerId || !filtered.some(b => b.id === selectedBorrowerId)) {
           selectedBorrowerId = filtered[0].id;
@@ -772,7 +495,7 @@
             const isSelected = b.id === selectedBorrowerId;
 
             return `
-              <tr onclick="selectBorrower('${b.id}')" class="cursor-pointer transition-colors ${isSelected ? 'bg-rose-50/85' : 'hover:bg-slate-50'}">
+              <tr id="row-${b.id}" onclick="selectBorrower('${b.id}')" class="cursor-pointer transition-colors ${isSelected ? 'bg-rose-50/85' : 'hover:bg-slate-50'}">
                 <td class="py-2.5 px-4">
                   <div class="flex items-center gap-1.5">
                     <span class="font-extrabold text-[#1D292A]">${b.name}</span>
@@ -840,6 +563,7 @@
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${sMeta.badgeClass}">${sMeta.tierLabel}</span>
                 <span class="text-[11px] font-mono font-bold text-[#5F6D6E]">${sb.id}</span>
                 ${sb.isAL ? `<span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 text-[9px] font-extrabold">AL Endorsed</span>` : ''}
+                <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[9px] font-extrabold">Synced Active</span>
               </div>
               <h2 class="text-base font-extrabold text-[#1D292A] mt-1">${sb.name}</h2>
               <p class="text-[11px] text-[#5F6D6E]">${sb.unit} &bull; ${sb.location} &bull; ${sb.dealer}</p>
@@ -852,7 +576,6 @@
             </div>
           </div>
 
-          <!-- SECTION 1: ACTION ITEMS CHECKLIST -->
           <div class="space-y-1.5">
             <div class="flex items-center justify-between">
               <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#1D292A]">Action Items (Next Steps)</h3>
@@ -891,7 +614,6 @@
             </div>
           </div>
 
-          <!-- SECTION 2: LOG ACTION TAKEN -->
           <div class="pt-2.5 border-t border-slate-100 space-y-1.5">
             <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#1D292A]">Record Action Taken</h3>
 
@@ -921,7 +643,6 @@
             </div>
           </div>
 
-          <!-- SECTION 3: ACTIONS TAKEN HISTORY FOR SELECTED BORROWER -->
           <div class="pt-2.5 border-t border-slate-100 space-y-1.5">
             <div class="flex items-center justify-between">
               <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#1D292A]">Actions Taken History (${sLogs.length})</h3>
@@ -962,7 +683,7 @@
       const logs = getSharedLogs().filter(l => filteredIds.has(l.borrowerId));
       document.getElementById('portfolio-payments-feed').innerHTML = logs.length
         ? logs.slice(0, 8).map(l => `
-            <div class="p-2.5 rounded-xl bg-[#F4F6F7] flex items-center justify-between gap-2">
+            <div onclick="selectBorrower('${l.borrowerId}')" class="p-2.5 rounded-xl bg-[#F4F6F7] hover:bg-slate-100 cursor-pointer flex items-center justify-between gap-2">
               <div>
                 <p class="font-extrabold text-[#1D292A]">${l.buyer} <span class="font-mono text-[10px] text-[#5F6D6E]">(${l.borrowerId})</span></p>
                 <p class="text-[10px] text-[#5F6D6E]">${l.dealer} &bull; ${l.time}</p>
@@ -974,12 +695,12 @@
     }
 
     window.addEventListener('storage', (e) => {
-      if (e.key === STORAGE_KEY || e.key === LOGS_KEY || e.key === ACTIONS_KEY) {
+      if ([STORAGE_KEY, LOGS_KEY, ACTIONS_KEY, ACTIVE_CUSTOMER_KEY].includes(e.key)) {
         renderDashboard();
       }
     });
 
+    window.addEventListener('focus', renderDashboard);
+
     renderDashboard();
   </script>
-</body>
-</html>

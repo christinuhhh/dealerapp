@@ -875,8 +875,13 @@
     function getSharedBorrowers() {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) {
-        window.location.href = 'dealer.html';
-        return [];
+        const fallback = [
+          { id: 'LN-2026-9001', name: 'Carlo Mendoza', clientType: 'Individual', unit: 'Yamaha NMAX 155 ABS', dealer: 'Motortrade', location: 'Makati', srp: 151900, dpPct: 20, totalLoan: 145920, semiDue: 3040, outstanding: 108810, daysLate: 0, isAL: false, currentStreakMonths: 2 },
+          { id: 'LN-2026-9002', name: 'Bianca Reyes', clientType: 'Individual', unit: 'Honda PCX 160 ABS', dealer: 'Wheeltek', location: 'Quezon City', srp: 149900, dpPct: 20, totalLoan: 144000, semiDue: 3000, outstanding: 126000, daysLate: 38, isAL: false, currentStreakMonths: 0 },
+          { id: 'LN-2026-9003', name: 'Jerome Villanueva', clientType: 'Individual', unit: 'Yamaha Aerox 155 S', dealer: 'Sumisho Motor', location: 'Makati', srp: 145000, dpPct: 15, totalLoan: 147840, semiDue: 3080, outstanding: 135520, daysLate: 74, isAL: true, currentStreakMonths: 0 }
+        ];
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(fallback));
+        return fallback;
       }
       const parsed = JSON.parse(raw);
       return parsed.map(b => ({ currentStreakMonths: b.daysLate === 0 ? 2 : 0, ...b }));
@@ -1420,7 +1425,11 @@
     function renderVybeApp() {
       const list = getSharedBorrowers();
       if (!list.length) return;
-      const activeId = localStorage.getItem(ACTIVE_CUSTOMER_KEY) || list[0].id;
+      let activeId = localStorage.getItem(ACTIVE_CUSTOMER_KEY);
+      if (!activeId || !list.some(item => item.id === activeId)) {
+        activeId = list[0].id;
+        localStorage.setItem(ACTIVE_CUSTOMER_KEY, activeId);
+      }
       const b = list.find(item => item.id === activeId) || list[0];
       const vState = getBorrowerVybeState(b.id);
 
@@ -1591,6 +1600,8 @@
         renderVybeApp();
       }
     });
+
+    window.addEventListener('focus', renderVybeApp);
 
     renderVybeApp();
   </script>

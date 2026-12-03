@@ -1,335 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>BPI Dealer Partner App — Mobile</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'] },
-          colors: {
-            bpi: {
-              red: '#C8102E',
-              dark: '#1D292A',
-              muted: '#5F6D6E',
-              teal: '#0E7C7B',
-              bg: '#F4F6F6'
-            }
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    body { background-color: #18181b; margin: 0; -webkit-tap-highlight-color: transparent; }
-    .device-shell {
-      max-width: 430px;
-      min-height: 100vh;
-      margin: 0 auto;
-      background: #F4F6F6;
-      position: relative;
-      padding-bottom: 92px;
-      box-shadow: 0 25px 60px rgba(0,0,0,0.55);
-    }
-    .bpi-surface {
-      background: #FFFFFF;
-      border-radius: 18px;
-      box-shadow: 0 3px 14px rgba(29, 41, 42, 0.05);
-    }
-  </style>
-</head>
-<body class="font-sans text-[#1D292A] antialiased">
-
-  <div class="device-shell overflow-x-hidden">
-    <!-- Toast -->
-    <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[90] hidden max-w-[380px] w-[90%] bg-[#1D292A] text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2">
-      <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-      <span id="toast-msg">Updated</span>
-    </div>
-
-<!-- DEMO DISCLAIMER & APP SWITCHER BAR -->
-    <div class="bg-[#1D292A] text-white px-4 py-2.5 border-b border-slate-700 space-y-1.5">
-      <div class="flex items-center justify-between">
-        <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Prototype Demo Controls</span>
-        <span class="text-[10px] text-slate-300">Dealer Partner App</span>
-      </div>
-      <div class="grid grid-cols-3 gap-1.5">
-        <a href="customer.html" class="py-1.5 px-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-center text-[10px] font-bold text-white transition-colors">
-          BPI App
-        </a>
-        <a href="vybe.html" class="py-1.5 px-1.5 rounded-lg bg-[#E31C25] hover:bg-red-700 text-center text-[10px] font-bold text-white transition-colors">
-          VYBE App
-        </a>
-        <a href="dashboard.html" class="py-1.5 px-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-center text-[10px] font-bold text-white transition-colors">
-          RLG Dash
-        </a>
-      </div>
-      <p class="text-[10px] text-slate-300 leading-snug">
-        <strong class="text-amber-300">Disclaimer:</strong> App switcher buttons are strictly for demo purposes and will not appear in the actual plan where all apps are separated.
-      </p>
-    </div>
-
-    <!-- Header -->
-    <header class="px-5 pt-4 pb-3 flex items-center justify-between">
-      <div>
-        <div class="flex items-center gap-2">
-          <span class="px-2 py-0.5 rounded bg-[#C8102E] text-white font-extrabold text-[10px] tracking-wider">BPI</span>
-          <span class="text-[11px] font-bold text-[#5F6D6E]">Dealer Partner Portal</span>
-        </div>
-        <h1 class="text-lg font-extrabold text-[#1D292A] mt-0.5">Dealer Loan &amp; OTC Desk</h1>
-      </div>
-      <select id="dealer-branch-select" onchange="filterDealerList()" class="rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-[#1D292A]">
-        <option value="ALL">All Partner Branches</option>
-        <option value="Motortrade">Motortrade</option>
-        <option value="Wheeltek">Wheeltek</option>
-        <option value="Desmark">Desmark</option>
-        <option value="Motorcentral">Motorcentral</option>
-      </select>
-    </header>
-
-    <!-- TAB 1: OTC PAYMENT DESK -->
-    <div id="dtab-otc" class="px-5 space-y-4">
-      <!-- Borrower Search & Filters -->
-      <div class="bpi-surface p-4 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <h2 class="text-sm font-extrabold text-[#1D292A]">1. Select Borrower Account</h2>
-          <span id="dealer-count-badge" class="text-[11px] font-bold text-[#0E7C7B]">100 accounts</span>
-        </div>
-
-        <input id="dealer-search" type="text" oninput="filterDealerList()" placeholder="Search borrower name, Loan ID, unit, or city..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium" />
-
-        <!-- Status & Unit Filters Restored -->
-        <div class="grid grid-cols-2 gap-2">
-          <select id="dealer-status-filter" onchange="filterDealerList()" class="rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-[11px] font-bold text-[#1D292A]">
-            <option value="ALL">All Statuses</option>
-            <option value="Current">Current (0d)</option>
-            <option value="1-60 Days">1–60d (H.O. Collections)</option>
-            <option value="61-90 Days">61–90d (Handling Unit / FDL)</option>
-            <option value="91-120+ Days (NPL)">91–120d (NPL / Foreclosure)</option>
-          </select>
-          <select id="dealer-city-filter" onchange="filterDealerList()" class="rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-[11px] font-bold text-[#1D292A]">
-            <option value="ALL">All Units / Cities</option>
-            <option value="Baguio LSR">Baguio LSR</option>
-            <option value="Makati">Makati</option>
-            <option value="Quezon City">Quezon City</option>
-            <option value="Taguig">Taguig</option>
-            <option value="Pasig">Pasig</option>
-            <option value="Caloocan">Caloocan</option>
-            <option value="Cebu">Cebu</option>
-            <option value="Davao">Davao</option>
-          </select>
-        </div>
-
-        <div id="dealer-borrower-list" class="max-h-56 overflow-y-auto space-y-2 pr-1"></div>
-      </div>
-
-      <!-- Record OTC Payment Form -->
-      <form onsubmit="submitDealerPayment(event)" class="bpi-surface p-4 space-y-3">
-        <div class="flex items-start justify-between gap-2">
-          <div>
-            <p class="text-[10px] font-bold uppercase tracking-wider text-[#0E7C7B]">2. Record Over-The-Counter Payment</p>
-            <h3 id="otc-selected-name" class="text-base font-extrabold text-[#1D292A]">Carlo Mendoza</h3>
-            <p id="otc-handling-meta" class="text-[11px] text-[#5F6D6E]">Individual &bull; Baguio LSR</p>
-          </div>
-          <span id="otc-risk-pill" class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold shrink-0">Current</span>
-        </div>
-
-        <div class="p-3 rounded-xl bg-[#F4F6F6] grid grid-cols-3 gap-2 text-xs">
-          <div>
-            <span class="text-[#5F6D6E] text-[10px] block">Semi-Monthly</span>
-            <strong id="otc-semi-due" class="text-[#1D292A]">PHP 3,040.00</strong>
-          </div>
-          <div>
-            <span class="text-[#5F6D6E] text-[10px] block">Full Monthly</span>
-            <strong id="otc-monthly-due" class="text-[#C8102E]">PHP 6,080.00</strong>
-          </div>
-          <div class="text-right">
-            <span class="text-[#5F6D6E] text-[10px] block">Balance</span>
-            <strong id="otc-remaining" class="text-[#0E7C7B]">PHP 108,810.00</strong>
-          </div>
-        </div>
-
-        <!-- Quick Presets -->
-        <div class="space-y-1.5">
-          <p class="text-[10px] font-bold uppercase tracking-wider text-[#5F6D6E]">Quick Select: Daily, Semi-Monthly, or Monthly</p>
-          <div class="grid grid-cols-3 gap-1.5">
-            <button type="button" onclick="setDealerAmount(250)" class="py-2 rounded-xl border border-slate-200 bg-[#F4F6F6] hover:border-[#0E7C7B] text-center">
-              <span class="block text-[9px] font-bold text-[#5F6D6E]">Daily Small</span>
-              <strong class="text-xs font-extrabold text-[#1D292A]">₱250</strong>
-            </button>
-            <button type="button" onclick="setDealerAmount(500)" class="py-2 rounded-xl border border-slate-200 bg-[#F4F6F6] hover:border-[#0E7C7B] text-center">
-              <span class="block text-[9px] font-bold text-[#5F6D6E]">Daily</span>
-              <strong class="text-xs font-extrabold text-[#1D292A]">₱500</strong>
-            </button>
-            <button type="button" onclick="setDealerAmount(1000)" class="py-2 rounded-xl border border-slate-200 bg-[#F4F6F6] hover:border-[#0E7C7B] text-center">
-              <span class="block text-[9px] font-bold text-[#5F6D6E]">Daily / Extra</span>
-              <strong class="text-xs font-extrabold text-[#1D292A]">₱1,000</strong>
-            </button>
-          </div>
-
-          <div class="grid grid-cols-2 gap-1.5">
-            <button type="button" onclick="setDealerPreset('semi')" class="py-2 px-2 rounded-xl border border-teal-200 bg-teal-50/70 hover:bg-teal-100/70 text-center">
-              <span class="block text-[9px] font-extrabold text-[#0E7C7B]">Semi-Monthly (1 Cutoff)</span>
-              <strong id="btn-semi-label" class="text-xs font-extrabold text-[#1D292A]">PHP 3,040.00</strong>
-            </button>
-            <button type="button" onclick="setDealerPreset('monthly')" class="py-2 px-2 rounded-xl border border-rose-200 bg-rose-50/70 hover:bg-rose-100/70 text-center">
-              <span class="block text-[9px] font-extrabold text-[#C8102E]">Monthly (2 Cutoffs)</span>
-              <strong id="btn-monthly-label" class="text-xs font-extrabold text-[#1D292A]">PHP 6,080.00</strong>
-            </button>
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-[11px] font-bold text-[#5F6D6E] mb-1">Cash / OTC Amount Received (PHP)</label>
-          <input id="otc-amount" type="number" step="0.01" required placeholder="Enter daily, semi-monthly, monthly, or custom amount..." class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-extrabold text-[#1D292A]" />
-        </div>
-
-        <button type="submit" class="w-full py-3.5 rounded-xl bg-[#C8102E] hover:bg-red-800 text-white font-bold text-xs shadow-sm transition-colors">
-          Post Payment &amp; Sync to Customer &amp; RLG
-        </button>
-      </form>
-
-      <!-- Recent Dealer OTC Receipts -->
-      <div class="bpi-surface p-4 space-y-2.5">
-        <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#5F6D6E]">Recent Synced Receipts</h3>
-        <div id="dealer-receipts-feed" class="space-y-2 text-xs"></div>
-      </div>
-    </div>
-
-    <!-- TAB 2: NEW LOAN APPLICATION -->
-    <div id="dtab-apply" class="hidden px-5 space-y-4">
-      <form onsubmit="submitNewLoanApplication(event)" class="bpi-surface p-4 space-y-3">
-        <div>
-          <p class="text-[10px] font-bold uppercase tracking-wider text-[#C8102E]">BPI Motorcycle Loan Origination</p>
-          <h2 class="text-base font-extrabold text-[#1D292A]">New Buyer Application</h2>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
-            <label class="block text-[11px] font-bold text-[#5F6D6E] mb-1">Buyer / Account Name</label>
-            <input id="new-name" type="text" required placeholder="e.g., Marco Reyes" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold text-[#5F6D6E] mb-1">Client Type</label>
-            <select id="new-client-type" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold">
-              <option value="Individual">Individual</option>
-              <option value="Corporate">Corporate</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
-            <label class="block text-[11px] font-bold text-[#5F6D6E] mb-1">Handling Unit / City</label>
-            <select id="new-location" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold">
-              <option value="Baguio LSR">Baguio LSR</option>
-              <option value="Makati">Makati</option>
-              <option value="Quezon City">Quezon City</option>
-              <option value="Taguig">Taguig</option>
-              <option value="Pasig">Pasig</option>
-              <option value="Caloocan">Caloocan</option>
-              <option value="Cebu">Cebu</option>
-              <option value="Davao">Davao</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold text-[#5F6D6E] mb-1">Servicing Dealer</label>
-            <select id="new-dealer" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold">
-              <option value="Motortrade">Motortrade</option>
-              <option value="Wheeltek">Wheeltek</option>
-              <option value="Desmark">Desmark</option>
-              <option value="Motorcentral">Motorcentral</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
-            <label class="block text-[11px] font-bold text-[#5F6D6E] mb-1">Net Monthly Income</label>
-            <input id="new-income" type="number" required value="25000" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold text-[#5F6D6E] mb-1">Loan Classification</label>
-            <select id="new-al" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold">
-              <option value="true">AL (Auto / Motorcycle)</option>
-              <option value="false">Standard Loan</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-[11px] font-bold text-[#5F6D6E] mb-1">Motorcycle Unit &amp; SRP</label>
-          <select id="new-unit" onchange="recalcDealerQuote()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold">
-            <option value="Yamaha NMAX 155 ABS|155900">Yamaha NMAX 155 ABS — PHP 155,900</option>
-            <option value="Yamaha Aerox 155|125900">Yamaha Aerox 155 — PHP 125,900</option>
-            <option value="Honda ADV 160|166900">Honda ADV 160 — PHP 166,900</option>
-            <option value="Honda PCX 160 ABS|133900">Honda PCX 160 ABS — PHP 133,900</option>
-            <option value="Honda Click 125i|81900">Honda Click 125i — PHP 81,900</option>
-            <option value="Suzuki Raider R150 Fi|121900">Suzuki Raider R150 Fi — PHP 121,900</option>
-            <option value="Kawasaki Dominar 400|199900">Kawasaki Dominar 400 — PHP 199,900</option>
-          </select>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
-            <label class="block text-[11px] font-bold text-[#5F6D6E] mb-1">Downpayment %</label>
-            <select id="new-dp" onchange="recalcDealerQuote()" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold">
-              <option value="15">15% Downpayment</option>
-              <option value="20" selected>20% Downpayment</option>
-              <option value="30">30% Downpayment</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold text-[#5F6D6E] mb-1">Term (Months)</label>
-            <select id="new-term" onchange="recalcDealerQuote()" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold">
-              <option value="12">12 Months (24 Cutoffs)</option>
-              <option value="24" selected>24 Months (48 Cutoffs)</option>
-              <option value="36">36 Months (72 Cutoffs)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="p-3 rounded-xl bg-[#F4F6F6] space-y-1 text-xs">
-          <div class="flex justify-between">
-            <span class="text-[#5F6D6E]">Downpayment Cash Out:</span>
-            <strong id="q-dp">PHP 31,180.00</strong>
-          </div>
-          <div class="flex justify-between">
-            <span class="text-[#5F6D6E]">Total Contract (17% Add-on + Fees):</span>
-            <strong id="q-total">PHP 157,916.40</strong>
-          </div>
-          <div class="flex justify-between pt-1 border-t border-slate-200">
-            <span class="font-bold text-[#1D292A]">Semi-Monthly / Monthly:</span>
-            <strong id="q-semi" class="text-[#C8102E] text-sm">PHP 3,289.93 / 6,579.85</strong>
-          </div>
-        </div>
-
-        <button type="submit" class="w-full py-3.5 rounded-xl bg-[#0E7C7B] hover:bg-teal-800 text-white font-bold text-xs shadow-sm">
-          Submit &amp; Sync Loan to Customer &amp; RLG
-        </button>
-      </form>
-    </div>
-
-    <!-- Bottom Nav -->
-    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white border-t border-slate-200 px-4 py-2.5 flex items-center justify-around z-40">
-      <button type="button" onclick="switchDealerTab('otc')" id="dnav-otc" class="flex-1 flex flex-col items-center gap-1 text-[#C8102E] font-bold text-xs">
-        <span>OTC &amp; Daily Payments</span>
-        <span class="dnav-bar w-16 h-0.5 bg-[#C8102E] rounded-full"></span>
-      </button>
-      <button type="button" onclick="switchDealerTab('apply')" id="dnav-apply" class="flex-1 flex flex-col items-center gap-1 text-[#5F6D6E] font-medium text-xs">
-        <span>New Loan Application</span>
-        <span class="dnav-bar hidden w-16 h-0.5 bg-[#C8102E] rounded-full"></span>
-      </button>
-    </nav>
-  </div>
-
-  <script>
+<script>
     const STORAGE_KEY = 'bpi_rlg_shared_borrowers_v3';
     const LOGS_KEY = 'bpi_rlg_shared_payments_v3';
     const ACTIVE_CUSTOMER_KEY = 'bpi_rlg_active_customer_id_v3';
@@ -403,6 +72,7 @@
           handler: policy.handler,
           outstanding,
           totalLoan,
+          currentStreakMonths: daysLate === 0 ? 2 : 0,
           rateReductionStatus: i % 12 === 0 ? 'Approved (₱3,500 Fee • SMS Sent)' : 'Eligible',
           foreclosureStatus: daysLate > 90 ? 'Cert. of Sale Annotated' : 'None',
           redemptionStatus: daysLate > 90 ? `${policy.redemptionYears} Redemption` : 'N/A'
@@ -459,7 +129,7 @@
       localStorage.setItem(ACTIVE_CUSTOMER_KEY, id);
       renderDealerApp();
       const b = getSharedBorrowers().find(item => item.id === id);
-      if (b) showToast(`Selected ${b.name} (${b.id})`);
+      if (b) showToast(`Selected ${b.name} (${b.id}) across all apps`);
     }
 
     function setDealerAmount(amt) {
@@ -498,6 +168,7 @@
       target.outstanding = Math.max(0, Math.round((target.outstanding - amt) * 100) / 100);
       if (amt >= target.semiDue * 0.85) {
         target.daysLate = 0;
+        target.currentStreakMonths = (target.currentStreakMonths || 0) + 1;
         const reset = classifyCollectionPolicy(0, target.location, target.isAL, target.clientType);
         target.risk = reset.badge;
         target.collectionTier = reset.tier;
@@ -577,6 +248,7 @@
         income,
         semiDue,
         daysLate: 0,
+        currentStreakMonths: 0,
         risk: policy.badge,
         collectionTier: policy.tier,
         handler: policy.handler,
@@ -591,7 +263,7 @@
       localStorage.setItem(ACTIVE_CUSTOMER_KEY, newId);
 
       document.getElementById('new-name').value = '';
-      showToast(`Created ${newId} for ${name}!`);
+      showToast(`Created ${newId} for ${name} & synced to all apps!`);
       switchDealerTab('otc');
       renderDealerApp();
     }
@@ -667,7 +339,7 @@
         ? logs.map(l => `
             <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#F4F6F6]">
               <div>
-                <p class="font-bold text-[#1D292A]">${l.buyer} <span class="font-mono text-[10px] text-[#5F6D6E]">(${l.ref})</span></p>
+                <p class="font-bold text-[#1D292A]">${l.buyer} <span class="font-mono text-[10px] text-[#5F6D6E]">(${l.ref || l.borrowerId})</span></p>
                 <p class="text-[10px] text-[#5F6D6E]">${l.dealer} &bull; ${l.time}</p>
               </div>
               <strong class="text-[#0E7C7B]">${php(l.amount)}</strong>
@@ -682,9 +354,9 @@
       }
     });
 
+    window.addEventListener('focus', renderDealerApp);
+
     getSharedBorrowers();
     recalcDealerQuote();
     renderDealerApp();
   </script>
-</body>
-</html>
