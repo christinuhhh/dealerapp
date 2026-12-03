@@ -872,7 +872,7 @@
       `;
     }
 
-    function getSharedBorrowers() {
+function getSharedBorrowers() {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) {
         const fallback = [
@@ -1594,9 +1594,9 @@
           `).join('')
         : `<p class="text-[#6C757D] text-center py-3">No loan payments made from VYBE eWallet yet.</p>`;
     }
-
+    
     window.addEventListener('storage', (e) => {
-      if (e.key === STORAGE_KEY || e.key === LOGS_KEY || e.key === ACTIVE_CUSTOMER_KEY || e.key === VYBE_STATE_KEY) {
+      if ([STORAGE_KEY, LOGS_KEY, ACTIVE_CUSTOMER_KEY, VYBE_STATE_KEY].includes(e.key)) {
         renderVybeApp();
       }
     });

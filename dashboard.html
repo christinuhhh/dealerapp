@@ -1,3 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BPI RLG Collections &amp; Recovery Command Center</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { background: #F4F6F7; color: #1D292A; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; margin: 0; }
+  </style>
+</head>
+<body class="antialiased pb-10">
+  <!-- Toast -->
+  <div id="toast" class="fixed top-4 right-4 z-50 hidden bg-[#1D292A] text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+    <span id="toast-msg">Updated</span>
+  </div>
+
+  <!-- Top Bar & Demo Switcher -->
+  <header class="bg-[#1D292A] text-white px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">BPI Retail Loans Group (RLG)</span>
+      <h1 class="text-base font-extrabold">Motorcycle Loan Collections &amp; Recovery Workbench</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <button type="button" onclick="simulateBatchAging()" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 text-xs font-bold">+30 DPD Batch Aging</button>
+      <button type="button" onclick="resetBalancedPortfolio()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold">Reset Portfolio</button>
+      <div class="h-4 w-px bg-slate-600 mx-1"></div>
+      <a href="dealer.html" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-xs font-bold">Dealer</a>
+      <a href="customer.html" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-xs font-bold">BPI App</a>
+      <a href="vybe.html" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-xs font-bold">VYBE</a>
+      <a href="dashboard.html" class="px-2.5 py-1 rounded bg-[#C8102E] text-xs font-bold">RLG</a>
+    </div>
+  </header>
+
+  <main class="max-w-[1440px] mx-auto px-6 pt-5 space-y-5">
+    <!-- KPI Row -->
+    <section class="grid grid-cols-2 md:grid-cols-6 gap-3">
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 md:col-span-2">
+        <span class="text-[11px] font-bold text-[#5F6D6E]">Filtered Portfolio Balance</span>
+        <strong id="kpi-total-bal" class="text-xl font-extrabold block mt-1">PHP 0.00</strong>
+        <span id="kpi-acct-count" class="text-[11px] font-semibold text-[#0E7C7B]">0 of 0 Accounts</span>
+      </div>
+      <div class="bg-white rounded-2xl p-4 shadow-sm border-l-4 border-emerald-500">
+        <span class="text-[11px] font-bold text-[#5F6D6E]">Current (0 DPD)</span>
+        <strong id="kpi-current-count" class="text-2xl font-extrabold text-emerald-700 block mt-1">0</strong>
+      </div>
+      <div class="bg-white rounded-2xl p-4 shadow-sm border-l-4 border-amber-400">
+        <span class="text-[11px] font-bold text-[#5F6D6E]">1–60 DPD (H.O.)</span>
+        <strong id="kpi-tier1-count" class="text-2xl font-extrabold text-amber-700 block mt-1">0</strong>
+      </div>
+      <div class="bg-white rounded-2xl p-4 shadow-sm border-l-4 border-orange-500">
+        <span class="text-[11px] font-bold text-[#5F6D6E]">61–90 DPD (FDL)</span>
+        <strong id="kpi-tier2-count" class="text-2xl font-extrabold text-orange-700 block mt-1">0</strong>
+      </div>
+      <div class="bg-white rounded-2xl p-4 shadow-sm border-l-4 border-[#C8102E]">
+        <span class="text-[11px] font-bold text-[#5F6D6E]">91–120+ NPL</span>
+        <strong id="kpi-tier3-count" class="text-2xl font-extrabold text-[#C8102E] block mt-1">0</strong>
+      </div>
+    </section>
+
+    <!-- Filters Bar -->
+    <section class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 grid grid-cols-2 md:grid-cols-8 gap-2">
+      <input id="search-borrower" type="text" oninput="renderDashboard()" placeholder="Search borrower, Loan ID, unit..." class="md:col-span-2 rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+      <select id="filter-pastdue" onchange="renderDashboard()" class="rounded-xl border border-slate-300 bg-[#F4F6F7] px-2.5 py-2 text-xs font-bold">
+        <option value="ALL">Status: All</option>
+        <option value="PASTDUE">Past Due Only</option>
+        <option value="CURRENT">Current Only</option>
+      </select>
+      <select id="filter-tier" onchange="renderDashboard()" class="rounded-xl border border-slate-300 bg-[#F4F6F7] px-2.5 py-2 text-xs font-bold">
+        <option value="ALL">DPD Tier: All</option>
+        <option value="Current">Current</option>
+        <option value="1-60">1–60 DPD</option>
+        <option value="61-90">61–90 DPD (FDL)</option>
+        <option value="91-120">91–120+ NPL</option>
+      </select>
+      <select id="filter-location" onchange="renderDashboard()" class="rounded-xl border border-slate-300 bg-[#F4F6F7] px-2.5 py-2 text-xs font-bold">
+        <option value="ALL">Location: All</option>
+      </select>
+      <select id="filter-client-type" onchange="renderDashboard()" class="rounded-xl border border-slate-300 bg-[#F4F6F7] px-2.5 py-2 text-xs font-bold">
+        <option value="ALL">Client: All</option>
+        <option value="Individual">Individual</option>
+        <option value="Corporate">Corporate</option>
+      </select>
+      <select id="filter-al" onchange="renderDashboard()" class="rounded-xl border border-slate-300 bg-[#F4F6F7] px-2.5 py-2 text-xs font-bold">
+        <option value="ALL">AL: All</option>
+        <option value="AL_ONLY">AL Endorsed</option>
+        <option value="NO_AL">Non-AL</option>
+      </select>
+      <select id="filter-dealer" onchange="renderDashboard()" class="rounded-xl border border-slate-300 bg-[#F4F6F7] px-2.5 py-2 text-xs font-bold">
+        <option value="ALL">Dealer: All</option>
+      </select>
+    </section>
+
+    <!-- Charts Row -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#5F6D6E]">Exposure by Delinquency Stage</h3>
+        <div id="chart-dpd-columns"></div>
+      </div>
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+        <div class="flex items-center justify-between mb-1">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#5F6D6E]">Portfolio Health</h3>
+          <span id="chart-health-badge" class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-extrabold">0% Current</span>
+        </div>
+        <div id="chart-donut-health"></div>
+      </div>
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-2">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#5F6D6E]">Top Branch Exposure</h3>
+        <div id="chart-locations-stacked" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- Main Workbench Grid -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Borrower Queue Table -->
+      <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+          <h2 class="text-sm font-extrabold">Collections Queue</h2>
+          <span id="queue-badge" class="text-xs font-bold text-[#0E7C7B]">0 of 0</span>
+        </div>
+        <div class="overflow-x-auto max-h-[540px]">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-[#F4F6F7] text-[10px] font-extrabold uppercase text-[#5F6D6E] sticky top-0">
+              <tr>
+                <th class="py-2.5 px-4">Borrower &amp; Unit</th>
+                <th class="py-2.5 px-3">Stage &amp; Handler</th>
+                <th class="py-2.5 px-3">Next Action Item</th>
+                <th class="py-2.5 px-3">Latest Action</th>
+                <th class="py-2.5 px-4 text-right">Select</th>
+              </tr>
+            </thead>
+            <tbody id="borrower-table-body" class="divide-y divide-slate-100 text-xs"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Selected Account Workbench -->
+      <div class="lg:col-span-5 space-y-4">
+        <div id="selected-account-workbench" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3"></div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80 space-y-2">
+            <h3 class="text-xs font-extrabold uppercase text-[#5F6D6E]">Portfolio Actions Feed</h3>
+            <div id="portfolio-actions-feed" class="space-y-2 text-xs max-h-48 overflow-y-auto"></div>
+          </div>
+          <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80 space-y-2">
+            <h3 class="text-xs font-extrabold uppercase text-[#5F6D6E]">Synced Payments Feed</h3>
+            <div id="portfolio-payments-feed" class="space-y-2 text-xs max-h-48 overflow-y-auto"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PASTE YOUR dashboard_2.html <script> BLOCK RIGHT HERE BEFORE </body> -->
+
 <script>
     const STORAGE_KEY = 'bpi_rlg_shared_borrowers_v3';
     const LOGS_KEY = 'bpi_rlg_shared_payments_v3';

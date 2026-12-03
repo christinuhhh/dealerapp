@@ -1,3 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BPI Mobile App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { background-color: #18181b; margin: 0; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    .device-shell { max-width: 430px; min-height: 100vh; margin: 0 auto; background: #F7F8F8; position: relative; padding-bottom: 84px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+  </style>
+</head>
+<body class="text-[#1D292A] antialiased">
+  <div class="device-shell overflow-x-hidden">
+    <!-- Toast -->
+    <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[90] hidden max-w-[385px] w-[92%] bg-[#1D292A] text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5">
+      <span id="toast-dot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+      <span id="toast-msg">Updated</span>
+    </div>
+
+    <!-- Demo Switcher -->
+    <div class="bg-[#1D292A] text-white px-4 py-2 border-b border-slate-700 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5">
+        <a href="dealer.html" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[10px] font-bold text-white">Dealer</a>
+        <a href="customer.html" class="px-2 py-0.5 rounded bg-[#C8102E] text-[10px] font-bold text-white">BPI App</a>
+        <a href="vybe.html" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[10px] font-bold text-white">VYBE</a>
+        <a href="dashboard.html" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[10px] font-bold text-white">RLG</a>
+      </div>
+      <select id="cust-switcher" onchange="switchCustomerAccount(this.value)" class="rounded-full bg-white/15 border border-white/20 px-2.5 py-0.5 text-[10px] font-bold text-white"></select>
+    </div>
+
+    <!-- TAB: ACCOUNTS -->
+    <div id="bpi-tab-accounts" class="pb-6">
+      <header class="bg-white px-5 pt-4 pb-3 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-semibold text-[#5F6D6E]">Good day,</span>
+          <h1 id="cust-first-name" class="text-lg font-extrabold text-[#1D292A]">Carlo</h1>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="toggleBalancesVisibility()" class="px-2.5 py-1 rounded-full bg-[#EAEFEF] text-[11px] font-bold">Hide/Show</button>
+          <button type="button" onclick="openInboxModal()" class="relative p-2 rounded-full bg-[#EAEFEF]">
+            <span class="text-xs font-extrabold">&#9993;</span>
+            <span id="inbox-dot" class="hidden absolute top-1 right-1 w-2 h-2 rounded-full bg-[#C8102E]"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Advisory Banner -->
+      <div class="px-4 pt-3">
+        <div onclick="openInboxModal()" class="p-3 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex items-center justify-between gap-2 cursor-pointer">
+          <div>
+            <span id="advisory-tag" class="px-2 py-0.5 rounded bg-rose-50 text-[#C8102E] text-[9px] font-extrabold uppercase">New</span>
+            <p id="advisory-title" class="text-xs font-extrabold text-[#1D292A] mt-1">Advisory: Updated Online Banking Terms</p>
+            <p id="advisory-sub" class="text-[10px] text-[#5F6D6E]">Review changes here</p>
+          </div>
+          <span class="text-[#C8102E] font-extrabold">&rsaquo;</span>
+        </div>
+      </div>
+
+      <!-- Account Filter Pills -->
+      <div class="px-4 pt-4 flex gap-2 overflow-x-auto no-scrollbar">
+        <button type="button" id="pill-deposits" onclick="selectAccountPill('deposits')" class="px-4 py-2 rounded-full bg-[#2F3E40] text-white text-xs font-bold shrink-0">Deposits</button>
+        <button type="button" id="pill-loans" onclick="selectAccountPill('loans')" class="px-4 py-2 rounded-full bg-[#EAEFEF] text-[#1D292A] text-xs font-bold shrink-0">Loans</button>
+        <button type="button" id="pill-cards" onclick="selectAccountPill('cards')" class="px-4 py-2 rounded-full bg-[#EAEFEF] text-[#1D292A] text-xs font-bold shrink-0">Cards</button>
+        <button type="button" id="pill-investments" onclick="selectAccountPill('investments')" class="px-4 py-2 rounded-full bg-[#EAEFEF] text-[#1D292A] text-xs font-bold shrink-0">Investments</button>
+        <button type="button" id="pill-track" onclick="selectAccountPill('track')" class="px-4 py-2 rounded-full bg-[#EAEFEF] text-[#1D292A] text-xs font-bold shrink-0">Track &amp; Plan</button>
+      </div>
+
+      <!-- Deposits Subview -->
+      <div id="subview-deposits" class="px-4 pt-4 space-y-3">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+          <span class="text-[10px] font-bold text-[#5F6D6E]">PAYROLL ACCOUNT &bull; 3729745668</span>
+          <div class="mt-2 flex items-baseline gap-1">
+            <span class="text-xs font-bold text-[#5F6D6E]">PHP</span>
+            <strong id="dep-payroll-bal" class="text-2xl font-extrabold">18,450.00</strong>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+          <span class="text-[10px] font-bold text-[#5F6D6E]">SAVINGS ACCOUNT &bull; 4019022138</span>
+          <div class="mt-2 flex items-baseline gap-1">
+            <span class="text-xs font-bold text-[#5F6D6E]">PHP</span>
+            <strong id="dep-savings-bal" class="text-2xl font-extrabold">6,200.00</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loans Subview -->
+      <div id="subview-loans" class="hidden px-4 pt-4 space-y-3">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border-l-4 border-[#C8102E] space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase text-[#5F6D6E]">BPI Motorcycle Loan</span>
+              <p id="loan-acct-num" class="text-xs font-extrabold text-[#1D292A] mt-0.5">LN-2026-9001 &bull; Yamaha NMAX 155 ABS</p>
+            </div>
+            <span id="loan-status-badge" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">Current</span>
+          </div>
+
+          <div class="flex items-baseline justify-between">
+            <div>
+              <span class="text-[10px] text-[#5F6D6E] block">Outstanding Balance</span>
+              <span class="text-xs font-bold text-[#5F6D6E]">PHP</span>
+              <strong id="loan-bal-val" class="text-2xl font-extrabold text-[#1D292A]">108,810.00</strong>
+            </div>
+            <div class="text-right">
+              <span class="text-[10px] text-[#5F6D6E] block">Semi-Monthly Due</span>
+              <strong id="loan-semi-val" class="text-xs font-extrabold">PHP 3,040.00</strong>
+            </div>
+          </div>
+
+          <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+            <div id="loan-progress-fill" class="h-full bg-[#0E7C7B] rounded-full" style="width: 25%"></div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="button" onclick="openPayModal()" class="py-2.5 rounded-xl bg-[#C8102E] text-white text-xs font-extrabold">Pay Loan</button>
+            <button type="button" onclick="openLoanJourney()" class="py-2.5 rounded-xl border border-slate-300 text-xs font-extrabold">Loan Journey</button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm space-y-2">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#5F6D6E]">Recent Loan Payments</h3>
+          <div id="loan-tx-list"></div>
+        </div>
+      </div>
+
+      <!-- Other Pills Subview -->
+      <div id="subview-other-pill" class="hidden px-4 pt-6">
+        <div class="bg-white rounded-2xl p-6 text-center shadow-sm">
+          <p id="other-pill-title" class="text-xs font-bold text-[#5F6D6E]">No accounts to display</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN: LOAN JOURNEY -->
+    <div id="bpi-screen-loan-journey" class="hidden p-4 space-y-4">
+      <div class="flex items-center justify-between">
+        <button type="button" onclick="closeLoanJourney()" class="text-xs font-extrabold text-[#C8102E]">&larr; Back to Accounts</button>
+        <span id="journey-status-pill" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">Current</span>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 shadow-sm space-y-2">
+        <h2 id="journey-unit-title" class="text-base font-extrabold">Yamaha NMAX 155 ABS</h2>
+        <p id="journey-acct-sub" class="text-xs text-[#5F6D6E]">LN-2026-9001</p>
+        <div class="grid grid-cols-2 gap-2 pt-2 text-xs">
+          <div class="p-2.5 rounded-xl bg-[#F7F8F8]"><span class="text-[10px] text-[#5F6D6E] block">Outstanding</span><strong id="journey-bal">PHP 108,810.00</strong></div>
+          <div class="p-2.5 rounded-xl bg-[#F7F8F8]"><span class="text-[10px] text-[#5F6D6E] block">Semi / Monthly</span><strong id="journey-sched">PHP 3,040.00 / PHP 6,080.00</strong></div>
+        </div>
+      </div>
+
+      <div id="journey-steps-container" class="bg-white rounded-2xl p-4 shadow-sm space-y-3"></div>
+    </div>
+
+    <!-- TAB: MOVE -->
+    <div id="bpi-tab-move" class="hidden p-4 space-y-3">
+      <h2 class="text-base font-extrabold">Move Money &amp; Pay Loans</h2>
+      <button type="button" onclick="openPayModal()" class="w-full p-4 rounded-2xl bg-white shadow-sm text-left flex items-center justify-between">
+        <div>
+          <p class="text-sm font-extrabold">Pay BPI Motorcycle Loan</p>
+          <p class="text-xs text-[#5F6D6E]">Pay via Deposit Account, VYBE, GCash, or OTC</p>
+        </div>
+        <span class="text-[#C8102E] font-extrabold">&rsaquo;</span>
+      </button>
+    </div>
+
+    <!-- TAB: PRODUCTS -->
+    <div id="bpi-tab-products" class="hidden p-4 space-y-3">
+      <h2 class="text-base font-extrabold">BPI Products</h2>
+      <div class="bg-white rounded-2xl p-4 shadow-sm space-y-2">
+        <h3 class="text-sm font-extrabold">BPI Motorcycle Loan</h3>
+        <p class="text-xs text-[#5F6D6E]">Flexible 12 to 36 month financing with VYBE cashback rewards.</p>
+        <button type="button" onclick="openApplyLoanWebNotice()" class="px-4 py-2 rounded-xl bg-[#C8102E] text-white text-xs font-extrabold">Apply Online</button>
+      </div>
+    </div>
+
+    <!-- TAB: MORE (CONNECTED WALLETS) -->
+    <div id="bpi-tab-more" class="hidden p-4 space-y-3">
+      <h2 class="text-base font-extrabold">Connected eWallets</h2>
+      <div class="bg-white rounded-2xl p-4 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs font-extrabold text-[#E31C25]">VYBE by BPI</p>
+          <p id="more-vybe-status" class="text-[11px] text-[#5F6D6E]">Not linked yet</p>
+        </div>
+        <button type="button" id="more-vybe-btn" onclick="openWalletLinkModal('vybe')" class="px-3 py-1.5 rounded-lg bg-[#E31C25] text-white text-[11px] font-extrabold">Connect</button>
+      </div>
+      <div class="bg-white rounded-2xl p-4 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs font-extrabold text-sky-600">GCash</p>
+          <p id="more-gcash-status" class="text-[11px] text-[#5F6D6E]">Not linked yet</p>
+        </div>
+        <button type="button" id="more-gcash-btn" onclick="openWalletLinkModal('gcash')" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-[11px] font-extrabold">Connect</button>
+      </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white border-t border-slate-200 px-4 py-2 flex items-center justify-around z-40">
+      <button type="button" id="nav-accounts" onclick="switchMainNav('accounts')" class="flex-1 flex flex-col items-center gap-1 text-[#C8102E] font-bold text-[11px]">
+        <span>Accounts</span><span class="nav-underline w-6 h-0.5 bg-[#C8102E]"></span>
+      </button>
+      <button type="button" id="nav-move" onclick="switchMainNav('move')" class="flex-1 flex flex-col items-center gap-1 text-[#5F6D6E] font-medium text-[11px]">
+        <span>Move</span><span class="nav-underline hidden w-6 h-0.5 bg-[#C8102E]"></span>
+      </button>
+      <button type="button" id="nav-products" onclick="switchMainNav('products')" class="flex-1 flex flex-col items-center gap-1 text-[#5F6D6E] font-medium text-[11px]">
+        <span>Products</span><span class="nav-underline hidden w-6 h-0.5 bg-[#C8102E]"></span>
+      </button>
+      <button type="button" id="nav-more" onclick="switchMainNav('more')" class="flex-1 flex flex-col items-center gap-1 text-[#5F6D6E] font-medium text-[11px]">
+        <span>More</span><span class="nav-underline hidden w-6 h-0.5 bg-[#C8102E]"></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- PAY LOAN MODAL -->
+  <div id="pay-modal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-end justify-center">
+    <div class="bg-white w-full max-w-[430px] rounded-t-3xl p-5 space-y-3 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-cust-title" class="text-sm font-extrabold">Pay Loan</h3>
+        <button type="button" onclick="closePayModal()" class="w-7 h-7 rounded-full bg-slate-100 font-bold">&times;</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" id="src-bpi-btn" onclick="selectPaymentSource('bpi')" class="p-2.5 rounded-xl border-2 border-[#C8102E] bg-rose-50/50 text-left">
+          <span class="text-xs font-extrabold block">BPI Deposit</span>
+          <span class="text-[10px] text-[#5F6D6E]">Payroll / Savings</span>
+        </button>
+        <button type="button" id="src-vybe-btn" onclick="selectPaymentSource('vybe')" class="p-2.5 rounded-xl border border-slate-200 bg-white text-left">
+          <div class="flex items-center justify-between"><span class="text-xs font-extrabold text-[#E31C25]">VYBE</span><span id="vybe-link-badge" class="text-[9px] font-extrabold">Not Linked</span></div>
+          <span id="modal-vybe-bal" class="text-[10px] text-[#5F6D6E]">Tap to connect</span>
+        </button>
+        <button type="button" id="src-gcash-btn" onclick="selectPaymentSource('gcash')" class="p-2.5 rounded-xl border border-slate-200 bg-white text-left">
+          <div class="flex items-center justify-between"><span class="text-xs font-extrabold text-sky-600">GCash</span><span id="gcash-link-badge" class="text-[9px] font-extrabold">Not Linked</span></div>
+          <span id="modal-gcash-sub" class="text-[10px] text-[#5F6D6E]">Tap to connect</span>
+        </button>
+        <button type="button" id="src-otc-btn" onclick="selectPaymentSource('otc')" class="p-2.5 rounded-xl border border-slate-200 bg-white text-left">
+          <span class="text-xs font-extrabold block">Branch / Partner OTC</span>
+          <span class="text-[10px] text-[#5F6D6E]">Reference #</span>
+        </button>
+      </div>
+
+      <div id="channel-panel-bpi">
+        <select id="bpi-debit-account-select" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold">
+          <option value="Payroll Account">PAYROLL ACCOUNT &bull; 3729745668</option>
+          <option value="Savings Account">SAVINGS ACCOUNT &bull; 4019022138</option>
+        </select>
+      </div>
+
+      <div id="channel-panel-connect-wallet" class="hidden p-3 rounded-xl bg-[#F7F8F8] space-y-2">
+        <p id="connect-wallet-heading" class="text-xs font-extrabold">Connect Wallet</p>
+        <span id="connect-wallet-name-inline" class="hidden"></span>
+        <input id="inline-wallet-mobile" type="text" placeholder="PH Mobile (e.g. 09171234567)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold" />
+        <input id="inline-wallet-loan" type="text" placeholder="BPI Loan Account # (e.g. LN-2026-9001)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold" />
+        <button type="button" onclick="submitInlineWalletLink()" class="w-full py-2 rounded-xl bg-[#1D292A] text-white text-xs font-extrabold">Verify &amp; Link Wallet</button>
+      </div>
+
+      <div id="channel-panel-vybe-linked" class="hidden p-2.5 rounded-xl bg-rose-50 text-xs">
+        Linked VYBE: <strong id="linked-vybe-mobile"></strong> (<span id="linked-vybe-loan"></span>)
+      </div>
+
+      <div id="channel-panel-gcash" class="hidden p-2.5 rounded-xl bg-sky-50 text-xs">
+        Linked GCash: <strong id="linked-gcash-mobile"></strong> (<span id="linked-gcash-loan"></span>)
+      </div>
+
+      <div id="channel-panel-otc" class="hidden p-3 rounded-xl bg-amber-50 text-xs space-y-1">
+        <p>Present Loan Account #: <strong id="otc-loan-acct-num">LN-2026-9001</strong> at any BPI Branch or Dealer OTC.</p>
+        <span id="otc-inline-acct" class="hidden"></span>
+      </div>
+
+      <div id="digital-amount-section" class="space-y-2.5">
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="setPayPreset('semi')" class="p-2 rounded-xl border border-slate-200 text-left">
+            <span class="text-[10px] text-[#5F6D6E] block">Semi-Monthly</span>
+            <strong id="modal-semi-amt" class="text-xs font-extrabold">PHP 3,040.00</strong>
+          </button>
+          <button type="button" onclick="setPayPreset('monthly')" class="p-2 rounded-xl border border-slate-200 text-left">
+            <span class="text-[10px] text-[#5F6D6E] block">Monthly</span>
+            <strong id="modal-monthly-amt" class="text-xs font-extrabold">PHP 6,080.00</strong>
+          </button>
+        </div>
+        <input id="pay-amount-input" type="number" step="0.01" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-base font-extrabold" />
+        <button type="button" onclick="submitCustomerPayment()" class="w-full py-3 rounded-xl bg-[#C8102E] text-white text-xs font-extrabold">Confirm Payment</button>
+      </div>
+
+      <div id="otc-footer-section" class="hidden">
+        <button type="button" onclick="copyLoanAccountNumber()" class="w-full py-3 rounded-xl bg-[#1D292A] text-white text-xs font-extrabold">Copy Loan Account Number</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STANDALONE WALLET LINK MODAL -->
+  <div id="wallet-link-modal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-[370px] rounded-2xl p-5 space-y-3">
+      <div class="flex justify-between items-center">
+        <h3 class="text-sm font-extrabold">Link eWallet</h3>
+        <button type="button" onclick="closeWalletLinkModal()" class="font-bold">&times;</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" id="wmodal-tab-vybe" onclick="selectWalletModalProvider('vybe')" class="py-2 rounded-xl border-2 border-[#E31C25] text-xs font-extrabold text-[#E31C25]">VYBE</button>
+        <button type="button" id="wmodal-tab-gcash" onclick="selectWalletModalProvider('gcash')" class="py-2 rounded-xl border border-slate-200 text-xs font-extrabold text-sky-600">GCash</button>
+      </div>
+      <input id="wmodal-mobile-input" type="text" placeholder="PH Mobile (09171234567)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold" />
+      <input id="wmodal-loan-input" type="text" placeholder="Loan Account # (LN-2026-9001)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold" />
+      <button type="button" onclick="submitStandaloneWalletLink()" class="w-full py-2.5 rounded-xl bg-[#C8102E] text-white text-xs font-extrabold">Connect Account</button>
+    </div>
+  </div>
+
+  <!-- INBOX & WEB APPLY MODALS -->
+  <div id="inbox-modal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-[370px] rounded-2xl p-5 space-y-3">
+      <div class="flex justify-between items-center"><h3 class="text-sm font-extrabold">BPI Inbox</h3><button type="button" onclick="closeInboxModal()">&times;</button></div>
+      <div id="inbox-messages-list" class="space-y-2 text-xs"></div>
+    </div>
+  </div>
+
+  <div id="web-apply-modal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-[360px] rounded-2xl p-5 space-y-3 text-center">
+      <h3 class="text-sm font-extrabold">BPI Motorcycle Loan Application</h3>
+      <p class="text-xs text-[#5F6D6E]">Use the Partner Dealer Portal tab to submit and sync a new loan application in this demo.</p>
+      <button type="button" onclick="closeApplyLoanWebNotice()" class="w-full py-2.5 rounded-xl bg-[#C8102E] text-white text-xs font-extrabold">Got It</button>
+    </div>
+  </div>
+
+  <!-- PASTE YOUR customer_2.html <script> BLOCK RIGHT HERE BEFORE </body> -->
+
 <script>
     const STORAGE_KEY = 'bpi_rlg_shared_borrowers_v3';
     const LOGS_KEY = 'bpi_rlg_shared_payments_v3';
