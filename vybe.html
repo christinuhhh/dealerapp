@@ -184,8 +184,7 @@
           </div>
 
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" id="home-pay-cta" onclick="openLoanPayModal()" class="py-2.5 rounded-full bg-[#E31C25] hover:bg-red-700 text-white text-xs font-extrabold shadow-sm">
-              Pay Loan (₱50 Cashback)
+            <button type="button" id="home-pay-cta" onclick="openLoanPayModal()" class="py-2.5 rounded-full bg-[#E31C25] hover:bg-red-700 text-white text-xs font-extrabold shadow-sm"> Pay Loan
             </button>
             <button type="button" onclick="openVybeScreen('settings')" class="py-2.5 rounded-full border border-slate-300 bg-white hover:bg-slate-50 text-[#1D1E20] text-xs font-extrabold">
               Auto-Debit Settings
@@ -761,7 +760,7 @@
           <button type="button" onclick="setVybePayPreset('monthly')" class="p-2.5 rounded-xl border border-rose-200 bg-rose-50/60 text-left hover:border-[#E31C25]">
             <span class="text-[10px] font-bold text-[#E31C25] block">Monthly (100% Full)</span>
             <strong id="vpay-monthly-amt" class="text-xs font-extrabold text-[#1D1E20]">PHP 6,080.00</strong>
-           
+            <span id="vpay-monthly-rebate" class="block text-[10px] font-bold text-emerald-700">₱50.00 (100%)</span>
           </button>
         </div>
       </div>
