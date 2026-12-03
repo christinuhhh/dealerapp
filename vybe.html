@@ -160,7 +160,7 @@
           <div class="flex items-start justify-between gap-2">
             <div>
               <div class="flex items-center gap-1.5 flex-wrap">
-                <span id="home-stage-pill" class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-extrabold">PROTECT: 1 Raffle Entry</span>
+                <span id="home-stage-pill" class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-extrabold">PROTECT: ₱50 + 1 Raffle Entry</span>
                 <span id="home-autodebit-pill" class="px-2 py-0.5 rounded-full bg-slate-100 text-[#6C757D] text-[10px] font-bold">Auto-Debit OFF</span>
               </div>
               <h2 class="text-sm font-extrabold text-[#1D1E20] mt-1.5">BPI Motorcycle Loan</h2>
@@ -180,12 +180,12 @@
             <div class="w-full h-1.5 rounded-full bg-amber-200/70 overflow-hidden">
               <div id="home-streak-bar" class="h-full bg-amber-500 rounded-full transition-all" style="width: 66%"></div>
             </div>
-            <p id="home-streak-desc" class="text-[10px] text-amber-900/90">Pay on time for 3 consecutive months to unlock <strong>PROTECT+: ₱10 cashback + 3 raffle entries</strong>.</p>
+            <p id="home-streak-desc" class="text-[10px] text-amber-900/90">Pay 100% monthly for <strong>₱50.00 cashback</strong> (or pro-rata % for partial payments) + streak raffle entries.</p>
           </div>
 
           <div class="grid grid-cols-2 gap-2">
             <button type="button" id="home-pay-cta" onclick="openLoanPayModal()" class="py-2.5 rounded-full bg-[#E31C25] hover:bg-red-700 text-white text-xs font-extrabold shadow-sm">
-              Pay Loan (1 Raffle)
+              Pay Loan (₱50 Cashback)
             </button>
             <button type="button" onclick="openVybeScreen('settings')" class="py-2.5 rounded-full border border-slate-300 bg-white hover:bg-slate-50 text-[#1D1E20] text-xs font-extrabold">
               Auto-Debit Settings
@@ -228,7 +228,7 @@
           <div onclick="openVybeScreen('bpirewards')" class="shrink-0 w-36 rounded-2xl bg-gradient-to-br from-rose-600 to-amber-500 p-3 text-white cursor-pointer">
             <span class="text-[9px] font-extrabold bg-white/20 px-1.5 py-0.5 rounded">RE-VYBE REBATES</span>
             <p class="text-xs font-extrabold mt-2">Protect &amp; Earn</p>
-            <p class="text-[10px] text-rose-100 mt-0.5">Cashback + Grand Raffle</p>
+            <p class="text-[10px] text-rose-100 mt-0.5">Up to ₱50 Cashback + Raffle</p>
           </div>
           <div onclick="openVybeScreen('bpirewards')" class="shrink-0 w-36 rounded-2xl bg-gradient-to-br from-indigo-600 to-sky-500 p-3 text-white cursor-pointer">
             <span class="text-[9px] font-extrabold bg-white/20 px-1.5 py-0.5 rounded">1,750 PTS</span>
@@ -380,6 +380,7 @@
           <div id="bpi-rew-rebates-list" class="space-y-2 pt-1 border-t border-slate-100"></div>
         </div>
 
+ 
         <div>
           <h3 class="text-base font-extrabold text-[#1D1E20] mb-2.5">Redeem Points</h3>
           <div class="grid grid-cols-2 gap-3">
@@ -551,7 +552,7 @@
             </div>
             <div class="flex justify-between">
               <span class="text-[#6C757D]">RE-VYBE Reward on Debit:</span>
-              <strong id="setting-rebate-amt" class="text-emerald-700">1 Raffle Entry (PROTECT)</strong>
+              <strong id="setting-rebate-amt" class="text-emerald-700">₱25.00 (50% of ₱50) + 1 Raffle Entry</strong>
             </div>
             <div class="flex justify-between">
               <span class="text-[#6C757D]">Current VYBE eWallet Balance:</span>
@@ -637,21 +638,14 @@
       <div class="flex items-center justify-between">
         <div>
           <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-extrabold uppercase tracking-wider">BPI RE-VYBE &bull; Return &amp; Earn</span>
-          <h3 class="text-base font-extrabold text-[#1D1E20] mt-1">How RE-VYBE Rebates &amp; Raffles Work</h3>
+          <h3 class="text-base font-extrabold text-[#1D1E20] mt-1">How RE-VYBE Cashback &amp; Raffles Work</h3>
         </div>
         <button type="button" onclick="closeRevybeInfoModal()" class="w-8 h-8 rounded-full bg-slate-100 font-bold text-[#1D1E20]">&times;</button>
       </div>
 
       <p class="text-xs text-[#6C757D] leading-relaxed">
-        RE-VYBE rewards positive repayment habits across your MotoLoan journey—helping you stay current, recover quickly if delayed, and build long-term loyalty:
+        Every full monthly payment on your MotoLoan earns <strong>₱50.00 cashback</strong> plus stage raffle entries. Any partial payment (daily, semi-monthly, or custom) earns that exact percentage of ₱50.00:
       </p>
-
-      <div class="p-3 rounded-2xl bg-[#F8F9FA] border border-slate-200 text-center space-y-1">
-        <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#6C757D]">RE-VYBE Customer Journey</p>
-        <p class="text-[11px] font-extrabold text-[#1D1E20]">
-          PROTECT &rarr; PROTECT+ &rarr; (If Late: RECOVER / RECOVER+ &rarr; RETAIN) &rarr; CHAMPION
-        </p>
-      </div>
 
       <div class="space-y-2 text-xs">
         <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 flex items-center justify-between gap-2">
@@ -659,7 +653,7 @@
             <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[9.5px] font-extrabold">PROTECT</span>
             <p class="text-[11px] text-[#1D1E20] font-bold mt-1">Current &bull; Pay on or before due date</p>
           </div>
-          <strong class="text-xs font-extrabold text-emerald-800 text-right shrink-0">1 Raffle Entry</strong>
+          <strong class="text-xs font-extrabold text-emerald-800 text-right shrink-0">₱50 + 1 Raffle</strong>
         </div>
 
         <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-300 flex items-center justify-between gap-2">
@@ -667,7 +661,7 @@
             <span class="px-2 py-0.5 rounded bg-emerald-700 text-white text-[9.5px] font-extrabold">PROTECT+</span>
             <p class="text-[11px] text-[#1D1E20] font-bold mt-1">Current &bull; 3 consecutive on-time payments</p>
           </div>
-          <strong class="text-xs font-extrabold text-emerald-800 text-right shrink-0">₱10 + 3 Raffles</strong>
+          <strong class="text-xs font-extrabold text-emerald-800 text-right shrink-0">₱50 + 3 Raffles</strong>
         </div>
 
         <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200 flex items-center justify-between gap-2">
@@ -675,7 +669,7 @@
             <span class="px-2 py-0.5 rounded bg-amber-500 text-white text-[9.5px] font-extrabold">RECOVER</span>
             <p class="text-[11px] text-[#1D1E20] font-bold mt-1">1–30 DPD &bull; Pay arrears &amp; return to current</p>
           </div>
-          <strong class="text-xs font-extrabold text-amber-900 text-right shrink-0">₱25 + 5 Raffles</strong>
+          <strong class="text-xs font-extrabold text-amber-900 text-right shrink-0">₱50 + 5 Raffles</strong>
         </div>
 
         <div class="p-3 rounded-xl bg-rose-50/80 border border-rose-200 flex items-center justify-between gap-2">
@@ -691,7 +685,7 @@
             <span class="px-2 py-0.5 rounded bg-sky-600 text-white text-[9.5px] font-extrabold">RETAIN</span>
             <p class="text-[11px] text-[#1D1E20] font-bold mt-1">Recovered &bull; Stay current 3 mos. after cure</p>
           </div>
-          <strong class="text-xs font-extrabold text-sky-800 text-right shrink-0">₱25 + 5 Raffles</strong>
+          <strong class="text-xs font-extrabold text-sky-800 text-right shrink-0">₱50 + 5 Raffles</strong>
         </div>
 
         <div class="p-3 rounded-xl bg-purple-50/80 border border-purple-200 flex items-center justify-between gap-2">
@@ -699,15 +693,15 @@
             <span class="px-2 py-0.5 rounded bg-purple-700 text-white text-[9.5px] font-extrabold">CHAMPION</span>
             <p class="text-[11px] text-[#1D1E20] font-bold mt-1">6–12 mos. of sustained good payment discipline</p>
           </div>
-          <strong class="text-xs font-extrabold text-purple-900 text-right shrink-0">Grand Raffle</strong>
+          <strong class="text-xs font-extrabold text-purple-900 text-right shrink-0">₱50 + Grand Raffle</strong>
         </div>
       </div>
 
       <div class="p-3 rounded-xl bg-[#1D1E20] text-white text-[11px] space-y-1">
-        <p class="font-extrabold text-amber-300">Pro-Rata Cashback &amp; Raffle Draws</p>
-        <p>&bull; <strong>Pro-Rata Rule:</strong> Paying 100% of monthly due earns 100% of stage cashback (e.g., ₱50). Paying a partial % (e.g., 25% of monthly due) earns that exact % of cashback (25% of ₱50 = ₱12.50).</p>
-        <p>&bull; <strong>Monthly Raffle:</strong> ₱500 VYBE credit (3 winners/month)</p>
-        <p>&bull; <strong>Quarterly Grand Raffle:</strong> ₱2,500 (1 winner) &amp; ₱1,000 (2 winners)</p>
+        <p class="font-extrabold text-amber-300">Pro-Rata Cashback Examples (out of ₱50.00)</p>
+        <p>&bull; <strong>100% Full Monthly:</strong> 100% of ₱50 = <strong>₱50.00 cashback</strong></p>
+        <p>&bull; <strong>50% Semi-Monthly:</strong> 50% of ₱50 = <strong>₱25.00 cashback</strong></p>
+        <p>&bull; <strong>25% Partial Payment:</strong> 25% of ₱50 = <strong>₱12.50 cashback</strong></p>
       </div>
 
       <button type="button" onclick="closeRevybeInfoModal()" class="w-full py-3 rounded-full bg-[#E31C25] hover:bg-red-700 text-white text-xs font-extrabold">
@@ -721,7 +715,7 @@
     <div class="bg-white w-full max-w-[430px] rounded-t-3xl p-5 space-y-4">
       <div class="flex items-center justify-between">
         <div>
-          <span id="vpay-stage-badge" class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-extrabold">PROTECT: 1 Raffle Entry</span>
+          <span id="vpay-stage-badge" class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-extrabold">PROTECT • Full Monthly: ₱50.00</span>
           <h3 class="text-base font-extrabold text-[#1D1E20] mt-1" id="vpay-cust-title">Pay BPI Motorcycle Loan</h3>
         </div>
         <button type="button" onclick="closeLoanPayModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold text-sm">&times;</button>
@@ -736,7 +730,7 @@
       </div>
 
       <div>
-        <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#6C757D] mb-1.5">Daily / Partial Micro-Payments (% of Monthly = % Cashback)</p>
+        <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#6C757D] mb-1.5">Daily / Partial Micro-Payments (% of Monthly = % of ₱50)</p>
         <div class="grid grid-cols-3 gap-2">
           <button type="button" onclick="setVybePayAmount(250)" class="p-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-center hover:border-[#E31C25]">
             <span class="block text-[9px] font-bold text-[#6C757D]">Daily</span>
@@ -751,7 +745,7 @@
           <button type="button" onclick="setVybePayPreset('quarter')" class="p-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-center hover:border-[#E31C25]">
             <span class="block text-[9px] font-bold text-[#6C757D]">25% Share</span>
             <strong id="vpay-quarter-amt" class="text-xs font-extrabold">₱1,520</strong>
-            <span id="vpay-quarter-sub" class="block text-[9px] text-emerald-700 font-bold">25% cashback</span>
+            <span id="vpay-quarter-sub" class="block text-[9px] text-emerald-700 font-bold">₱12.50 (25%)</span>
           </button>
         </div>
       </div>
@@ -762,12 +756,12 @@
           <button type="button" onclick="setVybePayPreset('semi')" class="p-2.5 rounded-xl border border-slate-200 bg-[#F8F9FA] text-left hover:border-[#E31C25]">
             <span class="text-[10px] font-bold text-[#6C757D] block">Semi-Monthly (50%)</span>
             <strong id="vpay-semi-amt" class="text-xs font-extrabold text-[#1D1E20]">PHP 3,040.00</strong>
-            <span id="vpay-semi-rebate" class="block text-[10px] font-bold text-emerald-700">50% cashback</span>
+            <span id="vpay-semi-rebate" class="block text-[10px] font-bold text-emerald-700">₱25.00 (50%)</span>
           </button>
           <button type="button" onclick="setVybePayPreset('monthly')" class="p-2.5 rounded-xl border border-rose-200 bg-rose-50/60 text-left hover:border-[#E31C25]">
             <span class="text-[10px] font-bold text-[#E31C25] block">Monthly (100% Full)</span>
             <strong id="vpay-monthly-amt" class="text-xs font-extrabold text-[#1D1E20]">PHP 6,080.00</strong>
-            <span id="vpay-monthly-rebate" class="block text-[10px] font-bold text-emerald-700">100% cashback</span>
+            <span id="vpay-monthly-rebate" class="block text-[10px] font-bold text-emerald-700">₱50.00 (100%)</span>
           </button>
         </div>
       </div>
@@ -775,7 +769,7 @@
       <div>
         <div class="flex items-center justify-between mb-1">
           <label class="text-xs font-bold text-[#6C757D]">Payment Amount (PHP)</label>
-          <span id="vpay-live-rebate" class="text-[11px] font-extrabold text-emerald-700">Reward: 1 Raffle Entry</span>
+          <span id="vpay-live-rebate" class="text-[11px] font-extrabold text-emerald-700">RE-VYBE: ₱50.00 (100%)</span>
         </div>
         <input id="vpay-amount-input" type="number" step="0.01" oninput="updateLiveRebatePreview()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base font-extrabold text-[#1D1E20]" />
       </div>
@@ -796,7 +790,7 @@
       <div>
         <span id="confetti-stage-tag" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold uppercase tracking-wider">RE-VYBE Reward Unlocked</span>
         <h3 class="text-lg font-extrabold text-[#1D1E20] mt-1.5">You Earned RE-VYBE Rewards!</h3>
-        <p id="confetti-rebate-amt" class="text-xl font-extrabold text-emerald-600 mt-1">+PHP 0.00 + 1 Raffle Entry</p>
+        <p id="confetti-rebate-amt" class="text-xl font-extrabold text-emerald-600 mt-1">+PHP 50.00 + 1 raffle entry</p>
       </div>
 
       <!-- Exact Cashback & Raffle Summary Box -->
@@ -807,15 +801,15 @@
         </div>
         <div class="flex justify-between">
           <span class="text-[#6C757D]">Payment Share (vs. Monthly):</span>
-          <strong id="confetti-pct-share" class="text-[#1D1E20]">100% (Full)</strong>
+          <strong id="confetti-pct-share" class="text-[#1D1E20]">100% (Full Monthly)</strong>
         </div>
         <div class="flex justify-between">
           <span class="text-[#6C757D]">Cashback Credited:</span>
-          <strong id="confetti-cashback-val" class="text-emerald-700">PHP 0.00</strong>
+          <strong id="confetti-cashback-val" class="text-emerald-700">PHP 50.00 (100% of ₱50)</strong>
         </div>
         <div class="flex justify-between">
           <span class="text-[#6C757D]">Raffle Entries Earned:</span>
-          <strong id="confetti-raffle-val" class="text-[#E31C25]">+1 Entry</strong>
+          <strong id="confetti-raffle-val" class="text-[#E31C25]">+1 raffle entry</strong>
         </div>
       </div>
 
@@ -915,6 +909,7 @@
     const LOGS_KEY = 'bpi_rlg_shared_payments_v3';
     const ACTIVE_CUSTOMER_KEY = 'bpi_rlg_active_customer_id_v3';
     const VYBE_STATE_KEY = 'bpi_vybe_wallet_state_v3';
+    const FULL_MONTHLY_CASHBACK_CAP = 50;
 
     const STANDARD_BORROWERS_SEED = [
       { id: 'LN-2026-9001', name: 'Carlo Mendoza', clientType: 'Individual', unit: 'Yamaha NMAX 155 ABS', dealer: 'Motortrade', location: 'Makati', srp: 151900, dpPct: 20, totalLoan: 145920, semiDue: 3040, outstanding: 108810, daysLate: 0, isAL: false, currentStreakMonths: 2, inRetainPhase: false, goodMonthsTotal: 5 },
@@ -1042,7 +1037,7 @@
             {
               type: 'info',
               title: 'BPI RE-VYBE: Return and Earn Active',
-              body: 'Pay your BPI Motorcycle Loan via VYBE eWallet to earn PROTECT, RECOVER, RETAIN & CHAMPION cashback and raffle entries!',
+              body: 'Pay your full monthly BPI Motorcycle Loan via VYBE eWallet to get ₱50.00 cashback (or pro-rata % for partial payments) + raffle entries!',
               time: 'Today'
             }
           ]
@@ -1102,28 +1097,28 @@
     function getStageBaseReward(borrower) {
       const dpd = Number(borrower.daysLate) || 0;
       if (dpd > 30) {
-        return { stage: 'RECOVER+', baseCashback: 50, raffles: 10, isGrandRaffle: false };
+        return { stage: 'RECOVER+', baseCashback: FULL_MONTHLY_CASHBACK_CAP, raffles: 10, isGrandRaffle: false };
       }
       if (dpd >= 1) {
-        return { stage: 'RECOVER', baseCashback: 25, raffles: 5, isGrandRaffle: false };
+        return { stage: 'RECOVER', baseCashback: FULL_MONTHLY_CASHBACK_CAP, raffles: 5, isGrandRaffle: false };
       }
       const nextStreak = (borrower.currentStreakMonths || 0) + 1;
       if (borrower.inRetainPhase) {
         if (nextStreak >= 3) {
-          return { stage: 'RETAIN', baseCashback: 25, raffles: 5, isGrandRaffle: false };
+          return { stage: 'RETAIN', baseCashback: FULL_MONTHLY_CASHBACK_CAP, raffles: 5, isGrandRaffle: false };
         }
-        return { stage: 'PROTECT', baseCashback: 0, raffles: 1, isGrandRaffle: false };
+        return { stage: 'PROTECT', baseCashback: FULL_MONTHLY_CASHBACK_CAP, raffles: 1, isGrandRaffle: false };
       }
       if (nextStreak >= 3) {
         const isChamp = ((borrower.goodMonthsTotal || 0) + 1) >= 6;
         return {
           stage: isChamp ? 'PROTECT+ & CHAMPION' : 'PROTECT+',
-          baseCashback: 10,
+          baseCashback: FULL_MONTHLY_CASHBACK_CAP,
           raffles: 3,
           isGrandRaffle: isChamp
         };
       }
-      return { stage: 'PROTECT', baseCashback: 0, raffles: 1, isGrandRaffle: false };
+      return { stage: 'PROTECT', baseCashback: FULL_MONTHLY_CASHBACK_CAP, raffles: 1, isGrandRaffle: false };
     }
 
     function formatPctDisplay(ratio) {
@@ -1133,10 +1128,16 @@
         : `${rawPct.toFixed(2)}%`;
     }
 
+    function getMonthlyDueAmount(borrower) {
+      return Math.round(Number(borrower.semiDue || 0) * 2 * 100) / 100;
+    }
+
     function calculateProRataReward(borrower, payAmount) {
       const base = getStageBaseReward(borrower);
-      const monthlyDue = Math.max(1, Number(borrower.semiDue || 0) * 2);
-      const rawRatio = Math.max(0, Number(payAmount || 0)) / monthlyDue;
+      const monthlyDue = Math.max(1, getMonthlyDueAmount(borrower));
+      const cleanPaid = Math.max(0, Number(payAmount || 0));
+      // Treat within 1 centavo of monthly due as 100% full monthly
+      const rawRatio = (monthlyDue - cleanPaid) <= 0.01 && cleanPaid > 0 ? 1 : (cleanPaid / monthlyDue);
       const ratio = Math.min(1, rawRatio);
       const pctDisplay = formatPctDisplay(ratio);
       const cashback = Math.round(base.baseCashback * ratio * 100) / 100;
@@ -1144,13 +1145,8 @@
         ? `${base.raffles} raffle entries + Grand Raffle`
         : `${base.raffles} raffle ${base.raffles === 1 ? 'entry' : 'entries'}`;
 
-      const label = base.baseCashback > 0
-        ? `₱${cashback.toFixed(2)} (${pctDisplay} of ₱${base.baseCashback}) + ${raffleText}`
-        : raffleText;
-
-      const shortLabel = base.baseCashback > 0
-        ? `₱${cashback.toFixed(2)} (${pctDisplay})`
-        : raffleText;
+      const label = `₱${cashback.toFixed(2)} (${pctDisplay} of ₱${base.baseCashback}) + ${raffleText}`;
+      const shortLabel = `₱${cashback.toFixed(2)} (${pctDisplay})`;
 
       return {
         stage: base.stage,
@@ -1172,18 +1168,13 @@
       document.getElementById('confetti-pct-share').textContent = calc.ratio >= 0.9999
         ? '100% (Full Monthly)'
         : `${calc.pctDisplay} of Monthly Due`;
-      document.getElementById('confetti-cashback-val').textContent = calc.baseCashback > 0
-        ? `${php(calc.cashback)} (${calc.pctDisplay} of ₱${calc.baseCashback})`
-        : 'PHP 0.00 (Raffle Tier)';
+      document.getElementById('confetti-cashback-val').textContent = `${php(calc.cashback)} (${calc.pctDisplay} of ₱${calc.baseCashback})`;
       document.getElementById('confetti-raffle-val').textContent = `+${calc.raffleText}`;
 
-      document.getElementById('confetti-rebate-amt').textContent = calc.cashback > 0
-        ? `+${php(calc.cashback)} + ${calc.raffleText}`
-        : `+${calc.raffleText}`;
+      document.getElementById('confetti-rebate-amt').textContent = `+${php(calc.cashback)} + ${calc.raffleText}`;
 
-      document.getElementById('confetti-rebate-desc').textContent = calc.baseCashback > 0
-        ? `You paid ${php(paidAmt)} (${calc.pctDisplay} of your full monthly due), earning ${calc.pctDisplay} of ₱${calc.baseCashback} = ${php(calc.cashback)} cashback + ${calc.raffleText} (${ref}).`
-        : `Credited +${calc.raffleText} for your ${php(paidAmt)} on-time payment (${ref}).`;
+      document.getElementById('confetti-rebate-desc').textContent =
+        `You paid ${php(paidAmt)} (${calc.pctDisplay} of your full monthly due), earning ${calc.pctDisplay} of ₱${calc.baseCashback} = ${php(calc.cashback)} cashback + ${calc.raffleText} (${ref}).`;
 
       const canvas = document.getElementById('confetti-canvas');
       canvas.innerHTML = '';
@@ -1278,7 +1269,7 @@
     }
 
     function previewStageRewardForPayment(borrower) {
-      const monthlyDue = Number(borrower.semiDue || 0) * 2;
+      const monthlyDue = getMonthlyDueAmount(borrower);
       return calculateProRataReward(borrower, monthlyDue);
     }
 
@@ -1287,7 +1278,7 @@
       const activeId = localStorage.getItem(ACTIVE_CUSTOMER_KEY) || list[0].id;
       const b = list.find(item => item.id === activeId) || list[0];
       const vState = getBorrowerVybeState(b.id);
-      const monthlyDue = b.semiDue * 2;
+      const monthlyDue = getMonthlyDueAmount(b);
       const quarterDue = Math.round(monthlyDue * 0.25 * 100) / 100;
 
       const d250Calc = calculateProRataReward(b, 250);
@@ -1329,13 +1320,13 @@
       const list = getSharedBorrowers();
       const activeId = localStorage.getItem(ACTIVE_CUSTOMER_KEY) || list[0].id;
       const b = list.find(item => item.id === activeId) || list[0];
-      const monthlyDue = b.semiDue * 2;
+      const monthlyDue = getMonthlyDueAmount(b);
       if (mode === 'monthly') {
         document.getElementById('vpay-amount-input').value = monthlyDue.toFixed(2);
       } else if (mode === 'quarter') {
         document.getElementById('vpay-amount-input').value = (monthlyDue * 0.25).toFixed(2);
       } else {
-        document.getElementById('vpay-amount-input').value = b.semiDue.toFixed(2);
+        document.getElementById('vpay-amount-input').value = Number(b.semiDue).toFixed(2);
       }
       updateLiveRebatePreview();
     }
@@ -1366,7 +1357,6 @@
       const priorDpd = Number(target.daysLate) || 0;
       target.outstanding = Math.max(0, Math.round((target.outstanding - amount) * 100) / 100);
 
-      // Only fully cure DPD when 100% of the monthly due is paid (or account was already current)
       const isFullMonthly = calc.ratio >= 0.9999;
       if (isFullMonthly || priorDpd === 0) {
         target.daysLate = 0;
@@ -1412,9 +1402,7 @@
       vState.rewardPoints += pointsEarned;
       vState.raffleEntries += calc.raffles;
 
-      const notifRewardText = calc.cashback > 0
-        ? `+${php(calc.cashback)} (${calc.pctDisplay}) cashback & +${calc.raffleText}`
-        : `+${calc.raffleText}`;
+      const notifRewardText = `+${php(calc.cashback)} (${calc.pctDisplay} of ₱${calc.baseCashback}) cashback & +${calc.raffleText}`;
 
       vState.notifications.unshift({
         type: 'success',
@@ -1498,7 +1486,7 @@
 
       let dueAmount = b.semiDue;
       if (vState.autoDebitFreq === 'daily') dueAmount = 500;
-      else if (vState.autoDebitFreq === 'monthly') dueAmount = Math.round(b.semiDue * 2 * 100) / 100;
+      else if (vState.autoDebitFreq === 'monthly') dueAmount = getMonthlyDueAmount(b);
 
       if (vState.walletBalance < dueAmount) {
         vState.notifications.unshift({
@@ -1544,7 +1532,7 @@
 
     function buildRebateRowsHtml(rebates) {
       if (!rebates.length) {
-        return `<p class="text-xs text-[#6C757D] text-center py-3">No RE-VYBE credits yet. Pay your MotoLoan via VYBE eWallet to earn PROTECT, RECOVER &amp; RETAIN rewards!</p>`;
+        return `<p class="text-xs text-[#6C757D] text-center py-3">No RE-VYBE credits yet. Pay your MotoLoan via VYBE eWallet to earn up to ₱50.00 cashback + raffle entries!</p>`;
       }
       return rebates.map(r => `
         <div class="flex items-center justify-between py-2 border-b border-slate-100 last:border-0">
@@ -1553,10 +1541,7 @@
             <p class="text-[10px] text-[#6C757D]">${r.ref} &bull; ${r.time}</p>
           </div>
           <div class="text-right">
-            ${r.rebateAmount > 0
-              ? `<strong class="text-xs font-extrabold text-emerald-700 block">+${php(r.rebateAmount)}</strong>`
-              : `<strong class="text-xs font-extrabold text-emerald-700 block">On-Time Credit</strong>`
-            }
+            <strong class="text-xs font-extrabold text-emerald-700 block">+${php(r.rebateAmount)}</strong>
             <span class="text-[10px] font-bold text-[#E31C25]">+${r.rafflesEarned || 1} raffle</span>
           </div>
         </div>
@@ -1583,7 +1568,6 @@
         `;
       }).join('');
 
-      // Small Past-Due Banner with Sad Face
       const pastDueBanner = document.getElementById('vybe-pastdue-banner');
       if ((b.daysLate || 0) > 0) {
         pastDueBanner.classList.remove('hidden');
@@ -1626,8 +1610,8 @@
         ? 'RETAIN Streak (3 Mos. Post-Cure)'
         : 'PROTECT+ Streak (3 On-Time Mos.)';
       document.getElementById('home-streak-desc').innerHTML = b.inRetainPhase
-        ? 'Remain current for 3 consecutive months after recovery to unlock <strong>RETAIN: ₱25 cashback + 5 raffle entries</strong>.'
-        : 'Pay on time for 3 consecutive months to unlock <strong>PROTECT+: ₱10 cashback + 3 raffle entries</strong>.';
+        ? 'Pay 100% monthly for <strong>₱50.00 cashback</strong> (or pro-rata % for partial payments) + 5 raffle entries.'
+        : 'Pay 100% monthly for <strong>₱50.00 cashback</strong> (or pro-rata % for partial payments) + streak raffle entries.';
       document.getElementById('home-streak-label').textContent = `${streak} / 3 Months`;
       document.getElementById('home-streak-bar').style.width = `${Math.min(100, Math.round((streak / 3) * 100))}%`;
       document.getElementById('bpi-rew-total-raffles').textContent = `${vState.raffleEntries} entries`;
@@ -1682,7 +1666,7 @@
 
       let schedAmt = b.semiDue;
       if (vState.autoDebitFreq === 'daily') schedAmt = 500;
-      else if (vState.autoDebitFreq === 'monthly') schedAmt = Math.round(b.semiDue * 2 * 100) / 100;
+      else if (vState.autoDebitFreq === 'monthly') schedAmt = getMonthlyDueAmount(b);
 
       const schedPreview = calculateProRataReward(b, schedAmt);
       document.getElementById('setting-scheduled-amt').textContent = php(schedAmt);
@@ -1734,7 +1718,7 @@
               </div>
               <div class="flex items-center justify-between text-[11px]">
                 <span class="text-emerald-700 font-bold">${r.stage || 'RE-VYBE'} (+${r.rafflesEarned || 1} raffle)</span>
-                <strong class="text-emerald-700">${r.rebateAmount > 0 ? '+' + php(r.rebateAmount) : 'Raffle Credited'}</strong>
+                <strong class="text-emerald-700">+${php(r.rebateAmount)}</strong>
               </div>
             </div>
           `).join('')
