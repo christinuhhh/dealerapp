@@ -247,6 +247,43 @@
           </div>
         </div>
 
+        <!-- Customer Journey Card with Percentage Meter & 4 Stages -->
+        <div class="bpi-card p-4 space-y-3.5 border border-teal-200/80">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-teal-50 text-[#0E7C7B] text-[10px] font-extrabold uppercase tracking-wider">BPI Mobile &bull; Rider Journey</span>
+              <h3 class="text-base font-extrabold text-[#1D292A] mt-1">Your MotoLoan Customer Journey</h3>
+            </div>
+            <span class="text-[10px] font-bold text-[#0E7C7B]">4 Stages</span>
+          </div>
+
+          <!-- Ownership Percentage Meter & Encouragement (Matches Advisory Card) -->
+          <div class="p-4 rounded-2xl bg-gradient-to-r from-[#1D292A] to-[#2F3E40] text-white space-y-2.5">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-amber-300 font-extrabold">START: Dealer Release</span>
+              <span id="loans-tab-journey-pct" class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 font-extrabold">25% Paid</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-white/15 overflow-hidden p-0.5">
+              <div id="loans-tab-journey-bar" class="h-full bg-gradient-to-r from-amber-400 via-teal-400 to-emerald-400 rounded-full transition-all duration-500" style="width: 25%"></div>
+            </div>
+            <p id="loans-tab-journey-encourage" class="text-xs font-semibold text-slate-100 leading-snug">
+              Great momentum! Every payment brings you closer to 100% ownership and your official OR/CR release.
+            </p>
+          </div>
+
+          <!-- 4 Stages -->
+          <div class="space-y-2.5 text-xs">
+            <div class="p-3.5 rounded-2xl bg-[#F7F8F8] border border-slate-200/80 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-extrabold text-[#1D292A]">1. Check Loan &amp; Payoff Roadmap</span>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">Stage 1</span>
+              </div>
+              <p class="text-[11px] text-[#5F6D6E]">View your remaining balance, amortization schedule, and Chattel Mortgage release status anytime.</p>
+              <button type="button" onclick="openLoanJourney()" class="px-3 py-1.5 rounded-lg bg-[#0E7C7B] text-white text-[11px] font-extrabold">
+                Open My Loan Roadmap &rarr;
+              </button>
+            </div>
+
             <div class="p-3.5 rounded-2xl bg-[#F7F8F8] border border-slate-200/80 space-y-2">
               <div class="flex items-center justify-between">
                 <span class="font-extrabold text-[#1D292A]">2. Link VYBE or GCash Wallet</span>
@@ -336,44 +373,19 @@
         </div>
       </div>
 
-              <!-- Customer Journey Card with Percentage Meter & 4 Stages -->
-        <div class="bpi-card p-4 space-y-3.5 border border-teal-200/80">
-          <div class="flex items-center justify-between">
-            <div>
-              <span class="px-2 py-0.5 rounded bg-teal-50 text-[#0E7C7B] text-[10px] font-extrabold uppercase tracking-wider">BPI Mobile &bull; Rider Journey</span>
-              <h3 class="text-base font-extrabold text-[#1D292A] mt-1">Your MotoLoan Customer Journey</h3>
-            </div>
-            <span class="text-[10px] font-bold text-[#0E7C7B]">4 Stages</span>
-          </div>
-
-          <!-- Ownership Percentage Meter & Encouragement (Matches Advisory Card) -->
-          <div class="p-4 rounded-2xl bg-gradient-to-r from-[#1D292A] to-[#2F3E40] text-white space-y-2.5">
-            <div class="flex items-center justify-between text-[11px]">
-              <span class="text-amber-300 font-extrabold">START: Dealer Release</span>
-              <span id="loans-tab-journey-pct" class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 font-extrabold">25% Paid</span>
-            </div>
-            <div class="w-full h-3 rounded-full bg-white/15 overflow-hidden p-0.5">
-              <div id="loans-tab-journey-bar" class="h-full bg-gradient-to-r from-amber-400 via-teal-400 to-emerald-400 rounded-full transition-all duration-500" style="width: 25%"></div>
-            </div>
-            <p id="loans-tab-journey-encourage" class="text-xs font-semibold text-slate-100 leading-snug">
-              Great momentum! Every payment brings you closer to 100% ownership and your official OR/CR release.
-            </p>
-          </div>
-
-          <!-- 4 Stages -->
-          <div class="space-y-2.5 text-xs">
-            <div class="p-3.5 rounded-2xl bg-[#F7F8F8] border border-slate-200/80 space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="font-extrabold text-[#1D292A]">1. Check Loan &amp; Payoff Roadmap</span>
-                <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">Stage 1</span>
-              </div>
-              <p class="text-[11px] text-[#5F6D6E]">View your remaining balance, amortization schedule, and Chattel Mortgage release status anytime.</p>
-              <button type="button" onclick="openLoanJourney()" class="px-3 py-1.5 rounded-lg bg-[#0E7C7B] text-white text-[11px] font-extrabold">
-                Open My Loan Roadmap &rarr;
-              </button>
-            </div>
-
-
+      <!-- Ownership Percentage Meter & Encouragement -->
+      <div class="p-4 rounded-2xl bg-gradient-to-r from-[#1D292A] to-[#2F3E40] text-white space-y-2.5 shadow-sm">
+        <div class="flex items-center justify-between text-[11px]">
+          <span class="text-amber-300 font-extrabold">START: Dealer Release</span>
+          <span id="detail-journey-pct" class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 font-extrabold">25% Paid</span>
+        </div>
+        <div class="w-full h-3 rounded-full bg-white/15 overflow-hidden p-0.5">
+          <div id="detail-journey-bar" class="h-full bg-gradient-to-r from-amber-400 via-teal-400 to-emerald-400 rounded-full transition-all duration-500" style="width: 25%"></div>
+        </div>
+        <p id="detail-journey-encourage" class="text-xs font-semibold text-slate-100 leading-snug">
+          Great momentum! Every payment brings you closer to 100% ownership and your official OR/CR release.
+        </p>
+      </div>
 
       <div class="bpi-card p-4 space-y-2.5">
         <div class="flex items-center justify-between">
@@ -1663,6 +1675,22 @@
       document.getElementById('journey-acct-sub').textContent = `${b.id} • ${b.dealer} • ${b.location}`;
       document.getElementById('journey-bal').textContent = `PHP ${formatPHP(outstanding)}`;
       document.getElementById('journey-sched').textContent = `PHP ${formatPHP(semiDue)} / PHP ${formatPHP(monthlyDue)}`;
+
+      const steps = [
+        { title: '1. Loan Approved & Released', desc: `${b.dealer} (${b.location}) — ${termMonths} mos. term`, done: true },
+        { title: '2. Repayment Progress', desc: `${pctPaid}% paid (PHP ${formatPHP(Math.max(0, totalLoan - outstanding))} of PHP ${formatPHP(totalLoan)})`, done: true },
+        { title: '3. Current Servicing Status', desc: dpd <= 0 ? 'Account in good standing (0 DPD)' : `${dpd} Days Past Due — ${nextAction}`, done: dpd <= 0 },
+        { title: '4. Full Payoff & Release of Chattel Mortgage', desc: 'Original OR/CR & Cancellation of Mortgage released upon PHP 0.00 balance', done: outstanding <= 0 }
+      ];
+      document.getElementById('journey-steps-container').innerHTML = steps.map(s => `
+        <div class="flex items-start gap-3">
+          <span class="mt-0.5 w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-extrabold shrink-0 ${s.done ? 'bg-[#0E7C7B] text-white' : 'bg-slate-200 text-slate-600'}">${s.done ? '✓' : '•'}</span>
+          <div>
+            <p class="text-xs font-extrabold text-[#1D292A]">${s.title}</p>
+            <p class="text-[11px] text-[#5F6D6E]">${s.desc}</p>
+          </div>
+        </div>
+      `).join('');
 
       const borrowerLogs = getSharedLogs().filter(l => l.borrowerId === b.id);
       const historyRows = borrowerLogs.length
