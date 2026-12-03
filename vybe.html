@@ -82,7 +82,7 @@
       </div>
       <div class="flex items-center justify-between gap-2">
         <p class="text-[9.5px] text-slate-300 leading-tight">Demo account selector &amp; links do not appear in production.</p>
-        <select id="vybe-cust-switcher" onchange="switchVybeAccount(this.value)" aria-label="Demo Account Switcher" class="rounded-full bg-white/15 border border-white/20 px-2 py-0.5 text-[10px] font-bold text-white max-w-[155px]">
+        <select id="vybe-cust-switcher" onchange="switchVybeAccount(this.value)" aria-label="Demo Account Switcher" class="rounded-full bg-white/15 border border-white/20 px-2 py-0.5 text-[10px] font-bold text-white max-w-[165px]">
         </select>
       </div>
     </div>
@@ -115,6 +115,16 @@
         </button>
       </header>
 
+      <!-- SMALL PAST-DUE BANNER WITH SAD FACE -->
+      <div id="vybe-pastdue-banner" class="hidden mx-4 mt-3 px-3.5 py-2.5 rounded-2xl bg-rose-50 border border-rose-200 flex items-center gap-2.5 shadow-sm">
+        <span class="text-lg leading-none shrink-0" role="img" aria-label="Sad face">&#128543;</span>
+        <div class="flex-1 min-w-0">
+          <p class="text-[11px] font-extrabold text-[#E31C25]" id="vybe-pastdue-title">Account Past Due (22 Days)</p>
+          <p class="text-[10.5px] text-rose-800 leading-snug" id="vybe-pastdue-msg">Friendly reminder: Please settle your overdue payment soon to get back on track and unlock RE-VYBE recovery rewards!</p>
+        </div>
+        <button type="button" onclick="openLoanPayModal()" class="px-2.5 py-1.5 rounded-full bg-[#E31C25] text-white text-[10px] font-extrabold shrink-0">Settle</button>
+      </div>
+
       <!-- Dual Summary Cards -->
       <section class="px-4 pt-3 grid grid-cols-2 gap-3">
         <div onclick="openVybeScreen('wallet')" class="vybe-card p-3.5 cursor-pointer hover:ring-2 hover:ring-[#E31C25]/30 transition-all">
@@ -129,7 +139,6 @@
           </div>
         </div>
 
-        <!-- Home Rewards & Rebates Button -> Opens Rewards & Rebates Screen -->
         <div onclick="openVybeScreen('bpirewards')" class="vybe-card p-3.5 cursor-pointer hover:ring-2 hover:ring-[#E31C25]/30 transition-all">
           <div class="flex items-center justify-center gap-1">
             <p class="text-[11px] font-extrabold text-[#1D1E20]">Rewards &amp; Rebates</p>
@@ -145,7 +154,7 @@
         </div>
       </section>
 
-      <!-- Integrated BPI Motorcycle Loan Quick-Pay Card (RE-VYBE Protect-Recover-Retain-Champion) -->
+      <!-- Integrated BPI Motorcycle Loan Quick-Pay Card -->
       <section class="px-4 mt-4">
         <div class="vybe-card p-4 border-l-4 border-[#E31C25] space-y-3">
           <div class="flex items-start justify-between gap-2">
@@ -163,7 +172,6 @@
             </div>
           </div>
 
-          <!-- RE-VYBE Lifecycle Progress Bar -->
           <div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 space-y-1">
             <div class="flex items-center justify-between text-[11px]">
               <span id="home-streak-title" class="font-extrabold text-amber-900">PROTECT+ Streak (3 On-Time Mos.)</span>
@@ -300,7 +308,7 @@
     </div>
 
     <!-- =============================================================== -->
-    <!-- SCREEN 3A: REWARDS & REBATES (SIDE-BY-SIDE TIER & REBATE BOXES) -->
+    <!-- SCREEN 3A: REWARDS & REBATES                                    -->
     <!-- =============================================================== -->
     <div id="vybe-screen-bpirewards" class="hidden pb-6">
       <header class="px-5 pt-4 pb-3 bg-white flex items-center justify-between">
@@ -313,9 +321,7 @@
       </header>
 
       <div class="px-4 pt-3 space-y-4">
-        <!-- SIDE-BY-SIDE: REWARDS TOTAL/TIER BOX (LEFT) + SUMMARY OF REBATES BOX (RIGHT) -->
         <div class="grid grid-cols-2 gap-2.5 items-stretch">
-          <!-- LEFT BOX: REWARDS TOTAL & TIER (Clicking "i" opens Tier Popup) -->
           <div id="tier-card-container" class="rounded-2xl bg-[#F5C243] text-[#1D1E20] p-3.5 shadow-md flex flex-col justify-between transition-colors duration-300">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-1">
@@ -340,7 +346,6 @@
             </div>
           </div>
 
-          <!-- RIGHT BOX: SUMMARY OF REBATES (With new "i" button explaining RE-VYBE) -->
           <div class="vybe-card p-3.5 border-t-4 border-emerald-500 flex flex-col justify-between">
             <div class="flex items-center justify-between gap-1">
               <span class="text-[9.5px] font-extrabold uppercase tracking-wider text-emerald-700 leading-tight">Summary of Rebates</span>
@@ -367,7 +372,6 @@
           </div>
         </div>
 
-        <!-- Rebates Transaction History List -->
         <div class="vybe-card p-4 space-y-2.5">
           <div class="flex items-center justify-between">
             <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#1D1E20]">Rebate &amp; Raffle Credits</h2>
@@ -376,7 +380,6 @@
           <div id="bpi-rew-rebates-list" class="space-y-2 pt-1 border-t border-slate-100"></div>
         </div>
 
-        <!-- Redeem Points -->
         <div>
           <h3 class="text-base font-extrabold text-[#1D1E20] mb-2.5">Redeem Points</h3>
           <div class="grid grid-cols-2 gap-3">
@@ -570,7 +573,7 @@
     </div>
 
     <!-- =============================================================== -->
-    <!-- BOTTOM NAVIGATION BAR (HOME | QR | REWARDS & REBATES)           -->
+    <!-- BOTTOM NAVIGATION BAR                                           -->
     <!-- =============================================================== -->
     <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white border-t border-slate-200 px-4 pt-2 pb-3 flex items-end justify-between z-40">
       <button type="button" onclick="openVybeScreen('home')" id="vnav-home" class="flex-1 flex flex-col items-center gap-1 text-[#E31C25] font-extrabold text-[11px]">
@@ -578,7 +581,6 @@
         <span>Home</span>
       </button>
 
-      <!-- Floating Center Red QR Scan Button -->
       <div class="px-2 -mt-7">
         <button type="button" onclick="openLoanPayModal()" aria-label="QR Pay Loan" class="w-14 h-14 rounded-full bg-[#E31C25] text-white shadow-lg flex items-center justify-center border-4 border-[#F8F9FA]">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -587,7 +589,6 @@
         </button>
       </div>
 
-      <!-- Bottom-Right Button -> Rewards & Rebates -->
       <button type="button" onclick="openVybeScreen('bpirewards')" id="vnav-myrewards" class="flex-1 flex flex-col items-center gap-1 text-[#6C757D] font-bold text-[10.5px]">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>
         <span>Rewards &amp; Rebates</span>
@@ -595,7 +596,7 @@
     </nav>
   </div>
 
-  <!-- MODAL 0A: BPI REWARDS 4-TIER CAROUSEL POPUP (Triggered by "i" in Total Rewards Points) -->
+  <!-- MODAL 0A: BPI REWARDS 4-TIER CAROUSEL POPUP -->
   <div id="vybe-tier-modal" onclick="if(event.target===this) closeTierModal()" class="fixed inset-0 z-[85] hidden bg-black/60 flex items-center justify-center p-4">
     <div class="bg-[#F3EEF4] w-full max-w-[360px] rounded-[28px] py-7 text-center space-y-5 shadow-2xl relative overflow-hidden">
       <div class="px-6 space-y-2">
@@ -630,7 +631,7 @@
     </div>
   </div>
 
-  <!-- MODAL 0B: RE-VYBE REWARDS SYSTEM EXPLAINER (Triggered by "i" in Summary of Rebates) -->
+  <!-- MODAL 0B: RE-VYBE REWARDS SYSTEM EXPLAINER -->
   <div id="vybe-revybe-info-modal" onclick="if(event.target===this) closeRevybeInfoModal()" class="fixed inset-0 z-[85] hidden bg-black/65 flex items-end justify-center">
     <div class="bg-white w-full max-w-[430px] rounded-t-3xl p-5 space-y-3.5 max-h-[88vh] overflow-y-auto">
       <div class="flex items-center justify-between">
@@ -645,7 +646,6 @@
         RE-VYBE rewards positive repayment habits across your MotoLoan journey—helping you stay current, recover quickly if delayed, and build long-term loyalty:
       </p>
 
-      <!-- Lifecycle Flow Diagram -->
       <div class="p-3 rounded-2xl bg-[#F8F9FA] border border-slate-200 text-center space-y-1">
         <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#6C757D]">RE-VYBE Customer Journey</p>
         <p class="text-[11px] font-extrabold text-[#1D1E20]">
@@ -653,7 +653,6 @@
         </p>
       </div>
 
-      <!-- 6 Stages Table / Cards -->
       <div class="space-y-2 text-xs">
         <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 flex items-center justify-between gap-2">
           <div>
@@ -704,7 +703,6 @@
         </div>
       </div>
 
-      <!-- Raffle Prize Pool Info -->
       <div class="p-3 rounded-xl bg-[#1D1E20] text-white text-[11px] space-y-1">
         <p class="font-extrabold text-amber-300">Raffle Prize Draws</p>
         <p>&bull; <strong>Monthly Raffle:</strong> ₱500 VYBE credit (3 winners/month)</p>
@@ -896,6 +894,17 @@
     const ACTIVE_CUSTOMER_KEY = 'bpi_rlg_active_customer_id_v3';
     const VYBE_STATE_KEY = 'bpi_vybe_wallet_state_v3';
 
+    const STANDARD_BORROWERS_SEED = [
+      { id: 'LN-2026-9001', name: 'Carlo Mendoza', clientType: 'Individual', unit: 'Yamaha NMAX 155 ABS', dealer: 'Motortrade', location: 'Makati', srp: 151900, dpPct: 20, totalLoan: 145920, semiDue: 3040, outstanding: 108810, daysLate: 0, isAL: false, currentStreakMonths: 2, inRetainPhase: false, goodMonthsTotal: 5 },
+      { id: 'LN-2026-9002', name: 'Bianca Reyes', clientType: 'Individual', unit: 'Honda PCX 160 ABS', dealer: 'Wheeltek', location: 'Quezon City', srp: 149900, dpPct: 20, totalLoan: 144000, semiDue: 3000, outstanding: 126000, daysLate: 22, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 2 },
+      { id: 'LN-2026-9003', name: 'Jerome Villanueva', clientType: 'Individual', unit: 'Yamaha Aerox 155 S', dealer: 'Sumisho Motor', location: 'Makati', srp: 145000, dpPct: 15, totalLoan: 147840, semiDue: 3080, outstanding: 73920, daysLate: 45, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 4 },
+      { id: 'LN-2026-9004', name: 'Dante Soriano', clientType: 'Individual', unit: 'Honda ADV 160', dealer: 'Motortrade', location: 'Pasig', srp: 166900, dpPct: 20, totalLoan: 160320, semiDue: 3340, outstanding: 93520, daysLate: 0, isAL: false, currentStreakMonths: 1, inRetainPhase: false, goodMonthsTotal: 7 },
+      { id: 'LN-2026-9005', name: 'Patricia Lim', clientType: 'Individual', unit: 'Suzuki Burgman Street EX', dealer: 'Wheeltek', location: 'Cebu City', srp: 92400, dpPct: 15, totalLoan: 94080, semiDue: 1960, outstanding: 82320, daysLate: 12, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 1 },
+      { id: 'LN-2026-9006', name: 'Grace Santos', clientType: 'Individual', unit: 'Yamaha Mio Gravis', dealer: 'Sumisho Motor', location: 'Taguig', srp: 93900, dpPct: 20, totalLoan: 90240, semiDue: 1880, outstanding: 45120, daysLate: 0, isAL: false, currentStreakMonths: 2, inRetainPhase: true, goodMonthsTotal: 8 },
+      { id: 'LN-2026-9007', name: 'Ramon Bautista', clientType: 'Individual', unit: 'Kawasaki Dominar 400 UG', dealer: 'Motortrade', location: 'Davao City', srp: 208900, dpPct: 20, totalLoan: 200640, semiDue: 4180, outstanding: 167200, daysLate: 68, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 3 },
+      { id: 'LN-2026-9008', name: 'Paolo Gutierrez', clientType: 'Corporate', unit: 'Honda Click 160 (3 Units)', dealer: 'Wheeltek', location: 'Makati', srp: 368700, dpPct: 25, totalLoan: 332160, semiDue: 6920, outstanding: 166080, daysLate: 0, isAL: false, currentStreakMonths: 2, inRetainPhase: false, goodMonthsTotal: 10 }
+    ];
+
     const BPI_REWARDS_TIERS = [
       { name: 'CLASSIC', min: 0, max: 4000, rangeText: '0 to 4000 points', bgClass: 'bg-[#F5C243]', textClass: 'text-[#1D1E20]' },
       { name: 'PREMIUM', min: 4001, max: 12000, rangeText: '4001 to 12000 points', bgClass: 'bg-[#17C3C9]', textClass: 'text-[#1D1E20]' },
@@ -903,7 +912,7 @@
       { name: 'RED VVIP', min: 26001, max: 99999999, rangeText: '26001 to 99999999 points', bgClass: 'bg-[#F42419]', textClass: 'text-white' }
     ];
 
-    const VARIED_MOCK_POINTS = [2450, 8420, 1650, 18900, 36942, 6250, 3100, 14200];
+    const VARIED_MOCK_POINTS = [2450, 8420, 1650, 18900, 3100, 36942, 6250, 29400];
 
     let activeTierModalSlide = 0;
 
@@ -967,13 +976,8 @@
     function getSharedBorrowers() {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) {
-        const fallback = [
-          { id: 'LN-2026-9001', name: 'Carlo Mendoza', clientType: 'Individual', unit: 'Yamaha NMAX 155 ABS', dealer: 'Motortrade', location: 'Makati', srp: 151900, dpPct: 20, totalLoan: 145920, semiDue: 3040, outstanding: 108810, daysLate: 0, isAL: false, currentStreakMonths: 2, inRetainPhase: false, goodMonthsTotal: 5 },
-          { id: 'LN-2026-9002', name: 'Bianca Reyes', clientType: 'Individual', unit: 'Honda PCX 160 ABS', dealer: 'Wheeltek', location: 'Quezon City', srp: 149900, dpPct: 20, totalLoan: 144000, semiDue: 3000, outstanding: 126000, daysLate: 22, isAL: false, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 2 },
-          { id: 'LN-2026-9003', name: 'Jerome Villanueva', clientType: 'Individual', unit: 'Yamaha Aerox 155 S', dealer: 'Sumisho Motor', location: 'Makati', srp: 145000, dpPct: 15, totalLoan: 147840, semiDue: 3080, outstanding: 73920, daysLate: 45, isAL: true, currentStreakMonths: 0, inRetainPhase: false, goodMonthsTotal: 4 }
-        ];
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(fallback));
-        return fallback;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(STANDARD_BORROWERS_SEED));
+        return STANDARD_BORROWERS_SEED;
       }
       const parsed = JSON.parse(raw);
       return parsed.map(b => ({
@@ -1002,7 +1006,7 @@
         const list = getSharedBorrowers();
         const idx = Math.max(0, list.findIndex(item => item.id === id));
         const defaultPts = VARIED_MOCK_POINTS[idx % VARIED_MOCK_POINTS.length];
-        const defaultWallets = [4250.00, 9850.00, 11200.00, 7420.00, 12500.00, 3200.00, 5400.00, 6100.00];
+        const defaultWallets = [4250.00, 9850.00, 11200.00, 7420.00, 3200.00, 6100.00, 12500.00, 15400.00];
 
         map[id] = {
           walletBalance: defaultWallets[idx % defaultWallets.length],
@@ -1175,7 +1179,6 @@
       renderVybeApp();
     }
 
-    // RE-VYBE Stage Evaluation (PROTECT, PROTECT+, RECOVER, RECOVER+, RETAIN, CHAMPION)
     function previewStageRewardForPayment(borrower) {
       const dpd = Number(borrower.daysLate) || 0;
       if (dpd > 30) {
@@ -1303,21 +1306,18 @@
       let stageLabel = 'PROTECT';
 
       if (priorDpd > 30) {
-        // RECOVER+ (31-90 DPD cure)
         totalCashback = 50;
         totalRaffles = 10;
         stageLabel = 'RECOVER+';
         target.currentStreakMonths = 0;
         target.inRetainPhase = true;
       } else if (priorDpd >= 1) {
-        // RECOVER (1-30 DPD cure)
         totalCashback = 25;
         totalRaffles = 5;
         stageLabel = 'RECOVER';
         target.currentStreakMonths = 0;
         target.inRetainPhase = true;
       } else if (target.inRetainPhase) {
-        // Post-recovery RETAIN tracking
         target.currentStreakMonths = (target.currentStreakMonths || 0) + 1;
         target.goodMonthsTotal = (target.goodMonthsTotal || 0) + 1;
         if (target.currentStreakMonths >= 3) {
@@ -1325,14 +1325,13 @@
           totalRaffles = 5;
           stageLabel = 'RETAIN';
           target.currentStreakMonths = 0;
-          target.inRetainPhase = false; // Returns to regular PROTECT path
+          target.inRetainPhase = false;
         } else {
           totalCashback = 0;
           totalRaffles = 1;
           stageLabel = `PROTECT (Retain ${target.currentStreakMonths}/3)`;
         }
       } else {
-        // Regular Current Path: PROTECT -> PROTECT+ -> CHAMPION
         target.currentStreakMonths = (target.currentStreakMonths || 0) + 1;
         target.goodMonthsTotal = (target.goodMonthsTotal || 0) + 1;
         if (target.currentStreakMonths >= 3) {
@@ -1529,12 +1528,21 @@
 
       const switcher = document.getElementById('vybe-cust-switcher');
       switcher.innerHTML = list.map(item => {
-        const st = getBorrowerVybeState(item.id);
-        const tInfo = getTierForPoints(Number(st.rewardPoints) || 0);
+        const statusTag = item.daysLate > 0 ? `${item.daysLate}d Late` : 'Current';
         return `
-          <option value="${item.id}" ${item.id === b.id ? 'selected' : ''} class="text-black">${item.name} (${item.id} • ${tInfo.current.name})</option>
+          <option value="${item.id}" ${item.id === b.id ? 'selected' : ''} class="text-black">${item.name} (${statusTag})</option>
         `;
       }).join('');
+
+      // Small Past-Due Banner with Sad Face
+      const pastDueBanner = document.getElementById('vybe-pastdue-banner');
+      if ((b.daysLate || 0) > 0) {
+        pastDueBanner.classList.remove('hidden');
+        document.getElementById('vybe-pastdue-title').textContent = `Account Past Due (${b.daysLate} Days)`;
+        document.getElementById('vybe-pastdue-msg').textContent = `Hi ${b.name.split(' ')[0]}, friendly reminder to settle your overdue payment soon so you can return to current and unlock RE-VYBE recovery rewards!`;
+      } else {
+        pastDueBanner.classList.add('hidden');
+      }
 
       document.getElementById('home-wallet-bal').textContent = Number(vState.walletBalance).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       document.getElementById('wallet-detail-bal').textContent = Number(vState.walletBalance).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -1542,7 +1550,6 @@
       document.getElementById('rewards-big-pts').textContent = Number(vState.rewardPoints).toLocaleString('en-PH');
       document.getElementById('notif-badge').textContent = vState.notifications.length;
 
-      // Home RE-VYBE Stage Pill & CTA
       const stagePill = document.getElementById('home-stage-pill');
       stagePill.textContent = `${preview.stage}: ${preview.label}`;
       stagePill.className = (b.daysLate || 0) > 0
@@ -1550,7 +1557,6 @@
         : 'px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-extrabold';
       document.getElementById('home-pay-cta').textContent = `Pay Loan (${preview.label})`;
 
-      // Positive Customer Journey Meter
       const totalLoan = Number(b.totalLoan) || 145920;
       const paidAmt = Math.max(0, totalLoan - Number(b.outstanding || 0));
       const pctOwned = Math.min(100, Math.max(5, Math.round((paidAmt / totalLoan) * 100)));
@@ -1566,7 +1572,6 @@
       document.getElementById('vybe-modal-total-amt').textContent = `Goal: ${php(totalLoan)}`;
       document.getElementById('vybe-modal-journey-encourage').textContent = encourageMsg;
 
-      // Streak & Raffle Counters
       const streak = b.currentStreakMonths || 0;
       document.getElementById('home-streak-title').textContent = b.inRetainPhase
         ? 'RETAIN Streak (3 Mos. Post-Cure)'
@@ -1579,7 +1584,6 @@
       document.getElementById('bpi-rew-total-raffles').textContent = `${vState.raffleEntries} entries`;
       document.getElementById('myrew-raffle-pill').textContent = `${vState.raffleEntries} Raffle Entries`;
 
-      // Tier Box Logic
       const pts = Number(vState.rewardPoints) || 0;
       const tierInfo = getTierForPoints(pts);
       const cur = tierInfo.current;
@@ -1635,7 +1639,6 @@
       document.getElementById('setting-rebate-amt').textContent = preview.label;
       document.getElementById('setting-wallet-bal').textContent = php(vState.walletBalance);
 
-      // Summary of Rebates (Right Box beside Rewards Total/Tier Box)
       const totalRebatePhp = vState.rebates.reduce((sum, r) => sum + r.rebateAmount, 0);
       const rebateRowsHtml = buildRebateRowsHtml(vState.rebates);
 
