@@ -480,7 +480,7 @@
             </table>
           </div>
           <div class="px-3.5 py-2 bg-amber-50 border-t border-amber-200 text-[10px] text-amber-900 font-semibold">
-            <strong>Pro-Rata Rule:</strong> 100% full monthly payment earns 100% of the stage cashback + raffle entries. Staggered payments (e.g., ₱250, 50% semi-monthly, or 75%) earn that exact percentage of the cashback.
+            <strong>Pro-Rata Rule:</strong> Paying 100% of the monthly due earns 100% of the stage cashback (e.g., ₱50 for RECOVER+). Paying a partial share (e.g., 25% of monthly due via daily, semi-monthly, or custom payment) earns that exact % of the cashback (25% of ₱50 = ₱12.50).
           </div>
         </div>
 
@@ -809,7 +809,7 @@
 
       <div class="p-3 rounded-xl bg-[#1D1E20] text-white text-[11px] space-y-1">
         <p class="font-extrabold text-amber-300">Pro-Rata Cashback &amp; Raffle Draws</p>
-        <p>&bull; <strong>Pro-Rata Rule:</strong> 100% full monthly payment earns 100% of stage cashback. Staggered payments earn that exact % of cashback.</p>
+        <p>&bull; <strong>Pro-Rata Rule:</strong> Paying 100% of monthly due earns 100% of stage cashback (e.g., ₱50). Paying a partial % (e.g., 25% of monthly due) earns that exact % of cashback (25% of ₱50 = ₱12.50).</p>
         <p>&bull; <strong>Monthly Raffle:</strong> ₱500 VYBE credit (3 winners/month)</p>
         <p>&bull; <strong>Quarterly Grand Raffle:</strong> ₱2,500 (1 winner) &amp; ₱1,000 (2 winners)</p>
       </div>
@@ -840,22 +840,22 @@
       </div>
 
       <div>
-        <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#6C757D] mb-1.5">Daily Micro-Payments (Pro-Rata Cashback)</p>
+        <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#6C757D] mb-1.5">Daily / Partial Micro-Payments (% of Monthly = % Cashback)</p>
         <div class="grid grid-cols-3 gap-2">
           <button type="button" onclick="setVybePayAmount(250)" class="p-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-center hover:border-[#E31C25]">
             <span class="block text-[9px] font-bold text-[#6C757D]">Daily</span>
             <strong class="text-xs font-extrabold">₱250</strong>
-            <span class="block text-[9px] text-emerald-700 font-bold">Pro-rata %</span>
+            <span id="vpay-daily-250-sub" class="block text-[9px] text-emerald-700 font-bold">Pro-rata %</span>
           </button>
           <button type="button" onclick="setVybePayAmount(500)" class="p-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-center hover:border-[#E31C25]">
             <span class="block text-[9px] font-bold text-[#6C757D]">Daily</span>
             <strong class="text-xs font-extrabold">₱500</strong>
-            <span class="block text-[9px] text-emerald-700 font-bold">Pro-rata %</span>
+            <span id="vpay-daily-500-sub" class="block text-[9px] text-emerald-700 font-bold">Pro-rata %</span>
           </button>
-          <button type="button" onclick="setVybePayAmount(1000)" class="p-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-center hover:border-[#E31C25]">
-            <span class="block text-[9px] font-bold text-[#6C757D]">Daily</span>
-            <strong class="text-xs font-extrabold">₱1,000</strong>
-            <span class="block text-[9px] text-emerald-700 font-bold">Pro-rata %</span>
+          <button type="button" onclick="setVybePayPreset('quarter')" class="p-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-center hover:border-[#E31C25]">
+            <span class="block text-[9px] font-bold text-[#6C757D]">25% Share</span>
+            <strong id="vpay-quarter-amt" class="text-xs font-extrabold">₱1,520</strong>
+            <span id="vpay-quarter-sub" class="block text-[9px] text-emerald-700 font-bold">25% cashback</span>
           </button>
         </div>
       </div>
@@ -866,12 +866,12 @@
           <button type="button" onclick="setVybePayPreset('semi')" class="p-2.5 rounded-xl border border-slate-200 bg-[#F8F9FA] text-left hover:border-[#E31C25]">
             <span class="text-[10px] font-bold text-[#6C757D] block">Semi-Monthly (50%)</span>
             <strong id="vpay-semi-amt" class="text-xs font-extrabold text-[#1D1E20]">PHP 3,040.00</strong>
-            <span id="vpay-semi-rebate" class="block text-[10px] font-bold text-emerald-700">+1 raffle entry</span>
+            <span id="vpay-semi-rebate" class="block text-[10px] font-bold text-emerald-700">50% cashback</span>
           </button>
           <button type="button" onclick="setVybePayPreset('monthly')" class="p-2.5 rounded-xl border border-rose-200 bg-rose-50/60 text-left hover:border-[#E31C25]">
             <span class="text-[10px] font-bold text-[#E31C25] block">Monthly (100% Full)</span>
             <strong id="vpay-monthly-amt" class="text-xs font-extrabold text-[#1D1E20]">PHP 6,080.00</strong>
-            <span id="vpay-monthly-rebate" class="block text-[10px] font-bold text-emerald-700">+1 raffle entry</span>
+            <span id="vpay-monthly-rebate" class="block text-[10px] font-bold text-emerald-700">100% cashback</span>
           </button>
         </div>
       </div>
@@ -1230,41 +1230,54 @@
       return { stage: 'PROTECT', baseCashback: 0, raffles: 1, isGrandRaffle: false };
     }
 
+    function formatPctDisplay(ratio) {
+      const rawPct = ratio * 100;
+      return Number.isInteger(Math.round(rawPct * 100) / 100)
+        ? `${Math.round(rawPct)}%`
+        : `${rawPct.toFixed(2)}%`;
+    }
+
     function calculateProRataReward(borrower, payAmount) {
       const base = getStageBaseReward(borrower);
       const monthlyDue = Math.max(1, Number(borrower.semiDue || 0) * 2);
       const rawRatio = Math.max(0, Number(payAmount || 0)) / monthlyDue;
       const ratio = Math.min(1, rawRatio);
-      const pct = Math.round(ratio * 100);
+      const pctDisplay = formatPctDisplay(ratio);
       const cashback = Math.round(base.baseCashback * ratio * 100) / 100;
       const raffleText = base.isGrandRaffle
         ? `${base.raffles} raffle entries + Grand Raffle`
         : `${base.raffles} raffle ${base.raffles === 1 ? 'entry' : 'entries'}`;
 
-      const label = cashback > 0
-        ? `₱${cashback.toFixed(2)} (${pct}%) + ${raffleText}`
+      const label = base.baseCashback > 0
+        ? `₱${cashback.toFixed(2)} (${pctDisplay} of ₱${base.baseCashback}) + ${raffleText}`
+        : raffleText;
+
+      const shortLabel = base.baseCashback > 0
+        ? `₱${cashback.toFixed(2)} (${pctDisplay})`
         : raffleText;
 
       return {
         stage: base.stage,
         baseCashback: base.baseCashback,
         cashback,
-        pct,
+        ratio,
+        pctDisplay,
         raffles: base.raffles,
         isGrandRaffle: base.isGrandRaffle,
         raffleText,
-        label
+        label,
+        shortLabel
       };
     }
 
     function showRebateConfettiPopup(calc, paidAmt, ref) {
       document.getElementById('confetti-stage-tag').textContent = `${calc.stage} • RE-VYBE`;
       document.getElementById('confetti-seg-name').textContent = calc.stage;
-      document.getElementById('confetti-pct-share').textContent = calc.pct >= 100
+      document.getElementById('confetti-pct-share').textContent = calc.ratio >= 0.9999
         ? '100% (Full Monthly)'
-        : `${calc.pct}% of Monthly (Staggered)`;
+        : `${calc.pctDisplay} of Monthly Due`;
       document.getElementById('confetti-cashback-val').textContent = calc.baseCashback > 0
-        ? `${php(calc.cashback)} (${calc.pct}% of ₱${calc.baseCashback})`
+        ? `${php(calc.cashback)} (${calc.pctDisplay} of ₱${calc.baseCashback})`
         : 'PHP 0.00 (Raffle Tier)';
       document.getElementById('confetti-raffle-val').textContent = `+${calc.raffleText}`;
 
@@ -1273,7 +1286,7 @@
         : `+${calc.raffleText}`;
 
       document.getElementById('confetti-rebate-desc').textContent = calc.baseCashback > 0
-        ? `You paid ${php(paidAmt)} (${calc.pct}% of monthly due), earning ${calc.pct}% of ₱${calc.baseCashback} = ${php(calc.cashback)} cashback + ${calc.raffleText} (${ref}).`
+        ? `You paid ${php(paidAmt)} (${calc.pctDisplay} of your full monthly due), earning ${calc.pctDisplay} of ₱${calc.baseCashback} = ${php(calc.cashback)} cashback + ${calc.raffleText} (${ref}).`
         : `Credited +${calc.raffleText} for your ${php(paidAmt)} on-time payment (${ref}).`;
 
       const canvas = document.getElementById('confetti-canvas');
@@ -1378,18 +1391,30 @@
       const activeId = localStorage.getItem(ACTIVE_CUSTOMER_KEY) || list[0].id;
       const b = list.find(item => item.id === activeId) || list[0];
       const vState = getBorrowerVybeState(b.id);
-      const semiCalc = calculateProRataReward(b, b.semiDue);
-      const fullCalc = calculateProRataReward(b, b.semiDue * 2);
+      const monthlyDue = b.semiDue * 2;
+      const quarterDue = Math.round(monthlyDue * 0.25 * 100) / 100;
 
-      document.getElementById('vpay-stage-badge').textContent = `${fullCalc.stage} • Max: ${fullCalc.label}`;
+      const d250Calc = calculateProRataReward(b, 250);
+      const d500Calc = calculateProRataReward(b, 500);
+      const qtrCalc = calculateProRataReward(b, quarterDue);
+      const semiCalc = calculateProRataReward(b, b.semiDue);
+      const fullCalc = calculateProRataReward(b, monthlyDue);
+
+      document.getElementById('vpay-stage-badge').textContent = `${fullCalc.stage} • Full Monthly: ${fullCalc.shortLabel}`;
       document.getElementById('vpay-cust-title').textContent = `${b.name} (${b.id})`;
       document.getElementById('vpay-wallet-bal').textContent = php(vState.walletBalance);
+
+      document.getElementById('vpay-daily-250-sub').textContent = d250Calc.shortLabel;
+      document.getElementById('vpay-daily-500-sub').textContent = d500Calc.shortLabel;
+      document.getElementById('vpay-quarter-amt').textContent = php(quarterDue);
+      document.getElementById('vpay-quarter-sub').textContent = qtrCalc.shortLabel;
+
       document.getElementById('vpay-semi-amt').textContent = php(b.semiDue);
       document.getElementById('vpay-semi-rebate').textContent = semiCalc.label;
-      document.getElementById('vpay-monthly-amt').textContent = php(b.semiDue * 2);
+      document.getElementById('vpay-monthly-amt').textContent = php(monthlyDue);
       document.getElementById('vpay-monthly-rebate').textContent = fullCalc.label;
 
-      document.getElementById('vpay-amount-input').value = (b.semiDue * 2).toFixed(2);
+      document.getElementById('vpay-amount-input').value = monthlyDue.toFixed(2);
       updateLiveRebatePreview();
 
       document.getElementById('vybe-pay-modal').classList.remove('hidden');
@@ -1408,9 +1433,14 @@
       const list = getSharedBorrowers();
       const activeId = localStorage.getItem(ACTIVE_CUSTOMER_KEY) || list[0].id;
       const b = list.find(item => item.id === activeId) || list[0];
-      document.getElementById('vpay-amount-input').value = mode === 'monthly'
-        ? (b.semiDue * 2).toFixed(2)
-        : b.semiDue.toFixed(2);
+      const monthlyDue = b.semiDue * 2;
+      if (mode === 'monthly') {
+        document.getElementById('vpay-amount-input').value = monthlyDue.toFixed(2);
+      } else if (mode === 'quarter') {
+        document.getElementById('vpay-amount-input').value = (monthlyDue * 0.25).toFixed(2);
+      } else {
+        document.getElementById('vpay-amount-input').value = b.semiDue.toFixed(2);
+      }
       updateLiveRebatePreview();
     }
 
@@ -1439,29 +1469,29 @@
 
       const priorDpd = Number(target.daysLate) || 0;
       target.outstanding = Math.max(0, Math.round((target.outstanding - amount) * 100) / 100);
-      if (calc.pct >= 50 || priorDpd === 0) {
+
+      // Only fully cure DPD when 100% of the monthly due is paid (or account was already current)
+      const isFullMonthly = calc.ratio >= 0.9999;
+      if (isFullMonthly || priorDpd === 0) {
         target.daysLate = 0;
       }
 
-      let cadenceLabel = `${calc.pct}% Staggered`;
-      if (calc.pct >= 100) cadenceLabel = '100% Full Monthly';
+      let cadenceLabel = `${calc.pctDisplay} Partial`;
+      if (isFullMonthly) cadenceLabel = '100% Full Monthly';
       else if (Math.abs(amount - target.semiDue) < 1) cadenceLabel = '50% Semi-Monthly';
-      else if (amount <= 1000) cadenceLabel = `${calc.pct}% Micro-Pay`;
+      else if (amount <= 1000) cadenceLabel = `${calc.pctDisplay} Daily`;
 
-      if (priorDpd > 30) {
+      if (priorDpd > 0 && isFullMonthly) {
         target.currentStreakMonths = 0;
         target.inRetainPhase = true;
-      } else if (priorDpd >= 1) {
-        target.currentStreakMonths = 0;
-        target.inRetainPhase = true;
-      } else if (target.inRetainPhase) {
+      } else if (priorDpd === 0 && target.inRetainPhase) {
         target.currentStreakMonths = (target.currentStreakMonths || 0) + 1;
         target.goodMonthsTotal = (target.goodMonthsTotal || 0) + 1;
         if (target.currentStreakMonths >= 3) {
           target.currentStreakMonths = 0;
           target.inRetainPhase = false;
         }
-      } else {
+      } else if (priorDpd === 0) {
         target.currentStreakMonths = (target.currentStreakMonths || 0) + 1;
         target.goodMonthsTotal = (target.goodMonthsTotal || 0) + 1;
         if (target.currentStreakMonths >= 3) {
@@ -1487,7 +1517,7 @@
       vState.raffleEntries += calc.raffles;
 
       const notifRewardText = calc.cashback > 0
-        ? `+${php(calc.cashback)} (${calc.pct}%) cashback & +${calc.raffleText}`
+        ? `+${php(calc.cashback)} (${calc.pctDisplay}) cashback & +${calc.raffleText}`
         : `+${calc.raffleText}`;
 
       vState.notifications.unshift({
@@ -1674,11 +1704,11 @@
       document.getElementById('notif-badge').textContent = vState.notifications.length;
 
       const stagePill = document.getElementById('home-stage-pill');
-      stagePill.textContent = `${preview.stage}: ${preview.label}`;
+      stagePill.textContent = `${preview.stage}: ${preview.shortLabel}`;
       stagePill.className = (b.daysLate || 0) > 0
         ? 'px-2 py-0.5 rounded-full bg-rose-50 text-[#E31C25] text-[10px] font-extrabold'
         : 'px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-extrabold';
-      document.getElementById('home-pay-cta').textContent = `Pay Loan (${preview.label})`;
+      document.getElementById('home-pay-cta').textContent = `Pay Loan (${preview.shortLabel})`;
 
       const totalLoan = Number(b.totalLoan) || 145920;
       const paidAmt = Math.max(0, totalLoan - Number(b.outstanding || 0));
@@ -1748,7 +1778,7 @@
       document.getElementById('profile-loan-id').textContent = `${b.id} • ${b.location}`;
       document.getElementById('profile-ref-code').textContent = `${b.name.slice(0, 3).toUpperCase()}${b.id.slice(-4)}VYB`;
       document.getElementById('profile-autodebit-sub').textContent = vState.autoDebitEnabled
-        ? `Active (${vState.autoDebitFreq.toUpperCase()}) • ${preview.label}`
+        ? `Active (${vState.autoDebitFreq.toUpperCase()}) • ${preview.shortLabel}`
         : 'Off • Tap to set up automatic wallet debit';
 
       document.getElementById('setting-autodebit-toggle').checked = vState.autoDebitEnabled;
@@ -1827,4 +1857,3 @@
   </script>
 </body>
 </html>
-```[cite: 25]
