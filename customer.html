@@ -93,7 +93,7 @@
         </button>
       </header>
 
-      <!-- Your Daily Updates Carousel (Properly Separated Sibling Cards) -->
+      <!-- Your Daily Updates Carousel -->
       <section class="pl-5 mt-1">
         <div class="flex items-stretch gap-3 overflow-x-auto no-scrollbar pr-5 pb-1">
           <div class="shrink-0 w-[108px] flex flex-col justify-center">
@@ -101,15 +101,18 @@
             <button type="button" onclick="openInboxModal()" class="text-left text-xs font-bold text-[#0E7C7B] underline mt-1.5">View all</button>
           </div>
 
-          <!-- Card 1: Rider Guide Journey -->
-          <div onclick="openCustJourneyModal()" class="bpi-card shrink-0 w-[265px] p-4 flex items-center justify-between gap-3 cursor-pointer border border-teal-200/80 bg-gradient-to-r from-white to-teal-50/50">
-            <div class="space-y-1">
+          <!-- Card 1: Rider Guide Journey with Percentage Meter & Encouragement -->
+          <div onclick="openCustJourneyModal()" class="bpi-card shrink-0 w-[275px] p-4 flex flex-col justify-between gap-2 cursor-pointer border border-teal-200/80 bg-gradient-to-r from-white to-teal-50/60">
+            <div class="flex items-center justify-between gap-2">
               <span class="inline-block px-2 py-0.5 rounded bg-teal-100 text-[#0E7C7B] text-[10px] font-extrabold">Rider Journey</span>
-              <p class="text-[13px] font-extrabold text-[#1D292A] leading-snug">Your MotoLoan Journey: Approval to OR/CR</p>
-              <p class="text-[11px] font-bold text-[#0E7C7B]">Tap to view 4-step interactive map &rarr;</p>
+              <span id="bpi-card-journey-pct" class="text-xs font-extrabold text-[#0E7C7B]">25% Paid</span>
             </div>
-            <div class="w-10 h-10 rounded-xl bg-[#0E7C7B] text-white flex items-center justify-center shrink-0 font-extrabold text-base shadow-sm">
-              &#127949;
+            <div>
+              <p class="text-[13px] font-extrabold text-[#1D292A] leading-snug">Ownership Progress to OR/CR</p>
+              <div class="w-full h-2 rounded-full bg-teal-100 overflow-hidden mt-1.5">
+                <div id="bpi-card-journey-bar" class="h-full bg-[#0E7C7B] rounded-full transition-all duration-500" style="width: 25%"></div>
+              </div>
+              <p id="bpi-card-journey-encourage" class="text-[11px] font-semibold text-[#5F6D6E] mt-1.5 leading-tight">Great momentum! Every payment brings your OR/CR closer.</p>
             </div>
           </div>
 
@@ -832,7 +835,7 @@
   </div>
 
   <!-- =============================================================== -->
-  <!-- MODAL 6: INTERACTIVE RIDER JOURNEY (BPI MOBILE COMMAND CENTER)  -->
+  <!-- MODAL 6: INTERACTIVE RIDER JOURNEY (WITH PERCENTAGE METER)      -->
   <!-- =============================================================== -->
   <div id="cust-journey-modal" onclick="if(event.target===this) closeCustJourneyModal()" class="fixed inset-0 z-[75] hidden bg-black/65 flex items-end justify-center">
     <div class="bg-white w-full max-w-[430px] rounded-t-3xl p-5 space-y-4 max-h-[88vh] overflow-y-auto">
@@ -844,15 +847,18 @@
         <button type="button" onclick="closeCustJourneyModal()" class="w-8 h-8 rounded-full bg-slate-100 font-bold text-[#1D292A]">&times;</button>
       </div>
 
-      <div class="p-3.5 rounded-2xl bg-gradient-to-r from-[#1D292A] to-[#2F3E40] text-white space-y-2">
+      <!-- Ownership Percentage Meter & Encouragement -->
+      <div class="p-4 rounded-2xl bg-gradient-to-r from-[#1D292A] to-[#2F3E40] text-white space-y-2.5">
         <div class="flex items-center justify-between text-[11px]">
           <span class="text-amber-300 font-extrabold">START: Dealer Release</span>
-          <span class="text-emerald-300 font-extrabold">FINISH: Free &amp; Clear OR/CR</span>
+          <span id="bpi-modal-journey-pct" class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 font-extrabold">25% Paid</span>
         </div>
-        <div class="w-full h-2 rounded-full bg-white/15 overflow-hidden">
-          <div class="h-full bg-gradient-to-r from-amber-400 via-teal-400 to-emerald-400 rounded-full" style="width: 65%"></div>
+        <div class="w-full h-3 rounded-full bg-white/15 overflow-hidden p-0.5">
+          <div id="bpi-modal-journey-bar" class="h-full bg-gradient-to-r from-amber-400 via-teal-400 to-emerald-400 rounded-full transition-all duration-500" style="width: 25%"></div>
         </div>
-        <p class="text-[11px] text-slate-200">Manage your loan in <strong>BPI Mobile</strong>, then earn cashback &amp; raffles every payment in <strong>VYBE</strong>.</p>
+        <p id="bpi-modal-journey-encourage" class="text-xs font-semibold text-slate-100 leading-snug">
+          Great momentum! Every payment brings you closer to 100% ownership and your official OR/CR release.
+        </p>
       </div>
 
       <div class="space-y-2.5 text-xs">
@@ -896,12 +902,12 @@
 
         <div class="p-3.5 rounded-2xl bg-gradient-to-r from-rose-50 to-amber-50 border border-amber-200 space-y-2">
           <div class="flex items-center justify-between">
-            <span class="font-extrabold text-[#E31C25]">4. Level Up &amp; Earn Cashback in VYBE</span>
-            <span class="px-2 py-0.5 rounded-full bg-amber-200 text-amber-900 text-[10px] font-extrabold">Rewards</span>
+            <span class="font-extrabold text-[#E31C25]">4. Earn Rewards &amp; Rebates in VYBE</span>
+            <span class="px-2 py-0.5 rounded-full bg-amber-200 text-amber-900 text-[10px] font-extrabold">Perks</span>
           </div>
-          <p class="text-[11px] text-[#1D292A]">Switch to the <strong>VYBE App</strong> to unlock ₱50–₱350 cashback, raffle entries, and Classic &rarr; Red VVIP perks!</p>
+          <p class="text-[11px] text-[#1D292A]">Switch to the <strong>VYBE App</strong> to unlock ₱50–₱350 cashback rebates, raffle entries, and Classic &rarr; Red VVIP perks!</p>
           <a href="vybe.html" class="inline-block px-3 py-1.5 rounded-lg bg-[#E31C25] text-white text-[11px] font-extrabold">
-            Launch VYBE Rewards App &nearr;
+            Launch VYBE App &nearr;
           </a>
         </div>
       </div>
@@ -931,6 +937,14 @@
     let hideBalances = false;
     let selectedPaySource = 'bpi';
     let walletModalProvider = 'vybe';
+
+    function getBpiEncouragement(pct) {
+      if (pct >= 100) return "100% Complete! Your motorcycle is fully paid and ready for OR/CR release!";
+      if (pct >= 75) return `Amazing ${pct}% milestone! You're on the final stretch toward full ownership!`;
+      if (pct >= 50) return `Halfway there at ${pct}%! Great consistency—keep up the momentum!`;
+      if (pct >= 25) return `Great momentum at ${pct}%! Every payment brings your OR/CR closer.`;
+      return `Great start at ${pct}%! Every payment brings your OR/CR closer.`;
+    }
 
     function openCustJourneyModal() {
       document.getElementById('cust-journey-modal').classList.remove('hidden');
@@ -1430,6 +1444,16 @@
       document.getElementById('loan-bal-val').textContent = hideBalances ? '••••••' : formatPHP(b.remainingBalance);
       const pctPaid = Math.min(100, Math.max(8, Math.round(((b.totalLoan - b.remainingBalance) / b.totalLoan) * 100)));
       document.getElementById('loan-progress-fill').style.width = `${pctPaid}%`;
+
+      // Update BPI Rider Journey Percentage Meter & Encouragement
+      const encourageText = getBpiEncouragement(pctPaid);
+      document.getElementById('bpi-card-journey-pct').textContent = `${pctPaid}% Paid`;
+      document.getElementById('bpi-card-journey-bar').style.width = `${pctPaid}%`;
+      document.getElementById('bpi-card-journey-encourage').textContent = encourageText;
+
+      document.getElementById('bpi-modal-journey-pct').textContent = `${pctPaid}% Paid`;
+      document.getElementById('bpi-modal-journey-bar').style.width = `${pctPaid}%`;
+      document.getElementById('bpi-modal-journey-encourage').textContent = encourageText;
 
       const badgeClass = b.status === 'Current'
         ? 'px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold'
