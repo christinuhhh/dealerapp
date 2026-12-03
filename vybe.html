@@ -186,15 +186,16 @@
         </div>
       </section>
 
-      <!-- Promo Banner -->
+
+<!-- Promo Banner -> Opens Fun 4-Stage MotoLoan Customer Journey -->
       <section class="px-4 mt-4">
-        <div onclick="openVybeScreen('bpirewards')" class="rounded-2xl bg-gradient-to-r from-[#0077B6] via-[#0096C7] to-[#00B4D8] p-4 text-white shadow-md cursor-pointer relative overflow-hidden">
+        <div onclick="openVybeJourneyModal()" class="rounded-2xl bg-gradient-to-r from-[#0077B6] via-[#0096C7] to-[#00B4D8] p-4 text-white shadow-md cursor-pointer relative overflow-hidden active:scale-[0.99] transition-transform">
           <div class="flex items-center justify-between">
-            <span class="text-[10px] font-extrabold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded">MotoLoan Rewards Journey</span>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded">Interactive Rider Journey</span>
             <span id="home-raffle-badge" class="text-xs font-extrabold">3 RAFFLE ENTRIES</span>
           </div>
           <h3 class="text-base font-extrabold mt-2 leading-snug">UP TO ₱350 CASHBACK + 11 RAFFLE ENTRIES</h3>
-          <p class="text-[11px] text-sky-100 mt-1">₱50 + 1 raffle on time &bull; ₱200 + 5 raffles when curing 30 DPD &bull; +₱300 + 10 raffles at 3 consecutive months current.</p>
+          <p class="text-[11px] text-sky-100 mt-1">Tap to explore all 4 journey stages &amp; try live rewards &rarr;</p>
         </div>
       </section>
 
@@ -781,6 +782,72 @@
     </div>
   </div>
 
+  <!-- =============================================================== -->
+  <!-- MODAL 5: FUN 4-STAGE MOTOLOAN RIDER JOURNEY (VYBE)              -->
+  <!-- =============================================================== -->
+  <div id="vybe-journey-modal" onclick="if(event.target===this) closeVybeJourneyModal()" class="fixed inset-0 z-[75] hidden bg-black/65 flex items-end justify-center">
+    <div class="bg-white w-full max-w-[430px] rounded-t-3xl p-5 space-y-4 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="px-2 py-0.5 rounded bg-rose-50 text-[#E31C25] text-[10px] font-extrabold uppercase tracking-wider">VYBE &times; BPI MotoLoan</span>
+          <h3 class="text-base font-extrabold text-[#1D1E20] mt-1">Your 4-Stage Rewards Journey</h3>
+        </div>
+        <button type="button" onclick="closeVybeJourneyModal()" class="w-8 h-8 rounded-full bg-slate-100 font-bold text-[#1D1E20]">&times;</button>
+      </div>
+
+      <!-- Visual Milestone Map -->
+      <div class="p-3.5 rounded-2xl bg-gradient-to-r from-[#E31C25] via-[#FF4B3A] to-[#FFB703] text-white space-y-1.5 shadow-md">
+        <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider">
+          <span>&#127937; Cruise</span>
+          <span>&rarr;</span>
+          <span>&#9889; Comeback</span>
+          <span>&rarr;</span>
+          <span>&#127942; 3-Mo Streak</span>
+        </div>
+        <p class="text-xs font-bold leading-snug">Every on-time payment or comeback drops instant cashback straight into your VYBE eWallet plus raffle entries!</p>
+      </div>
+
+      <!-- 4 Interactive Stage Cards -->
+      <div class="space-y-2.5 text-xs">
+        <!-- Stage 1 -->
+        <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-emerald-900">Stage 1: Smooth Cruising (Stay Current)</span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold">+₱50 &amp; 1 Raffle</span>
+          </div>
+          <p class="text-[11px] text-[#1D1E20]">Pay daily micro-payments (₱250–₱1,000) or scheduled amortization on time to earn instant cashback &amp; points.</p>
+          <button type="button" onclick="closeVybeJourneyModal(); openLoanPayModal();" class="px-3 py-1.5 rounded-full bg-emerald-700 text-white text-[11px] font-extrabold">
+            Try Paying On Time &rarr;
+          </button>
+        </div>
+
+        <!-- Stage 2 & 3 -->
+        <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-amber-900">Stage 2 &amp; 3: Detour &amp; Comeback (30 DPD)</span>
+            <span class="px-2 py-0.5 rounded-full bg-[#E31C25] text-white text-[10px] font-extrabold">+₱200 &amp; 5 Raffles</span>
+          </div>
+          <p class="text-[11px] text-[#1D1E20]">Fell behind by 30 DPD? No stress—settle your overdue due via VYBE to cure your account and unlock a <strong>₱200 Comeback Bonus</strong>.</p>
+          <button type="button" onclick="closeVybeJourneyModal(); openVybeScreen('settings');" class="px-3 py-1.5 rounded-full bg-[#1D1E20] text-white text-[11px] font-extrabold">
+            Simulate Due Date / Auto-Debit &rarr;
+          </button>
+        </div>
+
+        <!-- Stage 4 -->
+        <div class="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-indigo-900">Stage 4: Victory Lap (3-Month Streak)</span>
+            <span class="px-2 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-extrabold">+₱300 &amp; 10 Raffles</span>
+          </div>
+          <p class="text-[11px] text-[#1D1E20]">Stay current for 3 consecutive months to unlock a massive <strong>₱300 Milestone Bonus + 10 Raffles</strong> and climb toward <strong>RED VVIP</strong>!</p>
+          <button type="button" onclick="closeVybeJourneyModal(); openVybeScreen('bpirewards');" class="px-3 py-1.5 rounded-full bg-indigo-700 text-white text-[11px] font-extrabold">
+            View Tier Ladder &amp; Perks &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     const STORAGE_KEY = 'bpi_rlg_shared_borrowers_v3';
     const LOGS_KEY = 'bpi_rlg_shared_payments_v3';
@@ -870,6 +937,14 @@
           <ellipse cx="60" cy="101" rx="34" ry="5" fill="#E5E7EB"/>
         </svg>
       `;
+    }
+
+    function openVybeJourneyModal() {
+      document.getElementById('vybe-journey-modal').classList.remove('hidden');
+    }
+
+    function closeVybeJourneyModal() {
+      document.getElementById('vybe-journey-modal').classList.add('hidden');
     }
 
 function getSharedBorrowers() {
