@@ -1587,7 +1587,7 @@
       stagePill.className = (b.daysLate || 0) > 0
         ? 'px-2 py-0.5 rounded-full bg-rose-50 text-[#E31C25] text-[10px] font-extrabold'
         : 'px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-extrabold';
-      document.getElementById('home-pay-cta').textContent = `Pay Loan (${preview.shortLabel})`;
+      document.getElementById('home-pay-cta').textContent = 'Pay Loan';
 
       const totalLoan = Number(b.totalLoan) || 145920;
       const paidAmt = Math.max(0, totalLoan - Number(b.outstanding || 0));
